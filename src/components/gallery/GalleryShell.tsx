@@ -1,0 +1,108 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { useState, useSyncExternalStore } from "react";
+import { useSearchParams } from "next/navigation";
+import { AlertTriangle, Box, LayoutGrid, Loader2 } from "lucide-react";
+import { collections, getArtwork, getCollection } from "@/lib/data";
+import { cn } from "@/lib/utils";
+import { GalleryExperience } from "./GalleryExperience";
+
+// Three.js is only downloaded when the 3D view is actually shown.
+const Gallery3D = dynamic(() => import("@/components/gallery3d/Gallery3D"), {
+  ssr: false,
+  loading: () => <StageLoading />,
+});
+
+type View = "3d" | "2d";
+
+function detectWebGL() {
+  try {
+    const c = document.createElement("canvas");
+    return Boolean(c.getContext("webgl2") ?? c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
+const noopSubscribe = () => () => {};
+
+function StageLoading() {
+  return (
+    <div className="grid h-[calc(100svh-4rem)] min-h-[480px] place-items-center bg-ink text-paper md:h-[calc(100svh-5rem)]" role="status">
+      <div className="flex items-center gap-3 text-sm text-paper/80">
+        <Loader2 className="size-4 animate-spin" /> Opening the exhibition…
+      </div>
+    </div>
+  );
+}
+
+export function GalleryShell() {
+  const params = useSearchParams();
+  const artworkParam = params.get("artwork");
+  const artwork = artworkParam ? getArtwork(artworkParam) : undefined;
+  const roomParam = params.get("room");
+  const room = artwork?.collection ?? (roomParam === "all" || (roomParam && getCollection(roomParam)) ? roomParam! : collections[0].id);
+  const startRoom = Math.max(0, collections.findIndex((c) => c.id === room));
+
+  // null on the server and during hydration; true/false once known in the browser.
+  const webgl = useSyncExternalStore(noopSubscribe, detectWebGL, () => null);
+  const [view, setView] = useState<View>(params.get("view") === "2d" ? "2d" : "3d");
+  const [failure, setFailure] = useState<string | null>(null);
+
+  const choose = (v: View) => {
+    setView(v);
+    const url = new URL(window.location.href);
+    url.searchParams.set("view", v);
+    window.history.replaceState(null, "", url);
+  };
+
+  const show3D = view === "3d" && webgl === true && !failure;
+
+  return (
+    <>
+      <div className="container-page mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex rounded-full border border-ink/15 p-1" role="tablist" aria-label="Gallery view">
+          {(
+            [
+              ["3d", Box, "3D exhibition"],
+              ["2d", LayoutGrid, "Walkthrough & index"],
+            ] as const
+          ).map(([v, Icon, label]) => (
+            <button
+              key={v}
+              role="tab"
+              aria-selected={view === v}
+              onClick={() => choose(v)}
+              className={cn(
+                "flex h-10 items-center gap-2 rounded-full px-5 text-[13px] transition-colors",
+                view === v ? "bg-ink text-paper" : "text-graphite hover:text-ink",
+              )}
+            >
+              <Icon className="size-3.5" /> {label}
+            </button>
+          ))}
+        </div>
+        {view === "3d" && (
+          <p className="text-xs text-taupe">WASD or arrows to walk · mouse or drag to look · click a painting to view</p>
+        )}
+      </div>
+
+      {view === "3d" && (webgl === false || failure) && (
+        <div className="container-page mb-6">
+          <p className="flex items-start gap-3 border border-ink/10 bg-canvas p-4 text-sm text-graphite" role="alert">
+            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-accent" />
+            {webgl === false
+              ? "Your browser or device doesn't support WebGL, so we're showing the 2D gallery instead."
+              : "The 3D exhibition couldn't start on this device, so we're showing the 2D gallery instead."}
+          </p>
+        </div>
+      )}
+
+      {view === "3d" && webgl === null && <StageLoading />}
+      {show3D && <Gallery3D startRoom={startRoom} startArtwork={artwork?.id ?? null} onFallback={(reason) => setFailure(reason)} />}
+      {(view === "2d" || webgl === false || failure) && (
+        <GalleryExperience initialRoom={room} initialArtist={params.get("artist") ?? ""} initialArtwork={artwork?.id ?? null} />
+      )}
+    </>
+  );
+}
