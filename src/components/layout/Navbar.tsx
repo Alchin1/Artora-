@@ -7,10 +7,15 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { navLinks } from "./nav-links";
+import { AccountMenu, MobileAccountLinks } from "./AccountMenu";
 import { cn } from "@/lib/utils";
 
-export function Navbar() {
-  const pathname = usePathname();
+/** Reads the current path; rendered inside Suspense because dynamic routes resolve it at request time. */
+export function NavbarWithPath() {
+  return <Navbar pathname={usePathname()} />;
+}
+
+export function Navbar({ pathname }: { pathname: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -56,7 +61,7 @@ export function Navbar() {
       <nav className="container-page flex h-16 items-center justify-between md:h-20" aria-label="Main">
         <Logo />
 
-        <ul className="hidden items-center gap-9 lg:flex">
+        <ul className="hidden items-center gap-6 lg:flex xl:gap-9">
           {navLinks.map((l) => (
             <li key={l.href}>
               <Link
@@ -71,9 +76,10 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-3">
+          <AccountMenu />
           <Link
             href="/gallery"
-            className="group hidden items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-[13px] text-paper transition-colors hover:bg-graphite sm:inline-flex"
+            className="group hidden items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-[13px] text-paper transition-colors hover:bg-graphite sm:inline-flex lg:hidden xl:inline-flex"
           >
             Enter Gallery
             <ArrowUpRight className="size-3.5 transition-transform duration-500 ease-gallery group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -99,7 +105,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "100dvh" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden bg-paper lg:hidden"
+            className="overflow-y-auto bg-paper pb-24 lg:hidden"
           >
             <ul className="container-page flex flex-col gap-1 pt-8">
               {[{ href: "/", label: "Home" }, ...navLinks].map((l, i) => (
@@ -121,6 +127,9 @@ export function Navbar() {
                 </motion.li>
               ))}
             </ul>
+            <div className="container-page">
+              <MobileAccountLinks />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

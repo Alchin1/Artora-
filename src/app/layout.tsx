@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
-import { Navbar } from "@/components/layout/Navbar";
+import { Suspense } from "react";
+import { Navbar, NavbarWithPath } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { siteUrl } from "@/lib/site";
@@ -41,7 +42,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <MotionProvider>
-          <Navbar />
+          <Suspense fallback={<Navbar pathname="" />}>
+            <NavbarWithPath />
+          </Suspense>
           <main id="main" className="flex-1">
             {children}
           </main>
