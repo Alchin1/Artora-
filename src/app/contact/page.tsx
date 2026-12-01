@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { PageHero } from "@/components/ui/PageHero";
@@ -28,12 +29,15 @@ export default function ContactPage() {
             Let&apos;s talk <em>about art.</em>
           </>
         }
-        intro="Questions about a work, an exhibition or representation? Send us a note and the right person will reply."
+        intro="Questions about a work, an exhibition, a school visit or a partnership? Send us a note and the right person will reply."
       />
 
       <section className="container-page grid gap-16 pb-24 lg:grid-cols-12">
         <Reveal className="lg:col-span-7">
-          <ContactForm />
+          {/* The form reads ?artwork= from the URL, so it renders in the browser. */}
+          <Suspense fallback={<div className="h-[520px] animate-pulse bg-canvas" aria-hidden />}>
+            <ContactForm />
+          </Suspense>
         </Reveal>
 
         <Reveal delay={0.1} className="lg:col-span-4 lg:col-start-9">
