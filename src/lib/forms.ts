@@ -4,14 +4,14 @@ import { z } from "zod";
 
 export const contactTopics = ["General inquiry", "About an artwork", "Education & groups", "Press & partnerships"] as const;
 
-const email = z.string().trim().toLowerCase().email("Please enter a valid email address.").max(254);
+const email = z.string({ error: "Please enter your email address." }).trim().toLowerCase().email("Please enter a valid email address.").max(254);
 
 export const contactSchema = z.object({
   topic: z.enum(contactTopics, { error: "Please choose a topic." }),
-  name: z.string().trim().min(1, "Please tell us your name.").max(120, "That name is a little long."),
+  name: z.string({ error: "Please tell us your name." }).trim().min(1, "Please tell us your name.").max(120, "That name is a little long."),
   email,
   message: z
-    .string()
+    .string({ error: "Please write a message." })
     .trim()
     .min(10, "A few more words, please (10+ characters).")
     .max(4000, "Please keep your message under 4,000 characters."),

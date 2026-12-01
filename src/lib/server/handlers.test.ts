@@ -62,6 +62,16 @@ describe("POST /api/contact", () => {
     expect(store.contact).toHaveLength(0);
   });
 
+  it("explains missing fields in plain language", async () => {
+    const body = await (await handleContact(post({}))).json();
+    expect(body.errors).toMatchObject({
+      topic: "Please choose a topic.",
+      name: "Please tell us your name.",
+      email: "Please enter your email address.",
+      message: "Please write a message.",
+    });
+  });
+
   it("drops unknown artwork references", async () => {
     await handleContact(post({ ...validContact, artworkId: "not-a-real-work" }));
     expect(store.contact[0]).toMatchObject({ artworkId: "" });
