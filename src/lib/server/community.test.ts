@@ -1,12 +1,12 @@
 import sharp from "sharp";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { artworkFieldsSchema, MAX_SUBMISSIONS_PER_DAY, signUpSchema, type ArtworkFields } from "@/lib/accounts";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { artworkFieldsSchema, MAX_SUBMISSIONS_PER_DAY, REPORT_HIDE_THRESHOLD, reportSchema, signUpSchema, type ArtworkFields } from "@/lib/accounts";
 import { communityExhibition } from "@/lib/community-shared";
 import { createPgliteDb, setDbForTesting, type Db } from "./db";
 import { createMemoryObjectStore, setObjectStoreForTesting } from "./objects";
-import { createSession, deleteSession, hashPassword, isAdminEmail, userForToken, verifyPassword, type SessionUser } from "./auth";
+import { createSession, deleteSession, hashPassword, userForToken, verifyPassword, type SessionUser } from "./auth";
 import { authenticate, changePassword, createUser, deleteAccount, updateProfile } from "./users";
-import { canView, createWork, deleteWork, getWork, listApproved, listForUser, reviewWork, updateWork } from "./community";
+import { canView, createWork, deleteWork, getWork, listForUser, listPublished, reportCount, reportWork, updateWork } from "./community";
 import { processUpload, sniffImageType } from "./images";
 import { HttpError } from "./http";
 
@@ -46,7 +46,6 @@ async function newUser(name = "Member"): Promise<SessionUser> {
   n++;
   return createUser({ email: `user${n}@example.com`, password: "correct horse battery", displayName: `${name} ${n}` });
 }
-const asAdmin = (u: SessionUser): SessionUser => ({ ...u, isAdmin: true });
 
 beforeAll(async () => {
   db = await createPgliteDb();
@@ -56,9 +55,6 @@ beforeAll(async () => {
 afterAll(() => {
   setDbForTesting(null);
   setObjectStoreForTesting(null);
-});
-beforeEach(() => {
-  process.env.ADMIN_EMAILS = "";
 });
 
 describe("passwords and sessions", () => {
@@ -90,11 +86,6 @@ describe("passwords and sessions", () => {
     expect(await userForToken(token)).toBeNull();
   });
 
-  it("grants admin rights only to configured emails", () => {
-    process.env.ADMIN_EMAILS = " Curator@Example.com , other@example.com";
-    expect(isAdminEmail("curator@example.com")).toBe(true);
-    expect(isAdminEmail("visitor@example.com")).toBe(false);
-  });
 });
 
 describe("accounts", () => {
@@ -161,51 +152,32 @@ describe("community artworks", () => {
     expect(artworkFieldsSchema.safeParse({ ...fields, heightCm: "60.5", year: "2020" }).success).toBe(true);
   });
 
-  it("keeps submissions private until an administrator approves them", async () => {
+  it("publishes uploads immediately", async () => {
     const artist = await newUser("Artist");
-    const stranger = await newUser("Stranger");
     const id = await createWork(artist, fields, await imageFile());
     const work = (await getWork(id))!;
-    expect(work.status).toBe("pending");
+    expect(work.status).toBe("published");
     expect(objects.files.size).toBeGreaterThan(0);
-    expect((await listApproved()).some((w) => w.id === id)).toBe(false);
-
-    expect(canView(work, null)).toBe(false);
-    expect(canView(work, stranger)).toBe(false);
-    expect(canView(work, artist)).toBe(true);
-    expect(canView(work, asAdmin(stranger))).toBe(true);
-
-    await expectHttp(reviewWork(stranger, id, "approve"), 403);
-    await reviewWork(asAdmin(stranger), id, "approve");
-    expect((await getWork(id))!.status).toBe("approved");
-    expect((await listApproved()).some((w) => w.id === id)).toBe(true);
-    expect(canView((await getWork(id))!, null)).toBe(true);
+    expect((await listPublished()).some((w) => w.id === id)).toBe(true);
+    expect(canView(work, null)).toBe(true);
   });
 
-  it("lets only the owner edit, and sends edited works back for review", async () => {
+  it("lets only the owner edit; edits stay published", async () => {
     const artist = await newUser("Artist");
     const other = await newUser("Other");
     const id = await createWork(artist, fields, await imageFile());
-    await reviewWork(asAdmin(other), id, "approve");
 
     await expectHttp(updateWork(other, id, { ...fields, title: "Hijacked" }, null), 404);
     const before = (await getWork(id))!;
     await updateWork(artist, id, { ...fields, title: "Morning Harbour II" }, await imageFile({ width: 900, height: 900 }));
     const after = (await getWork(id))!;
     expect(after.title).toBe("Morning Harbour II");
-    expect(after.status).toBe("pending");
+    expect(after.status).toBe("published");
     expect(after.imageVersion).toBe(before.imageVersion + 1);
     expect(after.imageWidth).toBe(after.imageHeight);
   });
 
-  it("records a reason when a work is rejected", async () => {
-    const artist = await newUser();
-    const id = await createWork(artist, fields, await imageFile());
-    await reviewWork(asAdmin(artist), id, "reject", "Please upload a sharper photograph.");
-    expect(await getWork(id)).toMatchObject({ status: "rejected", reviewNote: "Please upload a sharper photograph." });
-  });
-
-  it("lets owners and admins delete works, removing their images", async () => {
+  it("lets only the owner delete a work, removing its images", async () => {
     const artist = await newUser();
     const other = await newUser();
     const id = await createWork(artist, fields, await imageFile());
@@ -214,10 +186,47 @@ describe("community artworks", () => {
     await deleteWork(artist, id);
     expect(await getWork(id)).toBeNull();
     expect(objects.files.size).toBe(count - 2);
+  });
 
-    const id2 = await createWork(artist, fields, await imageFile());
-    await deleteWork(asAdmin(other), id2);
-    expect(await getWork(id2)).toBeNull();
+  it("validates report reasons", () => {
+    expect(reportSchema.safeParse({ reason: "Offensive or inappropriate" }).success).toBe(true);
+    expect(reportSchema.safeParse({ reason: "I just don't like it" }).success).toBe(false);
+  });
+
+  it("counts each reporter once and hides a work after enough reports", async () => {
+    const artist = await newUser();
+    const id = await createWork(artist, fields, await imageFile());
+    // The same visitor reporting twice counts once.
+    await reportWork(id, "ip:abc", "Spam or misleading", "");
+    await reportWork(id, "ip:abc", "Spam or misleading", "again");
+    expect(await reportCount(id)).toBe(1);
+    for (let i = 2; i < REPORT_HIDE_THRESHOLD; i++) expect((await reportWork(id, `user:${1000 + i}`, "Offensive or inappropriate", "")).hidden).toBe(false);
+    expect((await getWork(id))!.status).toBe("published");
+
+    const { hidden } = await reportWork(id, "user:9999", "Offensive or inappropriate", "");
+    expect(hidden).toBe(true);
+    const work = (await getWork(id))!;
+    expect(work.status).toBe("hidden");
+    expect((await listPublished()).some((w) => w.id === id)).toBe(false);
+    // Hidden works are visible to their owner only.
+    expect(canView(work, null)).toBe(false);
+    expect(canView(work, await newUser())).toBe(false);
+    expect(canView(work, artist)).toBe(true);
+    // Editing does not bring a hidden work back.
+    await updateWork(artist, id, { ...fields, title: "Renamed" }, null);
+    expect((await getWork(id))!.status).toBe("hidden");
+    // Hidden or unknown works can't be reported further.
+    await expectHttp(reportWork(id, "ip:new", "Spam or misleading", ""), 404);
+    await expectHttp(reportWork(999999, "ip:new", "Spam or misleading", ""), 404);
+  });
+
+  it("removes reports along with their artwork", async () => {
+    const artist = await newUser();
+    const id = await createWork(artist, fields, await imageFile());
+    await reportWork(id, "ip:x", "Something else", "details");
+    await deleteWork(artist, id);
+    const rows = await db.query(`SELECT 1 FROM artwork_reports WHERE artwork_id = $1`, [id]);
+    expect(rows).toHaveLength(0);
   });
 
   it("limits how many works can be submitted per day", async () => {
@@ -238,7 +247,7 @@ describe("community artworks", () => {
     expect(await authenticate(artist.email, "correct horse battery")).toBeNull();
   });
 
-  it("hangs approved works in rooms of five for the 3D gallery", async () => {
+  it("hangs published works in rooms of five for the 3D gallery", async () => {
     const works = Array.from({ length: 7 }, (_, i) => ({
       id: i + 1,
       userId: 1,
@@ -255,8 +264,7 @@ describe("community artworks", () => {
       imageVersion: 1,
       blurDataURL: "data:",
       dominantColor: "#000000",
-      status: "approved" as const,
-      reviewNote: "",
+      status: "published" as const,
       submittedBy: "A",
       createdAt: "",
       updatedAt: "",
