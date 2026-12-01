@@ -86,6 +86,21 @@ const MIGRATIONS = [
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     UNIQUE (artwork_id, reporter_key)
   )`,
+  // My Collection: a member's saved artworks. Each row points at exactly one
+  // work — a museum work by its slug, or a community work by id (removed with
+  // the work). Saving copies nothing: no image, no ownership.
+  `CREATE TABLE IF NOT EXISTS favorites (
+    id BIGSERIAL PRIMARY KEY,
+    user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    museum_artwork_id TEXT,
+    community_artwork_id BIGINT REFERENCES community_artworks(id) ON DELETE CASCADE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    CONSTRAINT favorites_one_target CHECK ((museum_artwork_id IS NULL) <> (community_artwork_id IS NULL)),
+    CONSTRAINT favorites_user_museum_unique UNIQUE (user_id, museum_artwork_id),
+    CONSTRAINT favorites_user_community_unique UNIQUE (user_id, community_artwork_id)
+  )`,
+  `CREATE INDEX IF NOT EXISTS favorites_user_created_idx ON favorites (user_id, created_at DESC, id DESC)`,
+  `CREATE INDEX IF NOT EXISTS favorites_community_idx ON favorites (community_artwork_id) WHERE community_artwork_id IS NOT NULL`,
 ];
 
 export async function migrate(db: Db) {

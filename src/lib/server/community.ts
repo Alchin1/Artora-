@@ -97,6 +97,14 @@ export async function listPublished(): Promise<CommunityWork[]> {
   return rows.map(toWork);
 }
 
+/** Published works among the given ids (hidden and deleted works are left out). */
+export async function listPublishedByIds(ids: number[]): Promise<CommunityWork[]> {
+  if (ids.length === 0) return [];
+  const db = await getDb();
+  const rows = await db.query<Row>(`${SELECT} WHERE a.id = ANY($1::bigint[]) AND a.status = 'published'`, [ids]);
+  return rows.map(toWork);
+}
+
 export async function listForUser(userId: number): Promise<CommunityWork[]> {
   const db = await getDb();
   const rows = await db.query<Row>(`${SELECT} WHERE a.user_id = $1 ORDER BY a.created_at DESC`, [userId]);

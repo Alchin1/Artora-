@@ -65,3 +65,4 @@ export const authLimiter = createRateLimiter(10, 15 * 60_000);
 export const signUpLimiter = createRateLimiter(5, 60 * 60_000);
 export const uploadLimiter = createRateLimiter(20, 60 * 60_000);
 export const reportLimiter = createRateLimiter(10, 60 * 60_000);
+export const favoriteLimiter = createRateLimiter(120, 5 * 60_000);
