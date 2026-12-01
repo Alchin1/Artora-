@@ -4,11 +4,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Frame, LogOut, Plus, UserRound } from "lucide-react";
+import { ChevronDown, Frame, Heart, LogOut, Plus, UserRound } from "lucide-react";
 import { signOut, useSession } from "@/lib/session-client";
 import { cn } from "@/lib/utils";
 
 export const accountLinks = [
+  { href: "/my-collection", label: "My Collection", icon: Heart },
   { href: "/my-artworks", label: "My artworks", icon: Frame },
   { href: "/my-artworks/new", label: "Upload artwork", icon: Plus },
   { href: "/account", label: "Profile & settings", icon: UserRound },
