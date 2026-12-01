@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { ArrowLeft, Box, Pencil } from "lucide-react";
 import { DeleteArtworkButton } from "@/components/community/DeleteArtworkButton";
+import { ReportButton } from "@/components/community/ReportButton";
 import { StatusBadge } from "@/components/community/StatusBadge";
 import { ArtImage } from "@/components/ui/ArtImage";
 import { ButtonLink } from "@/components/ui/Button";
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/community/[id]">)
   const { id } = await params;
   await connection();
   const work = /^\d+$/.test(id) ? await getWork(id).catch(() => null) : null;
-  if (!work || work.status !== "approved") return { title: "Community artwork", robots: { index: false } };
+  if (!work || work.status !== "published") return { title: "Community artwork", robots: { index: false } };
   return { title: `${work.title} — ${work.artistName}`, description: work.description.slice(0, 160) };
 }
 
@@ -47,12 +48,10 @@ async function Artwork({ params }: { params: Promise<{ id: string }> }) {
         <Link href="/community" className="group inline-flex items-center gap-2 text-[13px] text-graphite hover:text-ink">
           <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-1" /> Community Gallery
         </Link>
-        {work.status !== "approved" && (
+        {work.status === "hidden" && (
           <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-ink/10 bg-canvas px-4 py-3 text-sm">
             <StatusBadge status={work.status} />
-            <span className="text-graphite">
-              Only you{viewer?.isAdmin && !isOwner ? " (as an administrator)" : ""} can see this page until the artwork is published.
-            </span>
+            <span className="text-graphite">Several visitors reported this work, so only you can see it.</span>
           </div>
         )}
       </section>
@@ -97,7 +96,7 @@ async function Artwork({ params }: { params: Promise<{ id: string }> }) {
           </dl>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            {work.status === "approved" && (
+            {work.status === "published" && (
               <ButtonLink href={`/community/walk?artwork=${work.id}`}>
                 <Box className="size-3.5" /> See it in 3D
               </ButtonLink>
@@ -116,7 +115,12 @@ async function Artwork({ params }: { params: Promise<{ id: string }> }) {
             <p className="eyebrow">About the work</p>
             <p className="mt-5 whitespace-pre-line font-serif text-xl leading-snug md:text-2xl">{work.description}</p>
           </div>
-          <p className="mt-10 text-xs text-taupe">
+          {!isOwner && work.status === "published" && (
+            <div className="mt-10">
+              <ReportButton id={work.id} title={work.title} />
+            </div>
+          )}
+          <p className="mt-6 text-xs text-taupe">
             Shared on {formatDate(work.createdAt)} by an Artora member, who confirmed they hold the rights to publish it.
           </p>
         </div>
