@@ -1,41 +1,33 @@
 # Artora — Virtual Art Gallery
 
-**Step into art.** Artora is an immersive virtual art gallery: walk through curated rooms, view works at their true relative scale, meet the artists and explore current and past exhibitions — all in a calm, editorial interface built for slow looking.
-
-> **Demo project.** All artists, artworks, exhibitions, curators and contact details are fictional. The artwork images are generated procedurally (see [Demo artwork](#demo-artwork)), so the project is free of licensing concerns.
+**Step into art.** Artora is an immersive virtual art gallery. Walk through five curated rooms in real-time 3D, step up to a painting to study it up close, meet the artists, and explore exhibitions — all built around twenty-five public-domain masterpieces from the Art Institute of Chicago.
 
 ## Highlights
 
-- **Virtual gallery walkthrough** — a CSS‑3D room where works hang along one wall at real relative scale (parsed from their dimensions), lit by spotlights. Walk with the arrow keys or controls, click a work to step closer and click again to view it. Sculptures stand on plinths.
-- **Five themed rooms** plus an "All works" index, with search, filters (collection, artist, medium, era) and sorting, a grid view, and a keyboard‑friendly full‑screen lightbox.
-- **Editorial pages** for artworks, artists, exhibitions and collections, with related works, artist previews and exhibition history.
-- **Polished motion** — scroll reveals, parallax hero, animated room transitions and pointer parallax, built with Framer Motion and respecting `prefers-reduced-motion`.
-- **Responsive and accessible** — semantic markup, a skip link, focus styles, ARIA labels and live regions, and layouts tuned for mobile, tablet and desktop.
-- **Fully static** — every route is prerendered from local data; no backend required.
+- **3D exhibition** — a first-person gallery built with Three.js and React Three Fiber: five connected rooms with doorways, skylights, benches, wall texts and museum labels.
+  - **Desktop:** WASD / arrow keys to walk (Shift to hurry), mouse look with pointer lock (or drag to look).
+  - **Mobile:** an on-screen joystick to walk and drag to look.
+  - **Inspect & zoom:** click a painting to glide up to it; scroll, the zoom buttons or `+`/`−` to zoom (up to 4×) and drag to pan. A sharper image is swapped in while you look.
+  - **Dynamic lighting:** spotlights that follow you from room to room and fade up as you enter, plus *Gallery*, *Daylight* and *Evening* presets.
+  - **Smooth room transitions:** walk through doorways or jump to any room from the floor plan (or keys `1`–`5`) with a fade.
+  - **Fullscreen mode**, collision with walls and benches, true-scale hanging, and a live mini-map.
+  - **Resilient:** WebGL detection, an error boundary, and recovery from lost graphics contexts all fall back to the 2D gallery.
+- **2D walkthrough & index** — an accessible, lightweight alternative with filters (room, artist, medium, period), search, sorting and a keyboard-friendly lightbox.
+- **Real collection** — every work is public domain (CC0) with full attribution: museum credit line, reference number and a link to the object record. Museum descriptions (CC BY 4.0) are credited on each page.
+- **Working forms** — the contact form and newsletter sign-up are validated in the browser and on the server, stored in Postgres, rate-limited, spam-protected and fully error-handled.
+- **Polish** — Framer Motion transitions that respect *reduce motion*, blur-up image placeholders, AVIF/WebP images, streaming loading states, error pages, a sitemap and security headers.
 
 ## Tech stack
 
 | | |
 | --- | --- |
-| Framework | [Next.js 16](https://nextjs.org) (App Router, Cache Components) |
+| Framework | Next.js 16 (App Router, Cache Components, Route Handlers) |
 | Language | TypeScript |
-| Styling | Tailwind CSS v4 |
-| Motion | Framer Motion |
-| Icons | Lucide React |
-| Fonts | Cormorant Garamond & Inter via `next/font` |
-
-## Pages
-
-| Route | Description |
-| --- | --- |
-| `/` | Hero, featured exhibition, featured artists, curated collections, immersive preview, about, newsletter |
-| `/gallery` | The virtual gallery: rooms, walkthrough, filters, index view and lightbox (`?room=` and `?artist=` deep links) |
-| `/artworks/[id]` | Artwork details, curatorial note, price/availability, related works, about the artist |
-| `/artists` | Artist directory with search and discipline filters |
-| `/artists/[id]` | Artist profile: portrait, bio, statement, selected works, exhibitions |
-| `/exhibitions` | Current and upcoming exhibitions, curated collections, archive |
-| `/about` | Mission, why virtual galleries matter, team, contact |
-| `/contact` | Validated contact form, studio details, social links, map placeholder |
+| 3D | Three.js, React Three Fiber, Drei |
+| Styling & motion | Tailwind CSS v4, Framer Motion, Lucide icons |
+| Validation | Zod (shared by client and server) |
+| Database | Postgres via `@neondatabase/serverless` (Neon on the Vercel Marketplace) |
+| Tests | Vitest |
 
 ## Getting started
 
@@ -46,64 +38,61 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
+In development no database is needed: form submissions are written to `.data/submissions.json` (git-ignored).
+
 | Script | Purpose |
 | --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run build` | Create a production build |
-| `npm start` | Serve the production build |
-| `npm run lint` | Run ESLint |
-| `npm run typecheck` | Generate route types and run the TypeScript compiler |
-| `npm run generate:art` | Regenerate the demo artwork and portrait SVGs |
+| `npm run dev` | Development server |
+| `npm run build` / `npm start` | Production build / serve it |
+| `npm test` | Run the Vitest suite |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | Generate route types and run `tsc` |
+| `npm run fetch:art` | Re-download artworks and metadata from the museum API |
+
+### Environment variables
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `DATABASE_URL` (or `POSTGRES_URL`) | In production | Postgres connection string. Tables are created automatically on first use. Without it, production forms respond with a friendly `503`. |
+| `IP_HASH_SALT` | Recommended | Salt for the hashed IPs stored for abuse prevention. |
+| `RESEND_API_KEY`, `CONTACT_INBOX`, `CONTACT_FROM` | Optional | Email a notification for each new contact message via [Resend](https://resend.com). |
+
+## API
+
+| Endpoint | Description |
+| --- | --- |
+| `POST /api/contact` | `{ topic, name, email, message, artworkId? }` → stores a message. `201` on success, `422` with per-field errors, `429` when rate-limited. |
+| `POST /api/newsletter` | `{ email }` → subscribes (idempotent: repeat sign-ups return `200`). |
+| `GET /api/health` | Reports whether storage is reachable: `{ ok, storage: "postgres" \| "file" \| "unconfigured" }`. |
+
+All form endpoints accept JSON only, reject cross-site origins, include a honeypot field, and never echo internal errors.
 
 ## Project structure
 
 ```
 artora/
-├── public/
-│   ├── art/                  # Generated artwork SVGs
-│   └── portraits/            # Generated artist portraits
-├── scripts/
-│   └── generate-art.mts      # Procedural art generator
+├── public/art/               # Museum images (page size) and art/3d/ (texture size)
+├── scripts/fetch-artworks.mts
 └── src/
-    ├── app/                  # Routes (App Router)
-    │   ├── about/  artists/  artworks/  contact/  exhibitions/  gallery/
-    │   ├── layout.tsx  page.tsx  not-found.tsx
-    │   ├── globals.css       # Design tokens & base styles
-    │   └── icon.svg          # Favicon / logo mark
+    ├── app/                  # Routes, API route handlers, error pages, sitemap
     ├── components/
-    │   ├── artists/          # ArtistCard, ArtistDirectory
-    │   ├── artworks/         # ArtworkCard, InquiryButton
-    │   ├── contact/          # ContactForm
-    │   ├── gallery/          # GalleryRoom, GalleryExperience, ArtworkLightbox, FilterSelect
-    │   ├── home/             # HeroArt, CollectionsList, GalleryPreview, Newsletter
-    │   ├── layout/           # Logo, Navbar, Footer
-    │   └── ui/               # Button, Reveal, SectionHeading, ArtImage, PageHero, …
+    │   ├── gallery3d/        # 3D exhibition: layout, controls, lights, paintings, HUD
+    │   ├── gallery/          # Gallery shell (3D ↔ 2D), 2D walkthrough, index, lightbox
+    │   ├── home/  artists/  artworks/  contact/  layout/  ui/
     └── lib/
-        ├── data/             # Artists, artworks, collections, exhibitions + queries
-        ├── types.ts          # Domain model
-        ├── dimensions.ts     # Physical size parsing for true‑scale hanging
-        └── utils.ts
+        ├── data/             # Collection data (museum.generated.json + curation)
+        ├── server/           # Storage, request handling, rate limiting, notifications
+        ├── forms.ts          # Zod schemas shared by client and server
+        ├── filters.ts        # Gallery filtering & sorting
+        └── types.ts
 ```
 
-## Data model
+## Image sources and licensing
 
-All content lives in `src/lib/data` as typed local data:
+All 25 artworks come from the [Art Institute of Chicago's open access collection](https://www.artic.edu/open-access) via its public API:
 
-- **Artwork** — `id`, `title`, `artistId`, `image`, `year`, `medium`, `era`, `dimensions`, `aspect`, `price` (`null` = not for sale), `description`, `collection`, `featured`, `art` (generator recipe)
-- **Artist** — `id`, `name`, `portrait`, `shortBio`, `fullBio`, `specialty`, `discipline`, `based`, `born`, `quote`, `palette`
-- **Collection** — a thematic room: `id`, `title`, `subtitle`, `description`, `coverArtworkId`, `wall`
-- **Exhibition** — `id`, `title`, `status` (current / upcoming / past), dates, `curator`, `location`, artists and works
+- **Images and metadata:** public domain, released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- **Museum descriptions:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), attributed on each artwork page. Five works without a published description carry a short note written by Artora and labelled as such.
+- **Artist biographies** are written for Artora; birth and death dates come from the museum's records.
 
-## Demo artwork
-
-Rather than relying on stock images, every artwork is rendered by `scripts/generate-art.mts` from a small recipe on its data entry (`style`, `palette`, `seed`). Styles include colour fields, layered horizons, geometric abstraction, ensō and sumi‑ink strokes, systematic line and dot drawings, constructivist blocks, architectural light studies and cast‑bronze forms. Output is deterministic, so running `npm run generate:art` always reproduces the same images.
-
-## Design
-
-- Soft neutral palette — paper, canvas, stone, taupe, graphite and ink, with a single warm accent
-- Serif display typography (Cormorant Garamond) paired with Inter for UI text
-- Generous whitespace, framed works with gallery-style mats and shadows, and slow, eased motion
-
-## Scope
-
-Authentication, payments and a real backend are intentionally out of scope. Forms (newsletter, contact, inquiries) validate on the client and simulate submission.
+Exhibitions, the studio address and the team on the About page are illustrative.
