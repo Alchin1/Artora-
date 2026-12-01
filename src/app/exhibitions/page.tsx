@@ -8,7 +8,7 @@ import { ArtImage } from "@/components/ui/ArtImage";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
-import { DemoNotice } from "@/components/ui/DemoNotice";
+import { Notice } from "@/components/ui/Notice";
 
 export const metadata: Metadata = {
   title: "Exhibitions & Collections",
@@ -86,7 +86,7 @@ export default function ExhibitionsPage() {
                         className="frame w-full transition-transform duration-1000 ease-gallery group-hover:scale-[1.03]"
                         style={{ maxWidth: cover.aspect >= 1 ? "80%" : `${cover.aspect * (i === 0 ? 70 : 52)}%` }}
                       >
-                        <ArtImage src={cover.image} alt={cover.title} aspect={cover.aspect} sizes="40vw" />
+                        <ArtImage src={cover.image} alt={cover.altText} blurDataURL={cover.blurDataURL} aspect={cover.aspect} sizes="40vw" />
                       </div>
                     </div>
                     <div className={cn("flex flex-1 flex-col justify-end p-8 pt-0", i === 0 && "md:p-16")}>
@@ -122,20 +122,20 @@ export default function ExhibitionsPage() {
                 <article id={ex.id} className="group scroll-mt-28">
                   <div className="flex aspect-[4/3] items-center justify-center bg-canvas p-8 grayscale-[35%] transition duration-700 group-hover:grayscale-0">
                     <div className="frame-light w-full" style={{ maxWidth: cover.aspect >= 1 ? "85%" : `${cover.aspect * 62}%` }}>
-                      <ArtImage src={cover.image} alt={cover.title} aspect={cover.aspect} sizes="30vw" />
+                      <ArtImage src={cover.image} alt={cover.altText} blurDataURL={cover.blurDataURL} aspect={cover.aspect} sizes="30vw" />
                     </div>
                   </div>
                   <p className="mt-5 text-xs text-taupe">{formatRange(ex.startDate, ex.endDate)}</p>
                   <h3 className="display mt-2 text-3xl">{ex.title}</h3>
                   <p className="mt-1 font-serif text-lg italic text-graphite">{ex.subtitle}</p>
                   <p className="mt-3 text-sm leading-relaxed text-graphite">{ex.description}</p>
-                  <p className="mt-3 text-xs text-taupe">Curated by {ex.curator}</p>
+
                 </article>
               </Reveal>
             );
           })}
         </div>
-        <DemoNotice className="mt-16">Demo content — exhibitions, curators and dates are fictional.</DemoNotice>
+        <Notice className="mt-16" />
       </section>
     </>
   );
@@ -150,7 +150,7 @@ function ExhibitionBanner({ exhibition: ex, flip, tone }: { exhibition: Exhibiti
       <div className="grid overflow-hidden lg:grid-cols-2" style={{ background: tone }}>
         <Reveal className={cn("flex items-center justify-center p-10 md:p-20", flip && "lg:order-2")}>
           <div className="frame w-full" style={{ maxWidth: cover.aspect >= 1 ? "100%" : `${cover.aspect * 85}%` }}>
-            <ArtImage src={cover.image} alt={cover.title} aspect={cover.aspect} sizes="(min-width:1024px) 40vw, 90vw" />
+            <ArtImage src={cover.image} alt={cover.altText} blurDataURL={cover.blurDataURL} aspect={cover.aspect} sizes="(min-width:1024px) 40vw, 90vw" />
           </div>
         </Reveal>
         <Reveal delay={0.1} className="flex flex-col justify-center p-8 pt-0 md:p-16 lg:pt-16">
@@ -187,7 +187,7 @@ function ExhibitionBanner({ exhibition: ex, flip, tone }: { exhibition: Exhibiti
           <div className="mt-8 flex items-center gap-3">
             {works.slice(0, 3).map((w) => (
               <Link key={w.id} href={`/artworks/${w.id}`} className="w-14 transition-transform hover:-translate-y-1" title={w.title}>
-                <ArtImage src={w.image} alt={w.title} aspect={1} sizes="56px" />
+                <ArtImage src={w.image} alt={w.altText} blurDataURL={w.blurDataURL} aspect={1} sizes="56px" />
               </Link>
             ))}
             <ButtonLink href={`/artworks/${cover.id}`} variant="outline" arrow className="ml-2">

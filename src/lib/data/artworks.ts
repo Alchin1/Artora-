@@ -1,411 +1,111 @@
-import type { Artwork } from "../types";
+import type { Artwork, ArtworkType, Era } from "../types";
+import museum from "./museum.generated.json";
 
 /**
- * Demo content — all artworks are fictional. Images are generated
- * by `npm run generate:art` from the `art` recipe on each entry.
+ * Public-domain works from the Art Institute of Chicago.
+ * Metadata and images come from the museum's open API (see
+ * scripts/fetch-artworks.mts); this file adds Artora's curation:
+ * which works are featured, short label titles, and notes for the
+ * few works the museum has not yet published a description for.
  */
-type Seed = Omit<Artwork, "image">;
 
-const seeds: Seed[] = [
-  // ── Elena Marchetti — Chromatic Fields ──────────────────────────
-  {
-    id: "afternoon-in-ochre",
-    title: "Afternoon in Ochre",
-    artistId: "elena-marchetti",
-    year: 2023,
-    medium: "Oil on canvas",
-    era: "Contemporary",
-    dimensions: "150 × 120 cm",
-    aspect: 120 / 150,
-    price: 18500,
-    description:
-      "Forty translucent glazes of ochre and umber settle into a field that seems to breathe. Marchetti began the work in late September and finished it in February, letting each layer record a different quality of afternoon light from her studio window.",
-    collection: "chromatic-fields",
-    featured: true,
-    art: { style: "field", palette: ["#efe3d0", "#c99a62", "#9c5f3c", "#e3c49a"], seed: 11 },
-  },
-  {
-    id: "salt-and-rose",
-    title: "Salt and Rose",
-    artistId: "elena-marchetti",
-    year: 2022,
-    medium: "Oil on canvas",
-    era: "Contemporary",
-    dimensions: "140 × 110 cm",
-    aspect: 110 / 140,
-    price: 16200,
-    description:
-      "A pale rose hovers above a band of mineral white, like the last warmth on a coastal wall. The work belongs to a series inspired by the salt flats of Trapani, where Marchetti spent the summer of 2021.",
-    collection: "chromatic-fields",
-    featured: false,
-    art: { style: "field", palette: ["#f1e8e1", "#d7a99c", "#b57a6c", "#ece2d6"], seed: 23 },
-  },
-  {
-    id: "still-blue-hour",
-    title: "Still, Blue Hour",
-    artistId: "elena-marchetti",
-    year: 2024,
-    medium: "Oil on canvas",
-    era: "Contemporary",
-    dimensions: "180 × 140 cm",
-    aspect: 140 / 180,
-    price: null,
-    description:
-      "The largest painting Marchetti has made to date, and the first in which she abandons warm tones entirely. Slate and dusk blues dissolve into one another at the edges, producing a quiet, almost acoustic stillness. Held by the artist.",
-    collection: "chromatic-fields",
-    featured: true,
-    art: { style: "field", palette: ["#e4e5e2", "#7d8c98", "#3f4c5a", "#b6bec2"], seed: 37 },
-  },
+const MUSEUM = "Art Institute of Chicago";
 
-  // ── Kenji Arakawa — Ink & Silence ──────────────────────────────
-  {
-    id: "mountain-one-breath",
-    title: "Mountain, One Breath",
-    artistId: "kenji-arakawa",
-    year: 2023,
-    medium: "Ink on paper",
-    era: "Contemporary",
-    dimensions: "97 × 64 cm",
-    aspect: 64 / 97,
-    price: 7800,
-    description:
-      "Completed in a single exhalation, this stroke compresses an entire mountain range into one movement of the wrist. The dry, broken edge of the brush — kasure — records the exact moment the ink ran out.",
-    collection: "ink-and-silence",
-    featured: true,
-    art: { style: "ink", palette: ["#f1ece2", "#1f1e1c", "#6b665d"], seed: 5 },
-  },
-  {
-    id: "river-without-banks",
-    title: "River Without Banks",
-    artistId: "kenji-arakawa",
-    year: 2021,
-    medium: "Ink on paper",
-    era: "Contemporary",
-    dimensions: "70 × 140 cm",
-    aspect: 140 / 70,
-    price: 9400,
-    description:
-      "A horizontal scroll-format work in which a pale wash of diluted sumi flows from left to right without beginning or end. Arakawa describes it as 'the sound of water in the next room.'",
-    collection: "ink-and-silence",
-    featured: false,
-    art: { style: "ink", palette: ["#efe9de", "#2a2926", "#8d877c"], seed: 18 },
-  },
-  {
-    id: "enso-for-winter",
-    title: "Ensō for Winter",
-    artistId: "kenji-arakawa",
-    year: 2024,
-    medium: "Ink on paper",
-    era: "Contemporary",
-    dimensions: "68 × 68 cm",
-    aspect: 1,
-    price: null,
-    description:
-      "An open circle drawn on the first morning of snow. Left deliberately unclosed, the ensō speaks to incompleteness as a form of grace. Not for sale — part of the artist's personal archive.",
-    collection: "ink-and-silence",
-    featured: false,
-    art: { style: "orbit", palette: ["#f2eee6", "#1e1d1b", "#9a948a"], seed: 41 },
-  },
+/** Maps museum agent ids to Artora artist slugs. */
+export const artistSlugByAicId: Record<number, string> = {
+  35809: "claude-monet",
+  40810: "georges-seurat",
+  40610: "vincent-van-gogh",
+  35188: "vasily-kandinsky",
+  40482: "paul-cezanne",
+  3829: "gustave-caillebotte",
+  5383: "juan-sanchez-cotan",
+  37043: "j-m-w-turner",
+  34988: "winslow-homer",
+  37279: "james-mcneill-whistler",
+  31492: "katsushika-hokusai",
+  34946: "utagawa-hiroshige",
+  33890: "mary-cassatt",
+  40769: "rembrandt-van-rijn",
+  60819: "vilhelm-hammershoi",
+  42134: "el-greco",
+};
 
-  // ── Amara Okafor — Quiet Geometry ──────────────────────────────
-  {
-    id: "indigo-sequence-iv",
-    title: "Indigo Sequence IV",
-    artistId: "amara-okafor",
-    year: 2023,
-    medium: "Acrylic on linen",
-    era: "Emerging",
-    dimensions: "120 × 120 cm",
-    aspect: 1,
-    price: 12800,
-    description:
-      "The fourth work in Okafor's Indigo Sequence translates the repeating motifs of adire cloth into a grid of arcs and half-moons. The deep indigo is mixed by hand to match a cloth dyed by her mother in 1994.",
-    collection: "quiet-geometry",
-    featured: true,
-    art: { style: "geometric", palette: ["#efe6d6", "#2f4858", "#c0643f", "#e3b873", "#1f2f3b"], seed: 7 },
-  },
-  {
-    id: "harmattan-arc",
-    title: "Harmattan Arc",
-    artistId: "amara-okafor",
-    year: 2022,
-    medium: "Acrylic on linen",
-    era: "Emerging",
-    dimensions: "150 × 110 cm",
-    aspect: 110 / 150,
-    price: 11500,
-    description:
-      "Named after the dry, dusty wind that blows across West Africa each winter, this composition balances a burnt-orange arc against a pale, hazy ground — the sun as it appears through the dust.",
-    collection: "quiet-geometry",
-    featured: false,
-    art: { style: "geometric", palette: ["#ecdcc4", "#c0643f", "#8a3f25", "#2f4858", "#e7c48d"], seed: 29 },
-  },
-  {
-    id: "concentric-lagos",
-    title: "Concentric (Lagos)",
-    artistId: "amara-okafor",
-    year: 2024,
-    medium: "Acrylic on linen",
-    era: "Emerging",
-    dimensions: "100 × 100 cm",
-    aspect: 1,
-    price: 9900,
-    description:
-      "Rings radiate from an off-center point, echoing the traffic circles and the spreading sound of the city. A rare moment of motion in Okafor's otherwise still vocabulary.",
-    collection: "quiet-geometry",
-    featured: false,
-    art: { style: "orbit", palette: ["#eadfcc", "#2f4858", "#c0643f", "#e3b873"], seed: 53 },
-  },
+const featured = new Set([
+  "water-lilies",
+  "a-sunday-on-la-grande-jatte",
+  "the-bedroom",
+  "paris-street-rainy-day",
+  "the-great-wave",
+  "old-man-with-a-gold-chain",
+  "interior-the-music-room",
+  "stacks-of-wheat-end-of-summer",
+]);
 
-  // ── Lucas Bergström — Form & Shadow ────────────────────────────
-  {
-    id: "northern-room-07",
-    title: "Northern Room No. 7",
-    artistId: "lucas-bergstrom",
-    year: 2022,
-    medium: "Archival pigment print",
-    era: "Contemporary",
-    dimensions: "100 × 80 cm · Edition of 5",
-    aspect: 80 / 100,
-    price: 4200,
-    description:
-      "Taken at 2:14 p.m. on the shortest day of the year, in an empty apartment in Södermalm. The low sun cuts a single diagonal plane across the wall, dividing it into two shades of grey that exist for only a few minutes.",
-    collection: "form-and-shadow",
-    featured: true,
-    art: { style: "shadow", palette: ["#e2ded6", "#a9a398", "#6f6a62", "#cfc9be"], seed: 13 },
-  },
-  {
-    id: "stair-light",
-    title: "Stair, Light",
-    artistId: "lucas-bergstrom",
-    year: 2021,
-    medium: "Archival pigment print",
-    era: "Contemporary",
-    dimensions: "120 × 80 cm · Edition of 5",
-    aspect: 80 / 120,
-    price: 4600,
-    description:
-      "Light falls down a concrete stairwell in a series of overlapping planes. Bergström waited three weeks for clear skies to make this exposure.",
-    collection: "form-and-shadow",
-    featured: false,
-    art: { style: "shadow", palette: ["#dcd8d0", "#9d978d", "#5a5650", "#c4beb3"], seed: 31 },
-  },
-  {
-    id: "window-study-oslo",
-    title: "Window Study, Oslo",
-    artistId: "lucas-bergstrom",
-    year: 2023,
-    medium: "Archival pigment print",
-    era: "Contemporary",
-    dimensions: "90 × 120 cm · Edition of 3",
-    aspect: 120 / 90,
-    price: 5200,
-    description:
-      "A horizontal study in which a tall window projects its frame onto a warm plaster wall. The image hovers between photograph and abstract painting.",
-    collection: "form-and-shadow",
-    featured: false,
-    art: { style: "shadow", palette: ["#e8e1d4", "#b9ab95", "#7b6f5f", "#d6cbb8"], seed: 47 },
-  },
+const shortTitles: Record<string, string> = {
+  "a-sunday-on-la-grande-jatte": "A Sunday on La Grande Jatte",
+  "the-great-wave": "Under the Wave off Kanagawa",
+  "snow-at-benzaiten-shrine": "Snow at Benzaiten Shrine, Inokashira Pond",
+  "mishima-morning-mist": "Mishima: Morning Mist",
+  "the-bay-of-marseille": "The Bay of Marseille, Seen from L'Estaque",
+  "valley-of-aosta": "Valley of Aosta: Snowstorm, Avalanche, and Thunderstorm",
+  "nocturne-blue-and-gold": "Nocturne: Blue and Gold—Southampton Water",
+};
 
-  // ── Sofía Reyes — Horizons ─────────────────────────────────────
-  {
-    id: "sonora-at-dusk",
-    title: "Sonora at Dusk",
-    artistId: "sofia-reyes",
-    year: 2023,
-    medium: "Oil on canvas",
-    era: "Emerging",
-    dimensions: "110 × 160 cm",
-    aspect: 160 / 110,
-    price: 14200,
-    description:
-      "Bands of terracotta and rose stack towards a low, heavy sun. Painted from memory, the work recalls the evening drives of Reyes' childhood, when the desert seemed to slowly exhale the heat of the day.",
-    collection: "horizons",
-    featured: true,
-    art: { style: "horizon", palette: ["#f0dcc2", "#e2a877", "#c4724a", "#8a4a35", "#5b3428"], seed: 3 },
-  },
-  {
-    id: "the-long-coast",
-    title: "The Long Coast",
-    artistId: "sofia-reyes",
-    year: 2024,
-    medium: "Oil on canvas",
-    era: "Emerging",
-    dimensions: "90 × 180 cm",
-    aspect: 180 / 90,
-    price: 15800,
-    description:
-      "A panoramic composition of sea, sand and fog along the Pacific coast of Baja California. The palette is cooler than Reyes' desert works, with a single pale moon breaking the horizon.",
-    collection: "horizons",
-    featured: false,
-    art: { style: "horizon", palette: ["#e7e6df", "#b9c1c0", "#8b9ea2", "#5e7378", "#d8c6a8"], seed: 19 },
-  },
-  {
-    id: "heat-memory",
-    title: "Heat Memory",
-    artistId: "sofia-reyes",
-    year: 2022,
-    medium: "Gouache on paper",
-    era: "Emerging",
-    dimensions: "56 × 76 cm",
-    aspect: 76 / 56,
-    price: 3900,
-    description:
-      "A small, intimate work on paper. The horizon trembles in layers of ochre and pink, as if seen through rising heat.",
-    collection: "horizons",
-    featured: false,
-    art: { style: "horizon", palette: ["#f3e4cf", "#ebb48b", "#d68c6b", "#b0674f", "#e9c9a7"], seed: 61 },
-  },
+/** Artora's notes for works without a published museum description. */
+const artoraNotes: Record<string, string> = {
+  "houses-at-murnau":
+    "Kandinsky spent long periods from 1908 in the Bavarian market town of Murnau, working alongside Gabriele Münter. Here the town's houses are reduced to blocks of saturated, unmixed color — a step on his path from landscape towards pure abstraction.",
+  "valley-of-aosta":
+    "Turner made repeated journeys through the Alps, and storms, avalanches and shifting light were among his great subjects. In this late canvas the valley all but dissolves into swirling weather, the landscape described almost entirely through atmosphere.",
+  "cranes-on-snow-covered-pine":
+    "A tall, narrow nagaban-format woodblock print. Cranes — symbols of longevity in Japan — rest on a snow-laden pine, another emblem of endurance. Hokusai uses the vertical sheet to stack branch, bird and snow into a quietly rhythmic composition.",
+  "snow-at-benzaiten-shrine":
+    "From Hiroshige's series Snow, Moon, and Flowers at Famous Places. Snow settles on the shrine to the goddess Benzaiten at Inokashira Pond, on the outskirts of Edo, and the hushed palette makes the winter stillness almost audible.",
+  "mishima-morning-mist":
+    "From the Hōeidō edition of The Fifty-three Stations of the Tōkaidō, the series that made Hiroshige famous. Travellers set out from the post town of Mishima while the shrine gate and trees behind them fade into layers of grey morning mist.",
+};
 
-  // ── Noah Whitfield — Form & Shadow ─────────────────────────────
-  {
-    id: "river-stone-ii",
-    title: "River Stone II",
-    artistId: "noah-whitfield",
-    year: 2022,
-    medium: "Bronze",
-    era: "Late Modern",
-    dimensions: "64 × 48 × 40 cm",
-    aspect: 4 / 5,
-    price: 28000,
-    description:
-      "A smooth, ovoid form cast from a carved limestone original. The warm umber patina is worn to a soft gold where hands have touched it, inviting the viewer to do the same.",
-    collection: "form-and-shadow",
-    featured: true,
-    art: { style: "form", palette: ["#ebe6dd", "#6e5a45", "#b39a76", "#3e3226"], seed: 9 },
-  },
-  {
-    id: "held-weight",
-    title: "Held Weight",
-    artistId: "noah-whitfield",
-    year: 2020,
-    medium: "Bronze",
-    era: "Late Modern",
-    dimensions: "88 × 52 × 46 cm",
-    aspect: 4 / 5,
-    price: null,
-    description:
-      "Two rounded volumes lean into one another, each appearing to support the other. Whitfield made the piece after the death of his father. Not for sale.",
-    collection: "form-and-shadow",
-    featured: false,
-    art: { style: "form", palette: ["#e7e4dc", "#4f5a52", "#8fa092", "#2b322d"], seed: 27 },
-  },
+function eraFor(year: number): Era {
+  if (year < 1800) return "Old Masters";
+  if (year < 1900) return "19th Century";
+  return "Early Modern";
+}
 
-  // ── Inès Laurent — Ink & Silence / Quiet Geometry ──────────────
-  {
-    id: "ten-thousand-lines",
-    title: "Ten Thousand Lines",
-    artistId: "ines-laurent",
-    year: 2023,
-    medium: "Ink on paper",
-    era: "Contemporary",
-    dimensions: "120 × 90 cm",
-    aspect: 90 / 120,
-    price: 8600,
-    description:
-      "Each line was drawn by hand with a 0.1 mm pen over forty-one days. As the drawing progresses downward, tiny tremors accumulate — a quiet record of fatigue, weather and time.",
-    collection: "ink-and-silence",
-    featured: true,
-    art: { style: "lines", palette: ["#f2eee6", "#3d3a36", "#9b9389"], seed: 15 },
-  },
-  {
-    id: "breath-grid",
-    title: "Breath Grid",
-    artistId: "ines-laurent",
-    year: 2024,
-    medium: "Mixed media",
-    era: "Contemporary",
-    dimensions: "100 × 100 cm",
-    aspect: 1,
-    price: 7400,
-    description:
-      "A grid of graphite dots, each placed on an exhale. Where Laurent paused, the dots cluster; where she rushed, they thin out — a map of one long breath.",
-    collection: "quiet-geometry",
-    featured: false,
-    art: { style: "dots", palette: ["#f1ede5", "#3d3a36", "#b4aa9c"], seed: 33 },
-  },
-  {
-    id: "interval-in-grey",
-    title: "Interval in Grey",
-    artistId: "ines-laurent",
-    year: 2021,
-    medium: "Acrylic on linen",
-    era: "Contemporary",
-    dimensions: "150 × 120 cm",
-    aspect: 120 / 150,
-    price: null,
-    description:
-      "Horizontal bands of warm grey are separated by hand-ruled pencil lines at irregular intervals. Laurent calls the work 'a musical score for silence.' Held in a private collection.",
-    collection: "ink-and-silence",
-    featured: false,
-    art: { style: "lines", palette: ["#e9e5dd", "#7b756b", "#c2bbae"], seed: 44 },
-  },
-
-  // ── Mateo Álvarez — Quiet Geometry / Chromatic Fields ──────────
-  {
-    id: "facade-san-telmo",
-    title: "Façade, San Telmo",
-    artistId: "mateo-alvarez",
-    year: 2023,
-    medium: "Acrylic on linen",
-    era: "Late Modern",
-    dimensions: "130 × 100 cm",
-    aspect: 100 / 130,
-    price: 13400,
-    description:
-      "Rectangles of faded terracotta, slate blue and chalky white recall the layered walls of the San Telmo neighborhood. A single thin line of ochre marks the position of a long-lost doorway.",
-    collection: "quiet-geometry",
-    featured: true,
-    art: { style: "blocks", palette: ["#e7ddcb", "#9a6b52", "#536b78", "#d7b98a", "#2f2b27"], seed: 21 },
-  },
-  {
-    id: "tiled-entrance",
-    title: "Tiled Entrance",
-    artistId: "mateo-alvarez",
-    year: 2022,
-    medium: "Acrylic on linen",
-    era: "Late Modern",
-    dimensions: "100 × 100 cm",
-    aspect: 1,
-    price: 10800,
-    description:
-      "Inspired by the patterned zaguanes (entrance halls) of Buenos Aires, this square composition rearranges tile colors into an abstract, balanced grid.",
-    collection: "chromatic-fields",
-    featured: false,
-    art: { style: "blocks", palette: ["#ebe2d2", "#6f8a7c", "#b86b4b", "#d9c39b", "#33302b"], seed: 38 },
-  },
-  {
-    id: "wall-after-rain",
-    title: "Wall After Rain",
-    artistId: "mateo-alvarez",
-    year: 2024,
-    medium: "Oil on canvas",
-    era: "Late Modern",
-    dimensions: "160 × 120 cm",
-    aspect: 120 / 160,
-    price: 15600,
-    description:
-      "Two soft fields of darkened ochre and grey meet at an uneven seam — the way a city wall looks after an autumn storm. Álvarez's most painterly work to date.",
-    collection: "chromatic-fields",
-    featured: false,
-    art: { style: "field", palette: ["#e2dccf", "#8c8478", "#a57a4f", "#cbbfa9"], seed: 52 },
-  },
-  {
-    id: "quiet-orbit",
-    title: "Quiet Orbit",
-    artistId: "amara-okafor",
-    year: 2021,
-    medium: "Gouache on paper",
-    era: "Emerging",
-    dimensions: "76 × 56 cm",
-    aspect: 56 / 76,
-    price: 4800,
-    description:
-      "A small study on paper in which a single ochre circle drifts within a ring of indigo — the seed of what would later become the Indigo Sequence.",
-    collection: "quiet-geometry",
-    featured: false,
-    art: { style: "geometric", palette: ["#f0e7d8", "#2f4858", "#e3b873", "#c0643f", "#d4c3a6"], seed: 66 },
-  },
-];
-
-export const artworks: Artwork[] = seeds.map((a) => ({ ...a, image: `/art/${a.id}.svg` }));
+export const artworks: Artwork[] = museum.works.map((w) => {
+  const size = w.sizeCm ?? { height: 100, width: 100 };
+  const pixel = w.pixelSize;
+  const description = w.description ?? artoraNotes[w.slug];
+  if (!description) throw new Error(`Missing description for ${w.slug}`);
+  return {
+    id: w.slug,
+    title: w.title,
+    shortTitle: shortTitles[w.slug] ?? w.title,
+    artistId: artistSlugByAicId[w.artistAicId],
+    image: `/art/${w.slug}.jpg`,
+    texture: `/art/3d/${w.slug}.jpg`,
+    blurDataURL: w.blurDataURL,
+    dominantColor: w.dominantColor,
+    altText: w.altText ?? `${w.title}, by ${w.artistDisplay.split("\n")[0]}`,
+    year: w.year,
+    dateDisplay: w.dateDisplay,
+    medium: w.medium,
+    type: (w.type === "Print" ? "Print" : "Painting") as ArtworkType,
+    era: eraFor(w.year),
+    dimensions: w.dimensions,
+    sizeCm: size,
+    // Prefer the image's own proportions; the measured size can include margins.
+    aspect: pixel ? pixel.width / pixel.height : size.width / size.height,
+    description,
+    descriptionSource: w.description ? "museum" : "artora",
+    collection: w.collection,
+    featured: featured.has(w.slug),
+    source: {
+      museum: MUSEUM,
+      url: w.url,
+      creditLine: w.creditLine,
+      referenceNumber: w.referenceNumber,
+      placeOfOrigin: w.placeOfOrigin,
+    },
+  };
+});

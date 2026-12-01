@@ -1,59 +1,63 @@
-export type Medium =
-  | "Oil on canvas"
-  | "Acrylic on linen"
-  | "Ink on paper"
-  | "Gouache on paper"
-  | "Archival pigment print"
-  | "Bronze"
-  | "Mixed media";
+export type ArtworkType = "Painting" | "Print";
 
-export type Era = "Contemporary" | "Late Modern" | "Emerging";
+export type Era = "Old Masters" | "19th Century" | "Early Modern";
 
-/** Visual recipe used by scripts/generate-art.ts to render the demo image. */
-export type ArtStyle =
-  | "field"
-  | "horizon"
-  | "geometric"
-  | "orbit"
-  | "lines"
-  | "blocks"
-  | "ink"
-  | "dots"
-  | "shadow"
-  | "form";
+export interface MuseumSource {
+  museum: string;
+  /** Object page on the museum's website. */
+  url: string;
+  creditLine: string;
+  referenceNumber: string;
+  placeOfOrigin: string | null;
+}
 
 export interface Artwork {
   id: string;
   title: string;
+  /** Short title used on labels; long print-series titles are trimmed. */
+  shortTitle: string;
   artistId: string;
+  /** Page-quality image (served through next/image). */
   image: string;
+  /** Smaller image used as a WebGL texture in the 3D gallery. */
+  texture: string;
+  blurDataURL: string;
+  dominantColor: string;
+  altText: string;
   year: number;
-  medium: Medium;
+  dateDisplay: string;
+  medium: string;
+  type: ArtworkType;
   era: Era;
-  /** Physical size, e.g. "120 × 90 cm" */
+  /** Dimensions as published by the museum. */
   dimensions: string;
-  /** Width / height of the piece, used to size frames before images load. */
+  /** Physical size of the work, used to hang it at true scale. */
+  sizeCm: { height: number; width: number };
+  /** width / height */
   aspect: number;
-  /** Price in USD; null means "Not for sale". */
-  price: number | null;
   description: string;
+  /** Who wrote the description: the museum (CC BY 4.0) or Artora. */
+  descriptionSource: "museum" | "artora";
   collection: string;
   featured: boolean;
-  art: { style: ArtStyle; palette: string[]; seed: number };
+  source: MuseumSource;
 }
 
 export interface Artist {
   id: string;
   name: string;
-  portrait: string;
+  born: number;
+  died: number;
+  nationality: string;
+  /** Movement or tradition, e.g. "Impressionism". */
+  movement: string;
+  discipline: "Painting" | "Printmaking";
   shortBio: string;
   fullBio: string[];
-  specialty: string;
-  discipline: "Painting" | "Works on paper" | "Photography" | "Sculpture";
-  based: string;
-  born: number;
-  quote: string;
-  palette: string[];
+  /** A representative work shown in place of a portrait. */
+  featuredWorkId: string;
+  /** Museum agent id, used to link to the source record. */
+  aicId: number;
 }
 
 export interface Collection {
@@ -63,7 +67,7 @@ export interface Collection {
   description: string;
   /** Artwork used as the banner / room hero. */
   coverArtworkId: string;
-  /** Wall tone used for this room in the virtual gallery. */
+  /** Wall tone used for this room in the gallery. */
   wall: string;
 }
 
@@ -74,7 +78,6 @@ export interface Exhibition {
   status: "current" | "upcoming" | "past";
   startDate: string;
   endDate: string;
-  curator: string;
   location: string;
   description: string;
   coverArtworkId: string;

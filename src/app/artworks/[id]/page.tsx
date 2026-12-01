@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { DetailSkeleton } from "@/components/ui/DetailSkeleton";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Ruler, Tag } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Box, Landmark, MessageCircle } from "lucide-react";
 import { artworks, getArtist, getArtwork, getCollection, getRelatedArtworks } from "@/lib/data";
-import { formatPrice } from "@/lib/utils";
+import { lifespan } from "@/lib/utils";
 import { ArtImage } from "@/components/ui/ArtImage";
 import { ArtworkCard } from "@/components/artworks/ArtworkCard";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { DemoNotice } from "@/components/ui/DemoNotice";
-import { InquiryButton } from "@/components/artworks/InquiryButton";
 
 export function generateStaticParams() {
   return artworks.map((a) => ({ id: a.id }));
@@ -19,15 +19,30 @@ export async function generateMetadata({ params }: PageProps<"/artworks/[id]">):
   const { id } = await params;
   const art = getArtwork(id);
   if (!art) return { title: "Artwork not found" };
-  return { title: `${art.title} — ${getArtist(art.artistId)?.name}`, description: art.description };
+  const artist = getArtist(art.artistId);
+  return {
+    title: `${art.shortTitle} — ${artist?.name}`,
+    description: art.description.slice(0, 160),
+    openGraph: { images: [{ url: art.image, alt: art.altText }] },
+  };
 }
 
-export default async function ArtworkPage({ params }: PageProps<"/artworks/[id]">) {
+export default function ArtworkPage({ params }: PageProps<"/artworks/[id]">) {
+  // Reading params streams; the fallback keeps client navigations instant.
+  return (
+    <Suspense fallback={<DetailSkeleton label="Loading artwork" />}>
+      <ArtworkContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ArtworkContent({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const art = getArtwork(id);
   if (!art) notFound();
 
   const artist = getArtist(art.artistId)!;
+  const artistWork = getArtwork(artist.featuredWorkId);
   const collection = getCollection(art.collection);
   const related = getRelatedArtworks(art.id, 4);
 
@@ -43,11 +58,15 @@ export default async function ArtworkPage({ params }: PageProps<"/artworks/[id]"
         {/* Artwork on its wall */}
         <Reveal className="lg:col-span-7">
           <div className="flex min-h-[60vh] items-center justify-center bg-canvas px-[9%] py-[12%] lg:sticky lg:top-24">
-            <div
-              className="frame w-full"
-              style={{ maxWidth: art.aspect < 1 ? `${Math.max(art.aspect * 100, 55)}%` : "100%" }}
-            >
-              <ArtImage src={art.image} alt={`${art.title} by ${artist.name}`} aspect={art.aspect} sizes="(min-width:1024px) 55vw, 100vw" priority />
+            <div className="frame w-full" style={{ maxWidth: art.aspect < 1 ? `${Math.max(art.aspect * 100, 55)}%` : "100%" }}>
+              <ArtImage
+                src={art.image}
+                alt={art.altText}
+                blurDataURL={art.blurDataURL}
+                aspect={art.aspect}
+                sizes="(min-width:1024px) 55vw, 100vw"
+                priority
+              />
             </div>
           </div>
         </Reveal>
@@ -60,64 +79,94 @@ export default async function ArtworkPage({ params }: PageProps<"/artworks/[id]"
                 {collection.subtitle} · {collection.title}
               </Link>
             )}
-            <h1 className="display mt-5 text-6xl md:text-7xl">{art.title}</h1>
+            <h1 className="display mt-5 text-5xl md:text-6xl">{art.shortTitle}</h1>
+            {art.title !== art.shortTitle && <p className="mt-3 text-sm leading-relaxed text-taupe">{art.title}</p>}
             <p className="mt-4 text-lg text-graphite">
               <Link href={`/artists/${artist.id}`} className="link-underline pb-0.5 text-ink">
                 {artist.name}
               </Link>
-              , {art.year}
+              , {art.dateDisplay}
             </p>
           </Reveal>
 
           <Reveal delay={0.15}>
             <dl className="mt-10 divide-y divide-ink/10 border-y border-ink/10 text-sm">
               {[
-                ["Year", art.year],
+                ["Date", art.dateDisplay],
                 ["Medium", art.medium],
                 ["Dimensions", art.dimensions],
-                ["Era", art.era],
-              ].map(([k, v]) => (
-                <div key={k} className="flex justify-between gap-6 py-4">
-                  <dt className="text-taupe">{k}</dt>
-                  <dd className="text-right">{v}</dd>
-                </div>
-              ))}
+                ["Origin", art.source.placeOfOrigin],
+                ["Period", art.era],
+              ]
+                .filter(([, v]) => v)
+                .map(([k, v]) => (
+                  <div key={k} className="flex justify-between gap-6 py-4">
+                    <dt className="shrink-0 text-taupe">{k}</dt>
+                    <dd className="text-right">{v}</dd>
+                  </div>
+                ))}
             </dl>
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-6">
-              <div>
-                <p className="eyebrow">{art.price ? "Price" : "Availability"}</p>
-                <p className="display mt-2 text-4xl">{formatPrice(art.price)}</p>
-              </div>
-              <InquiryButton title={art.title} available={art.price !== null} />
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href={`/gallery?room=${art.collection}&artwork=${art.id}`}>
+                <Box className="size-3.5" /> See it in the 3D gallery
+              </ButtonLink>
+              <ButtonLink href={`/contact?artwork=${art.id}`} variant="outline">
+                <MessageCircle className="size-3.5" /> Ask about this work
+              </ButtonLink>
             </div>
-            <DemoNotice className="mt-4">Demo listing — purchases and inquiries are not processed.</DemoNotice>
           </Reveal>
 
           <Reveal delay={0.2}>
             <div className="mt-14">
-              <p className="eyebrow">Curatorial note</p>
-              <p className="mt-5 font-serif text-2xl leading-snug">{art.description}</p>
-              <div className="mt-6 flex gap-6 text-xs text-taupe">
-                <span className="flex items-center gap-1.5">
-                  <Ruler className="size-3.5" /> Shown at true relative scale in the gallery
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Tag className="size-3.5" /> Ref. AR-{String(artworks.indexOf(art) + 101)}
-                </span>
-              </div>
+              <p className="eyebrow">{art.descriptionSource === "museum" ? "About the work" : "Artora note"}</p>
+              <p className="mt-5 font-serif text-xl leading-snug md:text-2xl">{art.description}</p>
+              {art.descriptionSource === "museum" && (
+                <p className="mt-4 text-xs text-taupe">
+                  Text: {art.source.museum}, licensed under{" "}
+                  <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline underline-offset-2">
+                    CC BY 4.0
+                  </a>
+                  .
+                </p>
+              )}
+            </div>
+          </Reveal>
+
+          {/* Source & rights */}
+          <Reveal delay={0.25}>
+            <div className="mt-14 border border-ink/10 p-6">
+              <p className="eyebrow flex items-center gap-2">
+                <Landmark className="size-3.5" /> Collection
+              </p>
+              <p className="mt-3 text-sm">{art.source.museum}</p>
+              <p className="mt-1 text-sm text-graphite">{art.source.creditLine}</p>
+              <p className="mt-1 text-xs text-taupe">Reference {art.source.referenceNumber} · Public domain (CC0)</p>
+              <a
+                href={art.source.url}
+                target="_blank"
+                rel="noreferrer"
+                className="link-underline mt-4 inline-flex items-center gap-1 pb-0.5 text-[13px]"
+              >
+                View the museum record <ArrowUpRight className="size-3" />
+              </a>
             </div>
           </Reveal>
 
           {/* About the artist */}
-          <Reveal delay={0.25}>
-            <div className="mt-14 flex gap-5 bg-canvas p-6">
-              <div className="w-24 shrink-0">
-                <ArtImage src={artist.portrait} alt={`Portrait of ${artist.name}`} aspect={4 / 5} sizes="96px" />
-              </div>
+          <Reveal delay={0.3}>
+            <div className="mt-6 flex gap-5 bg-canvas p-6">
+              {artistWork && (
+                <div className="w-24 shrink-0">
+                  <ArtImage src={artistWork.image} alt="" blurDataURL={artistWork.blurDataURL} aspect={4 / 5} sizes="96px" />
+                </div>
+              )}
               <div className="min-w-0">
                 <p className="eyebrow">About the artist</p>
                 <p className="mt-2 font-serif text-2xl">{artist.name}</p>
+                <p className="text-xs text-taupe">
+                  {artist.nationality}, {lifespan(artist)}
+                </p>
                 <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-graphite">{artist.shortBio}</p>
                 <Link href={`/artists/${artist.id}`} className="link-underline mt-3 inline-flex items-center gap-1 pb-0.5 text-[13px]">
                   View profile <ArrowUpRight className="size-3" />

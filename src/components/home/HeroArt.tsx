@@ -27,7 +27,7 @@ export function HeroArt({ works }: { works: [Artwork, Artwork, Artwork] }) {
       <motion.div style={{ y: y2 }} className="absolute left-0 top-[14%] z-10 w-[38%]">
         <motion.div {...enter(0.35)}>
           <Link href={`/artworks/${left.id}`} className="frame-light block transition-transform duration-700 hover:-translate-y-1">
-            <ArtImage src={left.image} alt={left.title} aspect={left.aspect} sizes="20vw" priority />
+            <ArtImage src={left.image} alt={left.altText} blurDataURL={left.blurDataURL} aspect={left.aspect} sizes="20vw" priority />
           </Link>
         </motion.div>
       </motion.div>
@@ -35,10 +35,10 @@ export function HeroArt({ works }: { works: [Artwork, Artwork, Artwork] }) {
       <motion.div style={{ y: y1 }} className="absolute left-[24%] top-[4%] z-20 w-[52%]">
         <motion.div {...enter(0.15)}>
           <Link href={`/artworks/${main.id}`} className="frame block transition-transform duration-700 hover:-translate-y-1">
-            <ArtImage src={main.image} alt={main.title} aspect={main.aspect} sizes="30vw" priority />
+            <ArtImage src={main.image} alt={main.altText} blurDataURL={main.blurDataURL} aspect={main.aspect} sizes="30vw" priority />
           </Link>
           <p className="mt-5 text-center text-[11px] uppercase tracking-[0.2em] text-taupe">
-            {main.title} · {main.year}
+            {main.shortTitle} · {main.dateDisplay}
           </p>
         </motion.div>
       </motion.div>
@@ -46,7 +46,7 @@ export function HeroArt({ works }: { works: [Artwork, Artwork, Artwork] }) {
       <motion.div style={{ y: y3 }} className="absolute bottom-[6%] right-0 z-30 w-[36%]">
         <motion.div {...enter(0.55)}>
           <Link href={`/artworks/${right.id}`} className="frame-light block transition-transform duration-700 hover:-translate-y-1">
-            <ArtImage src={right.image} alt={right.title} aspect={right.aspect} sizes="20vw" priority />
+            <ArtImage src={right.image} alt={right.altText} blurDataURL={right.blurDataURL} aspect={right.aspect} sizes="20vw" priority />
           </Link>
         </motion.div>
       </motion.div>

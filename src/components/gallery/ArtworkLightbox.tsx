@@ -6,7 +6,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import type { Artwork } from "@/lib/types";
 import { getArtist, getCollection } from "@/lib/data";
-import { formatPrice } from "@/lib/utils";
 
 interface Props {
   works: Artwork[];
@@ -41,7 +40,7 @@ export function ArtworkLightbox({ works, index, onClose, onIndexChange }: Props)
         <motion.div
           role="dialog"
           aria-modal="true"
-          aria-label={art.title}
+          aria-label={art.shortTitle}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -79,7 +78,7 @@ export function ArtworkLightbox({ works, index, onClose, onIndexChange }: Props)
                   }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- sized by its frame */}
-                  <img src={art.image} alt={art.title} className="size-full object-cover" />
+                  <img src={art.image} alt={art.altText} className="size-full object-cover" />
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -110,20 +109,20 @@ function LightboxInfo({ art }: { art: Artwork }) {
       className="flex flex-col justify-center lg:col-span-4"
     >
       <p className="eyebrow">{collection?.title}</p>
-      <h2 className="display mt-4 text-5xl">{art.title}</h2>
+      <h2 className="display mt-4 text-4xl md:text-5xl">{art.shortTitle}</h2>
       <p className="mt-3 text-graphite">
         <Link href={`/artists/${art.artistId}`} className="link-underline">
           {artist?.name}
         </Link>
-        , {art.year}
+        , {art.dateDisplay}
       </p>
       <dl className="mt-8 grid grid-cols-2 gap-y-4 border-t border-ink/10 pt-6 text-sm">
         <dt className="text-taupe">Medium</dt>
         <dd>{art.medium}</dd>
         <dt className="text-taupe">Dimensions</dt>
         <dd>{art.dimensions}</dd>
-        <dt className="text-taupe">Price</dt>
-        <dd>{formatPrice(art.price)}</dd>
+        <dt className="text-taupe">Collection</dt>
+        <dd>{art.source.museum}</dd>
       </dl>
       <p className="mt-6 line-clamp-4 text-sm leading-relaxed text-graphite">{art.description}</p>
       <Link

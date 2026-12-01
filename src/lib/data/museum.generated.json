@@ -1,0 +1,854 @@
+{
+  "source": "Art Institute of Chicago API",
+  "fetchedAt": "2026-12-01",
+  "works": [
+    {
+      "slug": "water-lilies",
+      "collection": "chromatic-fields",
+      "aicId": 16568,
+      "title": "Water Lilies",
+      "artistAicId": 35809,
+      "artistDisplay": "Claude Monet (French, 1840–1926)",
+      "dateDisplay": "1906",
+      "year": 1906,
+      "medium": "Oil on canvas",
+      "type": "Painting",
+      "dimensions": "89.9 × 94.1 cm (35 3/8 × 37 1/16 in.); Framed: 103.2 × 107 × 5.8 cm (40 5/8 × 42 1/8 × 2 1/4 in.)",
+      "sizeCm": {
+        "height": 89,
+        "width": 94
+      },
+      "pixelSize": {
+        "width": 8808,
+        "height": 8460
+      },
+      "altText": "Painting of a pond seen up close spotted with thickly painted pink and white water lilies and a shadow across the top third of the picture.",
+      "creditLine": "Mr. and Mrs. Martin A. Ryerson Collection",
+      "placeOfOrigin": "France",
+      "referenceNumber": "1933.1157",
+      "shortDescription": null,
+      "description": "Little did Claude Monet know that the water garden he created three years after buying his Giverny, France, property in 1890 would become his primary inspiration over the next two and a half decades. These paintings, numbering around 250, mark Monet’s artistic journey from more straightforward depictions of the pond spanned by the wooden Japanese bridge to the monumental and near-abstract series on the water lily theme he made in preparation for his murals at the Musée de l’Orangerie in Paris between 1914 and 1926. Water Lilies , one of a group of paintings on the subject made between 1903 and 1908, comes at the midpoint of Monet’s developing style and spatial experimentations. The nearly square format underscores his move away from painting the conventional zones of land, sky, and water to focus solely on the water’s surface. Clusters of water lilies at bottom left and top right frame a watery path, while the water’s surface reflects trees and clouds. Although the dreamlike quality of floating forms might seem to be a natural development for the artist, he considered these works “an obsession,” a sentiment borne out by technical examinations on the Art Institute’s canvas, revealing many significant changes made to the painting in progress.",
+      "url": "https://www.artic.edu/artworks/16568",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAPABADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAgT/xAAbEAACAgMBAAAAAAAAAAAAAAABAgARAxIhcf/EABUBAQEAAAAAAAAAAAAAAAAAAAME/8QAFhEAAwAAAAAAAAAAAAAAAAAAAAER/9oADAMBAAIRAxEAPwCVUdV2JHgidbAoHsnx5xw9ETZ9hQsGNET1n//Z",
+      "dominantColor": "#486878"
+    },
+    {
+      "slug": "a-sunday-on-la-grande-jatte",
+      "collection": "chromatic-fields",
+      "aicId": 27992,
+      "title": "A Sunday on La Grande Jatte — 1884",
+      "artistAicId": 40810,
+      "artistDisplay": "Georges Seurat (French, 1859–1891)",
+      "dateDisplay": "1884–86, border added 1888–89",
+      "year": 1884,
+      "medium": "Oil on canvas",
+      "type": "Painting",
+      "dimensions": "207.5 × 308.1 cm (81 3/4 × 121 1/4 in.)",
+      "sizeCm": {
+        "height": 207,
+        "width": 308
+      },
+      "pixelSize": {
+        "width": 9310,
+        "height": 6237
+      },
+      "altText": "Large painting of people in a crowded park, brushstrokes are dots.",
+      "creditLine": "Helen Birch Bartlett Memorial Collection",
+      "placeOfOrigin": "France",
+      "referenceNumber": "1926.224",
+      "shortDescription": "For his largest and best-known painting, Georges Seurat depicted Parisians enjoying all sorts of leisurely activities—strolling, lounging, sailing, and fishing—in the park called La Grande Jatte on the River Seine. He used an innovative technique called Pointillism that was inspired by optical and color theory, applying tiny dabs of different colored paint that viewers would see as a single, and Seurat believed, more brilliant hue.",
+      "description": "In Ferris Bueller’s Day Off , Ferris’s best friend Cameron Frye intensely studies this nearly ten-foot-wide painting during a scene set at the Art Institute. Featuring people of every age and social class on the banks of the River Seine, A Sunday on La Grande Jatte—1884 has captivated visitors ever since its arrival at the museum in 1924. If we, like Cameron, come closer to the painting, figures and forms dissolve into dots and dashes of complementary colors laid side by side, characteristic of Seurat’s pointillist technique. Many smaller painted and drawn sketches and several larger canvases, in which Seurat laid out the parameters for the landscape and figures, led up to this majestically composed scene. Seurat returned to the work two years after its start date, amplifying the silhouettes of some figures and adding others. Some of these, like the monkey on the leash, seem so integral to the final composition that it is hard to imagine them as add-ons, but others, like the man carrying a rolled newspaper in the furthest distance, are barely noticeable. To the artist, however, every decision was essential to his aim of making a painting of modern life equivalent to a classical Greek frieze.",
+      "url": "https://www.artic.edu/artworks/27992",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAALABADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAT/xAAcEAACAwEAAwAAAAAAAAAAAAABAgADESESMZH/xAAVAQEBAAAAAAAAAAAAAAAAAAAAAv/EABYRAQEBAAAAAAAAAAAAAAAAAAARQf/aAAwDAQACEQMRAD8AWCljj+O4NLHOSS5KdULnT0g/JO7s7MGO9gsW9mTNK//Z",
+      "dominantColor": "#485848"
+    },
+    {
+      "slug": "the-bedroom",
+      "collection": "chromatic-fields",
+      "aicId": 28560,
+      "title": "The Bedroom",
+      "artistAicId": 40610,
+      "artistDisplay": "Vincent van Gogh (Dutch, 1853–1890)",
+      "dateDisplay": "1889",
+      "year": 1889,
+      "medium": "Oil on canvas",
+      "type": "Painting",
+      "dimensions": "73.6 × 92.3 cm (29 × 36 5/8 in.); Framed: 88.9 × 108 × 8.9 cm (35 × 42 1/2 × 3 1/2 in.)",
+      "sizeCm": {
+        "height": 73,
+        "width": 92
+      },
+      "pixelSize": {
+        "width": 12614,
+        "height": 9875
+      },
+      "altText": "Painting of bedroom, blue walls, green window, tan bed, red bedding.",
+      "creditLine": "Helen Birch Bartlett Memorial Collection",
+      "placeOfOrigin": "Saint-Rémy-de-Provence",
+      "referenceNumber": "1926.417",
+      "shortDescription": "In 1888, Van Gogh moved into his own home in Arles, France. He dubbed it the “Studio of the South,” hoping that fellow artists would join him there to work. This is one of three versions he painted of his beloved Arles bedroom. While its vivid palette and dramatic perspective seem to burst with nervous vitality, Van Gogh intended the painting \"to express utter repose.\"",
+      "description": "Perhaps the most famous depiction of a bedroom in Western art history, this vibrant painting documents Vincent van Gogh’s sleeping quarters in his beloved “Yellow House” in Arles, France. The composition exists in three versions, the first of which Van Gogh conceived in October 1888, a month after he moved into the home. In a letter to his brother Theo, he described having painted “the walls pale lilac, the floor in a broken and faded red, the chairs and the bed chrome yellow, the pillows and the sheet very pale lemon green, the bedspread blood-red, the dressing table orange, the washbasin blue, the window green.” With its bold colors, thick and broken brushwork, and sharply receding lines, the picture might suggest a nervous energy. But the artist understood it as a calming and restful image. The painting in the Art Institute’s collection is Van Gogh’s second version of the scene, made nearly a year after the first, in September 1889. He produced a third, smaller version at the same time as a gift for his mother and sister.",
+      "url": "https://www.artic.edu/artworks/28560",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAANABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAgAB/8QAHxAAAgIBBAMAAAAAAAAAAAAAAQIAESESEzFBQmGh/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgP/xAAYEQEBAQEBAAAAAAAAAAAAAAABAgARMf/aAAwDAQACEQMRAD8AvJRVUOaj3lKlApN41EV8moQFoDuFlUE49yNN9EcpmfE3/9k=",
+      "dominantColor": "#a87808"
+    },
+    {
+      "slug": "improvisation-no-30-cannons",
+      "collection": "chromatic-fields",
+      "aicId": 8991,
+      "title": "Improvisation No. 30 (Cannons)",
+      "artistAicId": 35188,
+      "artistDisplay": "Vasily Kandinsky\nBorn Moscow (formerly Russian Empire, now Russia), 1866; died Neuilly-sur-Seine, France, 1944",
+      "dateDisplay": "1913",
+      "year": 1913,
+      "medium": "Oil on canvas",
+      "type": "Painting",
+      "dimensions": "111 × 111.3 cm (43 11/16 × 43 13/16 in.)",
+      "sizeCm": {
+        "height": 111,
+        "width": 111
+      },
+      "pixelSize": {
+        "width": 10199,
+        "height": 10244
+      },
+      "altText": "Abstract painting in various bright colors—yellow, blue, red, green, orange, pink—with lines indicating building-like structures as well as canons in the lower right corner.",
+      "creditLine": "Arthur Jerome Eddy Memorial Collection",
+      "placeOfOrigin": "Germany",
+      "referenceNumber": "1931.511",
+      "shortDescription": "In his 1912 book Concerning the Spiritual in Art , Vasily Kandinsky advocated for an art that could move beyond imitation of the physical world, inspiring, as he put it, “vibrations in the soul.” Between 1910 and 1914 he produced a series of “improvisations,\" which he described as unconscious, spontaneous expressions. This painting—one of his first improvisations—is a standout work within the museum's modern art collection.",
+      "description": "In his 1912 book Concerning the Spiritual in Art , Vasily Kandinsky made an analogy between music and painting as two means of abstraction, a radical mode of artmaking that freed color and line from their traditionally representational functions. Between 1910 and 1914 he produced “improvisations,” works he described as unconscious, spontaneous expressions. Kandinsky commented on Improvisation No. 30 (Cannons) in a letter to Arthur Jerome Eddy, a friend and collector from Chicago: “The cannons . . . could probably be explained by the constant war talk going on through the year [but] the true contents are what the spectator experiences while under the effect of the forms and color combinations of the picture.”",
+      "url": "https://www.artic.edu/artworks/8991",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAQABADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAwT/xAAeEAACAgEFAQAAAAAAAAAAAAABAgMRAAQTIVFhEv/EABQBAQAAAAAAAAAAAAAAAAAAAAP/xAAYEQADAQEAAAAAAAAAAAAAAAAAARECIf/aAAwDAQACEQMRAD8AnlhhGpjeNrsUNzlb8HXmWQKBOW+AGBF9V2MCbRhhGCDS8UMc7yLSKGC8UbvD11UTLjh//9k=",
+      "dominantColor": "#a89888"
+    },
+    {
+      "slug": "bordighera",
+      "collection": "chromatic-fields",
+      "aicId": 81537,
+      "title": "Bordighera",
+      "artistAicId": 35809,
+      "artistDisplay": "Claude Monet (French, 1840–1926)",
+      "dateDisplay": "1884",
+      "year": 1884,
+      "medium": "Oil on canvas",
+      "type": "Painting",
+      "dimensions": "65 × 80.8 cm (25 5/8 × 31 13/16 in.); Framed: 80.4 × 96.6 × 8.3 cm (31 5/8 × 38 × 3 1/4 in.)",
+      "sizeCm": {
+        "height": 65,
+        "width": 80
+      },
+      "pixelSize": {
+        "width": 6018,
+        "height": 4842
+      },
+      "altText": "Bright landscape painting featuring spindly trees with lush leaves surrounded by light-green foliage, a small town visible between the trees at center, and a calm blue sea in the background.",
+      "creditLine": "Potter Palmer Collection",
+      "placeOfOrigin": "France",
+      "referenceNumber": "1922.426",
+      "shortDescription": "Monet created this painting in 1884 when he traveled to Bordighera, a town on the Italian Riviera. In a letter to sculptor Auguste Rodin, he described his efforts to capture the brilliant Mediterranean light, declaring that he was “fencing, wrestling, with the sun.” In this light-drenched composition painted from a hilltop vantage point, the sea is barely visible through the interlaced trunks of pine trees.",
+      "description": "Early in 1884 Claude Monet traveled to Bordighera, a town on the Italian Riviera near the border between Italy and France, for a working visit of three weeks that turned into nearly three months. In a letter to sculptor Auguste Rodin describing his efforts to capture the brilliant Mediterranean light, Monet declared that he was “fencing, wrestling, with the sun.” In other letters he complained of the impossibility of finding a suitable subject amid the region’s abundant vegetation. In this sun-drenched composition painted from a hilltop vantage point, the sea is barely visible through the interlaced trunks of local pine trees.",
+      "url": "https://www.artic.edu/artworks/81537",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAANABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAgQF/8QAIBAAAgEDBAMAAAAAAAAAAAAAAQIDABEhBBITMVFhwf/EABUBAQEAAAAAAAAAAAAAAAAAAAED/8QAGhEAAQUBAAAAAAAAAAAAAAAAAAECERIhQf/aAAwDAQACEQMRAD8AhnRgBxsTc92zb7RhlGm1CNIxA9jultLE5OMVnOWMh3NcLgjzU0fbgRh//9k=",
+      "dominantColor": "#282828"
+    },
+    {
+      "slug": "the-basket-of-apples",
+      "collection": "quiet-geometry",
+      "aicId": 111436,
+      "title": "The Basket of Apples",
+      "artistAicId": 40482,
+      "artistDisplay": "Paul Cezanne (French, 1839–1906)",
+      "dateDisplay": "c. 1893",
+      "year": 1887,
+      "medium": "Oil on canvas",
+      "type": "Painting",
+      "dimensions": "65 × 80 cm (25 7/16 × 31 1/2 in.); Framed: 88 × 104.2 × 9.6 cm (34 5/8 × 41 × 3 3/4 in.)",
+      "sizeCm": {
+        "height": 65,
+        "width": 80
+      },
+      "pixelSize": {
+        "width": 12640,
+        "height": 10094
+      },
+      "altText": "Painting of a basket of green and red-yellow apples spilling over into a white cloth placed on a wooden table, with a dark green bottle and a plate of pale biscuits behind.",
+      "creditLine": "Helen Birch Bartlett Memorial Collection",
+      "placeOfOrigin": "France",
+      "referenceNumber": "1926.252",
+      "shortDescription": null,
+      "description": "In many ways Paul Cezanne was the odd man out among the artists branded as “Impressionists”—those who showed their works outside of France’s state-sponsored Salon exhibitions. Early on, he painted landscapes, the typical Impressionist subject, but his arresting and complex still lifes changed the traditional nature morte (dead nature) genre and continue to puzzle and tantalize today. At first glance, The Basket of Apples , the first of Cezanne’s works to enter the museum’s collection, appears to be a fruit-laden table setting anchored by a wine bottle. Closer looking reveals shifts in reality conveyed by the misaligned tabletop, tilted bottle, cascading apples, and the precarious tower of cookies known as langues de chat (cat tongues), which magically stop just short of falling out of the picture. Furthering the sense of what has been called the artist’s “controlled chaos” are the shifts in brushwork from the thick strokes used to model fruits within the cloth’s thick sculptural forms to the sketch-like marks used around the edges of both the table and the cloth. Cezanne rarely signed his paintings, so his signature at the bottom left suggests the importance he ascribed to this painting or to its original owner.",
+      "url": "https://www.artic.edu/artworks/111436",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAANABADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAwT/xAAeEAACAgICAwAAAAAAAAAAAAABAgMRACEEYTFRcf/EABUBAQEAAAAAAAAAAAAAAAAAAAID/8QAFxEBAQEBAAAAAAAAAAAAAAAAEQEAIf/aAAwDAQACEQMRAD8AhWWdhIFctdgA7HXzHXlMFQyLs+eveJC6xciOFo1dTq6o7ymZFk46IAFtiLHV5J45WRN//9k=",
+      "dominantColor": "#788878"
+    },
+    {
+      "slug": "paris-street-rainy-day",
+      "collection": "quiet-geometry",
+      "aicId": 20684,
+      "title": "Paris Street; Rainy Day",
+      "artistAicId": 3829,
+      "artistDisplay": "Gustave Caillebotte (French, 1848–1894)",
+      "dateDisplay": "1877",
+      "year": 1877,
+      "medium": "Oil on canvas",
+      "type": "Painting",
+      "dimensions": "212.2 × 276.2 cm (83 1/2 × 108 3/4 in.); Framed: 241.3 × 306.1 × 10.2 cm (95 × 120 1/2 × 4 in.)",
+      "sizeCm": {
+        "height": 212,
+        "width": 276
+      },
+      "pixelSize": {
+        "width": 9987,
+        "height": 7755
+      },
+      "altText": "Life-size painting of an urban scene in Paris. A man in a top hat holding an umbrella and a woman in a long fashionable dark dress walk arm in arm toward the viewer as other city dwellers with umbrellas walk in various directions across cobblestone roads and sidewalks.",
+      "creditLine": "Charles H. and Mary F. S. Worcester Collection",
+      "placeOfOrigin": "Paris",
+      "referenceNumber": "1964.336",
+      "shortDescription": "Considered Caillebotte’s masterpiece, this view of a busy intersection captures both an everyday moment and all that was new in a rapidly changing Paris. The clothes are the latest fashion. The retractable umbrella was just invented. And a decades-long renovation had transformed the medieval streets of Paris into grand boulevards, like the ones seen here. It's a painting you want to walk into.",
+      "description": "This monumental painting is Gustave Caillebotte’s largest, most ambitious work and has been a visitor favorite since the Art Institute acquired it in 1964, well before the artist’s contributions to the Impressionist movement were widely recognized. Caillebotte captured a busy intersection of Paris that was only a short walk from his home. In fact, his paintings of Paris rarely depict areas beyond his familiar neighborhoods. Caillebotte demonstrated his affinity with the Impressionists through his subject of modern urban life but approached these settings with a more Realist technique. The dramatic cropping of the scene may have been inspired by the newly popularized medium of photography; the two central figures seem to be walking straight into the viewer as something captures their attention outside of the frame. At the time, artists rarely attempted to depict people in motion; Caillebotte carefully placed each of the background figures to evoke the feeling of bustling city streets. When he started exhibiting with the Impressionists, Caillebotte also focused on portraying the atmosphere of his scenes; here, instead of explicitly painting raindrops to indicate the weather, he suggests it through the incorporation of newly available retractable umbrellas and the subtle reflections on the wet cobblestones.",
+      "url": "https://www.artic.edu/artworks/20684",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAMABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABQQG/8QAJBAAAQIFAgcAAAAAAAAAAAAAAQIDAAQREjEFEyEjQVFhkcH/xAAUAQEAAAAAAAAAAAAAAAAAAAAA/8QAFxEAAwEAAAAAAAAAAAAAAAAAAAERIf/aAAwDAQACEQMRAD8AtbnHA2w4GjtkWitBnvBE9rCZkG4thKUnNemPcJSfMZbSocAPkZvVW0sBlCMG9Jr4goNR/9k=",
+      "dominantColor": "#b8b8b8"
+    },
+    {
+      "slug": "houses-at-murnau",
+      "collection": "quiet-geometry",
+      "aicId": 129849,
+      "title": "Houses at Murnau",
+      "artistAicId": 35188,
+      "artistDisplay": "Vasily Kandinsky\nBorn Moscow (formerly Russian Empire, now Russia), 1866; died Neuilly-sur-Seine, France, 1944",
+      "dateDisplay": "1909",
+      "year": 1909,
+      "medium": "Oil on cardboard",
+      "type": "Painting",
+      "dimensions": "49 × 64 cm (19 1/4 × 25 in.)",
+      "sizeCm": {
+        "height": 49,
+        "width": 64
+      },
+      "pixelSize": {
+        "width": 2920,
+        "height": 2250
+      },
+      "altText": "A work made of oil on cardboard.",
+      "creditLine": "Bequest of Katharine Kuh",
+      "placeOfOrigin": "Germany",
+      "referenceNumber": "1994.33",
+      "shortDescription": null,
+      "description": null,
+      "url": "https://www.artic.edu/artworks/129849",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAMABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAgMEBf/EACEQAAEDAwQDAAAAAAAAAAAAAAIBAxEABBITIUFhBSMy/8QAFQEBAQAAAAAAAAAAAAAAAAAAAwT/xAAZEQADAAMAAAAAAAAAAAAAAAAAAQIDESH/2gAMAwEAAhEDEQA/AMq6MtElIgBYHFG0+kXnqmW3ita1F1JRSHYS2juiatW3tTPL1uCIwtXk6aRC81FeVxpSOoTfT//Z",
+      "dominantColor": "#283838"
+    },
+    {
+      "slug": "the-bay-of-marseille",
+      "collection": "quiet-geometry",
+      "aicId": 16487,
+      "title": "The Bay of Marseille, Seen from L'Estaque",
+      "artistAicId": 40482,
+      "artistDisplay": "Paul Cezanne (French, 1839–1906)",
+      "dateDisplay": "c. 1885",
+      "year": 1880,
+      "medium": "Oil on canvas",
+      "type": "Painting",
+      "dimensions": "80.2 × 100.6 cm (31 5/8 × 39 5/8 in.); Framed: 107.4 × 127.4 × 10.5 cm (42 1/4 × 50 1/8 × 4 1/8 in.)",
+      "sizeCm": {
+        "height": 80,
+        "width": 100
+      },
+      "pixelSize": {
+        "width": 12821,
+        "height": 10275
+      },
+      "altText": "Impressionist sea landscape, tan houses, blue ocean, distant mountains.",
+      "creditLine": "Mr. and Mrs. Martin A. Ryerson Collection",
+      "placeOfOrigin": "France",
+      "referenceNumber": "1933.1116",
+      "shortDescription": null,
+      "description": "In a letter to his friend and teacher Camille Pissarro , Paul Cézanne compared the view of the sea from L’Estaque to a playing card, with its simple shapes and colors. The landscape’s configuration and color fascinated him. This painting is one of more than a dozen such vistas created by the artist during the 1880s. Cézanne divided the canvas into four zones—architecture, water, mountain, and sky. Although these four elements are seen repeatedly in Impressionist paintings, Cézanne’s work is very different from that of his fellow artists. Whereas their primary purpose was to record the transient effects of light, Cézanne was interested in the underlying structure and composition of the views he painted. Filling the canvas with shapes defined by strong, contrasting colors and a complex grid of horizontal, vertical, and diagonal lines, he created a highly compact, dynamic pattern of water, sky, land, and village that at once refers back to traditionally structured landscape paintings and looks forward to the innovations of Cubism. Using blocklike brushstrokes to build the space, Cézanne created a composition that seems both two- and three-dimensional. Not locked tightly in place, his forms appear to touch and shift continually, creating a sense of volume and space that strengthens the composition and brings it to life.",
+      "url": "https://www.artic.edu/artworks/16487",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAANABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAwEC/8QAIBAAAgEDBAMAAAAAAAAAAAAAAQIRAAMEEiEiMUFRof/EABUBAQEAAAAAAAAAAAAAAAAAAAEC/8QAGREAAgMBAAAAAAAAAAAAAAAAAAECA0FR/9oADAMBAAIRAxEAPwDb5qgEGyRHg0a53IabQ791b6KEJ3ktHdGuOrb6iDE/JoVi0lw4f//Z",
+      "dominantColor": "#8898a8"
+    },
+    {
+      "slug": "still-life-with-game-fowl",
+      "collection": "quiet-geometry",
+      "aicId": 84709,
+      "title": "Still Life with Game Fowl",
+      "artistAicId": 5383,
+      "artistDisplay": "Juan Sánchez Cotán (Spanish, 1560–1627)",
+      "dateDisplay": "c. 1600–3",
+      "year": 1600,
+      "medium": "Oil on canvas",
+      "type": "Painting",
+      "dimensions": "67.8 × 88.7 cm (26 11/16 × 34 15/16 in.); Framed: 86.4 × 108 × 7 cm (34 × 42 1/2 × 2 3/4 in.)",
+      "sizeCm": {
+        "height": 67,
+        "width": 88
+      },
+      "pixelSize": {
+        "width": 11148,
+        "height": 8546
+      },
+      "altText": "Still life painting of dead waterfowl and vegetables in windowsill.",
+      "creditLine": "Gift of Mr. and Mrs. Leigh B. Block",
+      "placeOfOrigin": "Spain",
+      "referenceNumber": "1955.1203",
+      "shortDescription": null,
+      "description": "Still Life with Game Fowl is the Art Institute’s earliest European still-life painting. Still life emerged as an independent genre in European art in the sixteenth century, when artists began to specialize in such categories as landscape, portraiture, and scenes of everyday life. Some, like Juan Sánchez Cotán, became interested in displaying their skill at depicting inanimate objects, in part as an expression of the order and variety of the natural world. The painter’s focus changed in 1603, however, when he left a successful, two-decade artistic career in the Spanish city of Toledo to become a lay brother of the Carthusian order at the Charterhouse of Granada. Accordingly, he changed his focus from still lifes to religious images. This painting was executed just before Sánchez Cotán left Toledo. It follows the conventional format of his still lifes: precisely rendered forms displayed in a shallow niche. In some works, he depicted few objects; in others, such as this example, he ﬁlled the space with them. The artist rigorously organized the composition so that the complex symmetry of the objects echoes the elegant geometry of the spherical quince, cabbage, and melon and the conical birds. A strong, raking light creates a lively play of brightness and shadow over each shape. This arrangement is further enlivened by a subtle compositional device—the hanging objects form a diagonal from the top-left to bottom-right corners of the niche. In these ways, Sánchez Cotán infused simple objects in a minimal setting with great presence.",
+      "url": "https://www.artic.edu/artworks/84709",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAMABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAgMEBv/EACAQAAICAQMFAAAAAAAAAAAAAAECAxEAEhMiMTJBUXH/xAAVAQEBAAAAAAAAAAAAAAAAAAACA//EABURAQEAAAAAAAAAAAAAAAAAAAAR/9oADAMBAAIRAxEAPwDJTqNoNSXqI49x+42FEWRJg60F5C+hN1lMZEMiOiLqS2BI8+8Dc3kJkRC7Hk+miclTj//Z",
+      "dominantColor": "#180808"
+    },
+    {
+      "slug": "stacks-of-wheat-end-of-summer",
+      "collection": "horizons",
+      "aicId": 64818,
+      "title": "Stacks of Wheat (End of Summer)",
+      "artistAicId": 35809,
+      "artistDisplay": "Claude Monet (French, 1840–1926)",
+      "dateDisplay": "1890–91",
+      "year": 1890,
+      "medium": "Oil on canvas",
+      "type": "Painting",
+      "dimensions": "60 × 100.5 cm (23 5/8 × 39 9/16 in.); Framed: 75.6 × 116.6 × 7.4 cm (29 3/4 × 45 7/8 × 2 7/8 in.)",
+      "sizeCm": {
+        "height": 60,
+        "width": 100
+      },
+      "pixelSize": {
+        "width": 6884,
+        "height": 4068
+      },
+      "altText": "Painting composed of short, dense brushstrokes depicts two domed stacks of wheat that cast long shadows on a field. The angled light indicates either a rising or setting sun.",
+      "creditLine": "Gift of Arthur M. Wood, Sr. in memory of Pauline Palmer Wood",
+      "placeOfOrigin": "France",
+      "referenceNumber": "1985.1103",
+      "shortDescription": null,
+      "description": "The monumental stacks that Claude Monet depicted in his series Stacks of Wheat rose fifteen to twenty feet and stood just outside the artist’s farmhouse at Giverny. Through 1890 and 1891, he worked on this series both in the field, painting simultaneously at several easels, and in the studio, refining pictorial harmonies. In May 1891, Monet hung fifteen of these canvases next to each other in one small room in the Galerie Durand-Ruel in Paris. An unprecedented critical and financial success, the exhibition marked a breakthrough in Monet’s career, as well as in the history of French art. In this view, and in nearly all of the autumn views in the series, the conical tops of the stacks break the horizon and push into the sky. But in most of the winter views, which constitute the core of the series, the stacks seem wrapped by bands of hill and field, as if bedded down for the season. For Monet, the stack was a resonant symbol of sustenance and survival. He followed this group with further series depicting poplars, the facade of Rouen Cathedral, and, later, his own garden at Giverny. The Art Institute has the largest group of Monet’s Stacks of Wheat in the world.",
+      "url": "https://www.artic.edu/artworks/64818",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAJABADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAgP/xAAfEAABAwMFAAAAAAAAAAAAAAACAAEEAxESIjEzcYH/xAAVAQEBAAAAAAAAAAAAAAAAAAABAv/EABcRAQEBAQAAAAAAAAAAAAAAAAEAESH/2gAMAwEAAhEDEQA/ALFKk5PoC1kQnyRNmIBfpTqb+p0uN1KaSPcv/9k=",
+      "dominantColor": "#a8a8a8"
+    },
+    {
+      "slug": "cliff-walk-at-pourville",
+      "collection": "horizons",
+      "aicId": 14620,
+      "title": "Cliff Walk at Pourville",
+      "artistAicId": 35809,
+      "artistDisplay": "Claude Monet (French, 1840–1926)",
+      "dateDisplay": "1882",
+      "year": 1882,
+      "medium": "Oil on canvas",
+      "type": "Painting",
+      "dimensions": "66.5 × 82.3 cm (26 1/8 × 32 7/16 in.); Framed: 88.9 × 104.8 × 10.8 cm (35 × 41 1/4 × 4 1/4 in.)",
+      "sizeCm": {
+        "height": 66,
+        "width": 82
+      },
+      "pixelSize": {
+        "width": 6356,
+        "height": 5090
+      },
+      "altText": "Painting of a cliff overlooking the sea. Two figures in long dresses, one with a parasol, stand on the cliff beneath blue sky.",
+      "creditLine": "Mr. and Mrs. Lewis Larned Coburn Memorial Collection",
+      "placeOfOrigin": "France",
+      "referenceNumber": "1933.443",
+      "shortDescription": "In the 1880s, Monet went to paint in Normandy and became increasingly enamored of his surroundings. He wrote to his second wife and her children: \"How beautiful the countryside is becoming, and what joy it would be for me to show you all its delightful nooks and crannies!\" Eventually they joined him in Pourville. The two young women strolling here are probably the eldest daughters.",
+      "description": "In February 1882, Claude Monet went to Normandy to paint, one of many such expeditions that he made in the 1880s. This was also a retreat from personal and professional pressures. His wife, Camille, had died three years earlier, and Monet had entered into a domestic arrangement with Alice Hoschedé (whom he would marry in 1892, after her husband's death). France was in the midst of a lengthy economic recession that affected Monet's sales. In addition, the artist was unenthusiastic about the upcoming seventh Impressionist exhibition—divisions within the group had become pronounced by this time—and he delegated the responsibility for his contribution to his dealer, Paul Durand-Ruel. Disappointed in the area around the harbor city of Dieppe, which he found too urban, Monet settled in Pourville and remained in this fishing village until mid-April. He became increasingly enamored of his surroundings, writing to Hoschedé and her children: \"How beautiful the countryside is becoming, and what joy it would be for me to show you all its delightful nooks and crannies!\" He was able to do so in June, when they joined him in Pourville.The two young women strolling in Cliff Walk at Pourville are probably Marthe and Blanche, the eldest Hoschedé daughters. In this work, Monet addressed the problem of inserting figures into a landscape without disrupting the unity of its painterly surface. He integrated these elements with one another through texture and color. The grass—composed of short, brisk, curved brushstrokes—appears to quiver in the breeze, and subtly modified versions of the same strokes and hues suggest the women's wind-whipped dresses and shawls and the undulation of the sea. X-radiographs show that Monet reduced the rocky outcropping at the far right to balance the proportions of sea and sky.",
+      "url": "https://www.artic.edu/artworks/14620",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAANABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAgME/8QAHBABAQADAQADAAAAAAAAAAAAAQIAAyEREjFB/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAL/xAAaEQACAgMAAAAAAAAAAAAAAAAAAQIDEjFB/9oADAMBAAIRAxEAPwDTdTIrKAffMG3bBCxrV/PMW0+U+V0o6ZNgl5h2y4Tgls//2Q==",
+      "dominantColor": "#7898b8"
+    },
+    {
+      "slug": "valley-of-aosta",
+      "collection": "horizons",
+      "aicId": 109938,
+      "title": "Valley of Aosta: Snowstorm, Avalanche, and Thunderstorm",
+      "artistAicId": 37043,
+      "artistDisplay": "Joseph Mallord William Turner (English, 1775–1851)",
+      "dateDisplay": "1836–37",
+      "year": 1836,
+      "medium": "Oil on canvas",
+      "type": "Painting",
+      "dimensions": "92.2 × 123 cm (36 1/4 × 48 in.); Framed: 116.9 × 147.4 × 11.8 cm (46 × 58 × 4 5/8 in.)",
+      "sizeCm": {
+        "height": 92,
+        "width": 123
+      },
+      "pixelSize": {
+        "width": 4914,
+        "height": 3665
+      },
+      "altText": "A work made of oil on canvas.",
+      "creditLine": "Frederick T. Haskell Collection",
+      "placeOfOrigin": "England",
+      "referenceNumber": "1947.513",
+      "shortDescription": null,
+      "description": null,
+      "url": "https://www.artic.edu/artworks/109938",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAMABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAwQFBv/EAB8QAAICAQQDAAAAAAAAAAAAAAECAxEABBIxQSJRYf/EABQBAQAAAAAAAAAAAAAAAAAAAAP/xAAXEQEBAQEAAAAAAAAAAAAAAAABABEC/9oADAMBAAIRAxEAPwBLQTpHOysqsPR5r5lqaaESIZaDbKArxro5nJpzApVEjN9stkYBCW23yeThPWEga3//2Q==",
+      "dominantColor": "#584838"
+    },
+    {
+      "slug": "the-herring-net",
+      "collection": "horizons",
+      "aicId": 25865,
+      "title": "The Herring Net",
+      "artistAicId": 34988,
+      "artistDisplay": "Winslow Homer (American, 1836–1910)",
+      "dateDisplay": "1885",
+      "year": 1885,
+      "medium": "Oil on canvas",
+      "type": "Painting",
+      "dimensions": "76.5 × 122.9 cm (30 1/8 × 48 3/8 in.)",
+      "sizeCm": {
+        "height": 76,
+        "width": 122
+      },
+      "pixelSize": {
+        "width": 9953,
+        "height": 6124
+      },
+      "altText": "Painting of two fishermen in small wooden boat on rocky seas.",
+      "creditLine": "Mr. and Mrs. Martin A. Ryerson Collection",
+      "placeOfOrigin": "Prouts Neck",
+      "referenceNumber": "1937.1039",
+      "shortDescription": "One of the most influential American painters of the 19th century, Winslow Homer is known for his dynamic depictions of both upper-class leisure pursuits and nature's power and beauty. The paintings he created after 1882 focus almost exclusively on humankind’s contest with nature. Here, Homer depicted the heroic efforts of fishermen hauling in an abundant catch of herring while steadying their boat amid turbulent swells.",
+      "description": "Long inspired by the sea, Winslow Homer spent time in 1881 in a fishing community in Tynemouth, England. The experience fundamentally changed his life and work. His paintings thereafter focused almost exclusively on humankind’s age-old contest with nature. In The Herring Net , executed in Prouts Neck, Maine, Homer depicted the heroic efforts of fishermen at their daily work. In a small dory, one figure hauls in glistening herring, while the other, possibly a boy, unloads the catch. Laboring far from the schooners on the horizon, the pair strives to steady the precarious boat as it rides the incoming swells.",
+      "url": "https://www.artic.edu/artworks/25865",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAKABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAgMEBf/EACEQAAIBAwMFAAAAAAAAAAAAAAECAwAEERIhIjEyQVFh/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgP/xAAWEQADAAAAAAAAAAAAAAAAAAAAARL/2gAMAwEAAhEDEQA/AMmS5ESjg2+cEjbNPs3ee31uArfOlRd8yhuQHuglkdUQB2G3g1KUKmf/2Q==",
+      "dominantColor": "#786848"
+    },
+    {
+      "slug": "nocturne-blue-and-gold",
+      "collection": "horizons",
+      "aicId": 56905,
+      "title": "Nocturne: Blue and Gold—Southampton Water",
+      "artistAicId": 37279,
+      "artistDisplay": "James McNeill Whistler (American, 1834–1903)",
+      "dateDisplay": "1872",
+      "year": 1872,
+      "medium": "Oil on canvas",
+      "type": "Painting",
+      "dimensions": "51 × 76.7 cm (20 1/16 × 30 3/16 in.)",
+      "sizeCm": {
+        "height": 51,
+        "width": 76
+      },
+      "pixelSize": {
+        "width": 6442,
+        "height": 4256
+      },
+      "altText": "A sparsely painted waterside scene in dark tones with minimal ghostly shapes suggesting ships, yellow glitches of paint for light reflections, and the orb of an orange moon overhead.",
+      "creditLine": "Stickney Fund",
+      "placeOfOrigin": "London",
+      "referenceNumber": "1900.52",
+      "shortDescription": "In the 1870s James McNeill Whistler took a radical step toward abstraction with his \"Nocturnes\" series. In keeping with his art-for-art’s-sake creed, these works capture the stillness of evening while evoking the artistry of music. The subject of this work—an inlet along the English Channel—is obscured by the approaching night, allowing Whistler to fully explore the tonal harmonies of darkness.",
+      "description": "In the early 1870s James McNeill Whistler took a radical step toward abstraction with his Nocturnes series. In keeping with his art-for-art’s-sake creed, these works capture the stillness of evening while evoking a connection to music. Unlike his earlier marine paintings, the subject of this work—an inlet along the English Channel near Southampton—is obscured by the approaching night. Large shipping vessels appear as ghostly shapes, reduced to shadowy forms by the deepening twilight, while the only points of brightness come from the subtle reflections of lights and the fragmented orb of the moon. The setting thus serves primarily as a vehicle for Whistler’s interest in the harmonies of muted color amid darkness.",
+      "url": "https://www.artic.edu/artworks/56905",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAALABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAwEE/8QAGxABAAICAwAAAAAAAAAAAAAAAQAhAhEDEhP/xAAVAQEBAAAAAAAAAAAAAAAAAAAAAv/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AMPuuF3DeV3Qag4L1kkj/9k=",
+      "dominantColor": "#585848"
+    },
+    {
+      "slug": "the-great-wave",
+      "collection": "ink-and-silence",
+      "aicId": 24645,
+      "title": "Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wave, from the series \"Thirty-Six Views of Mount Fuji (Fugaku sanjūrokkei)\"",
+      "artistAicId": 31492,
+      "artistDisplay": "Katsushika Hokusai 葛飾 北斎 \nJapanese, 1760-1849",
+      "dateDisplay": "1830/33",
+      "year": 1826,
+      "medium": "Color woodblock print; oban",
+      "type": "Print",
+      "dimensions": "25.4 × 37.6 cm (10 × 14 3/4 in.)",
+      "sizeCm": {
+        "height": 25,
+        "width": 37
+      },
+      "pixelSize": {
+        "width": 6679,
+        "height": 4577
+      },
+      "altText": "A crashing wave looms over two small ships, Mount Fuji in the background.",
+      "creditLine": "Clarence Buckingham Collection",
+      "placeOfOrigin": "Japan",
+      "referenceNumber": "1925.3245",
+      "shortDescription": null,
+      "description": "Katsushika Hokusai’s much celebrated series, Thirty-Six Views of Mount Fuji (Fugaku sanjûrokkei), was begun in 1830, when the artist was 70 years old. This tour-de-force series established the popularity of landscape prints, which continues to this day. Perhaps most striking about the series is Hokusai’s copious use of the newly affordable Berlin blue pigment, featured in many of the compositions in the color for the sky and water. Mount Fuji is the protagonist in each scene, viewed from afar or up close, during various weather conditions and seasons, and from all directions. The most famous image from the set is the \"Great Wave\" (Kanagawa oki nami ura), in which a diminutive Mount Fuji can be seen in the distance under the crest of a giant wave. The three impressions of Hokusai’s Great Wave in the Art Institute are all later impressions than the first state of the design.",
+      "url": "https://www.artic.edu/artworks/24645",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAALABADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAABAX/xAAfEAACAQMFAQAAAAAAAAAAAAABAgMABBESEyEjUWH/xAAVAQEBAAAAAAAAAAAAAAAAAAABAv/EABcRAQEBAQAAAAAAAAAAAAAAAAEAAjH/2gAMAwEAAhEDEQA/AKM19PJOkduW0q/cxTI0+g0lbpTjvU45ODmo1vcTSicSSuRu+/TTFiTEI5APjEVDg5Jpv//Z",
+      "dominantColor": "#d8c8a8"
+    },
+    {
+      "slug": "cranes-on-snow-covered-pine",
+      "collection": "ink-and-silence",
+      "aicId": 21720,
+      "title": "Cranes on snow-covered pine",
+      "artistAicId": 31492,
+      "artistDisplay": "Katsushika Hokusai 葛飾 北斎\nJapanese, 1760-1849",
+      "dateDisplay": "c. 1834",
+      "year": 1829,
+      "medium": "Color woodblock print; vertical nagaban",
+      "type": "Print",
+      "dimensions": "52.4 × 23.5 cm (20 5/8 × 9 1/4 in.)",
+      "sizeCm": {
+        "height": 52,
+        "width": 23
+      },
+      "pixelSize": {
+        "width": 1379,
+        "height": 3000
+      },
+      "altText": "A pair of white, blue, pink, and black cranes, one with wing extended, perch on a wide, knotty, snow-covered pine branch.",
+      "creditLine": "Clarence Buckingham Collection",
+      "placeOfOrigin": "Japan",
+      "referenceNumber": "1925.2331",
+      "shortDescription": null,
+      "description": null,
+      "url": "https://www.artic.edu/artworks/21720",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAQAAcDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAT/xAAiEAACAQMCBwAAAAAAAAAAAAABAgMAESEEMRITIiMyUZH/xAAVAQEBAAAAAAAAAAAAAAAAAAACA//EABURAQEAAAAAAAAAAAAAAAAAAAAR/9oADAMBAAIRAxEAPwCd9DqlisJHZ72LCTp32Po0qnndvgkkUu5PiMHPy+KVKk//2Q==",
+      "dominantColor": "#c8c8a8"
+    },
+    {
+      "slug": "snow-at-benzaiten-shrine",
+      "collection": "ink-and-silence",
+      "aicId": 19040,
+      "title": "Snow at Benzaiten Shrine in Inokashira Pond (Inokashira no ike Benzaiten no yashiro yuki no kei), from the series \"Snow, Moon, and Flowers at Famous Places (Meisho setsugekka)\"",
+      "artistAicId": 34946,
+      "artistDisplay": "Utagawa Hiroshige 歌川 広重\nJapanese, 1797-1858",
+      "dateDisplay": "c. 1844/45",
+      "year": 1839,
+      "medium": "Color woodblock print; oban",
+      "type": "Print",
+      "dimensions": "21.6 × 34 cm (8 1/2 × 13 3/8 in.)",
+      "sizeCm": {
+        "height": 21,
+        "width": 34
+      },
+      "pixelSize": {
+        "width": 3000,
+        "height": 1927
+      },
+      "altText": "A work made of color woodblock print; oban.",
+      "creditLine": "Clarence Buckingham Collection",
+      "placeOfOrigin": "Japan",
+      "referenceNumber": "1934.283",
+      "shortDescription": null,
+      "description": null,
+      "url": "https://www.artic.edu/artworks/19040",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAKABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABQAD/8QAIBAAAgIBAwUAAAAAAAAAAAAAAQIAEQMEEiEFEzEyQv/EABUBAQEAAAAAAAAAAAAAAAAAAAEC/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAECIRH/2gAMAwEAAhEDEQA/AGFzI1EKqrz8Xcu5iK7SguvNDmZ9IUbcpoewEO1rMmoyBWKgE0AakKd4DrD/2Q==",
+      "dominantColor": "#c8c8a8"
+    },
+    {
+      "slug": "mishima-morning-mist",
+      "collection": "ink-and-silence",
+      "aicId": 10926,
+      "title": "Mishima: Morning Mist (Mishima, asagiri), from the series \"Fifty-three Stations of the Tokaido Road (Tokaido gojusan tsugi no uchi),\" also known as the Hoeido Tokaido",
+      "artistAicId": 34946,
+      "artistDisplay": "Utagawa Hiroshige 歌川 広重\nJapanese, 1797-1858",
+      "dateDisplay": "c. 1833/34",
+      "year": 1828,
+      "medium": "Color woodblock print; oban",
+      "type": "Print",
+      "dimensions": "24.3 × 37.5 cm (9 9/16 × 14 3/4 in.)",
+      "sizeCm": {
+        "height": 24,
+        "width": 37
+      },
+      "pixelSize": {
+        "width": 3804,
+        "height": 2436
+      },
+      "altText": "A group of light-skinned people accompanied by a horse and rider carry a palanquin, or box on two poles used to transport a person. A silhouetted backdrop of huts and trees in black and gray contrasts with the colored figures.",
+      "creditLine": "Gift of H. R. Warner",
+      "placeOfOrigin": "Japan",
+      "referenceNumber": "1932.170",
+      "shortDescription": null,
+      "description": null,
+      "url": "https://www.artic.edu/artworks/10926",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAKABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABQIE/8QAHhAAAgICAgMAAAAAAAAAAAAAAQIDEQAEIVESImH/xAAVAQEBAAAAAAAAAAAAAAAAAAACA//EABYRAQEBAAAAAAAAAAAAAAAAAAASAf/aAAwDAQACEQMRAD8Aa3wsJRli1/FiQxKc33eZp4w413iWOi3syx8g/B1iVA2CARkMAKoVka05f//Z",
+      "dominantColor": "#e8e8c8"
+    },
+    {
+      "slug": "woman-bathing",
+      "collection": "ink-and-silence",
+      "aicId": 13506,
+      "title": "Woman Bathing",
+      "artistAicId": 33890,
+      "artistDisplay": "Mary Cassatt (American, 1844-1926)\nprinted with Leroy (French, active 1876-1900)",
+      "dateDisplay": "1890–91",
+      "year": 1890,
+      "medium": "Color aquatint and drypoint on off-white laid paper",
+      "type": "Print",
+      "dimensions": "Image/plate: 36.4 × 26.9 cm (14 3/8 × 10 5/8 in.); Sheet: 43.2 × 30.5 cm (17 1/16 × 12 1/16 in.)",
+      "sizeCm": {
+        "height": 36,
+        "width": 26
+      },
+      "pixelSize": {
+        "width": 7252,
+        "height": 10258
+      },
+      "altText": "Half-disrobed woman viewed from behind washes in a basin in front of a vanity mirror. The rug and pitcher to her left both have a graphic floral motif.",
+      "creditLine": "Mr. and Mrs. Martin A. Ryerson Collection",
+      "placeOfOrigin": "United States",
+      "referenceNumber": "1932.1281",
+      "shortDescription": null,
+      "description": "Mary Cassatt began a series of color prints in 1890 that demonstrate her close study of Japanese color woodblock prints. In Woman Bathing , Cassatt combined an intimate scene from daily life with dynamic formal elements—color, composition, pattern, and shape—inspired by similar choices in work by Japanese printmakers such as Utagawa Hiroshige. Here a woman stands over a wash basin, while the mirror catches part of her reflection. The multiple patterns—the green and pink stripes in her gown, the yellow and brown leaf decorations on the blue carpet, and the similar leaves on the jug—plus the blue-green wall and the curve of the woman’s exposed back infuse this quiet setting with a slightly off-kilter perspective.",
+      "url": "https://www.artic.edu/artworks/13506",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAQAAsDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAgMF/8QAIRAAAgEEAgIDAAAAAAAAAAAAAQIDAAQRIRIxExQiYXH/xAAVAQEBAAAAAAAAAAAAAAAAAAACA//EABcRAQEBAQAAAAAAAAAAAAAAAAEAQRH/2gAMAwEAAhEDEQA/ANdFujMxkvHEfJsKrb71TtppvCPJK5YMwJz9mkY50fHru3yOxjrOqrbwyCIc43Bye/01I7s0Mv/Z",
+      "dominantColor": "#e8d8c8"
+    },
+    {
+      "slug": "old-man-with-a-gold-chain",
+      "collection": "form-and-shadow",
+      "aicId": 95998,
+      "title": "Old Man with a Gold Chain",
+      "artistAicId": 40769,
+      "artistDisplay": "Rembrandt van Rijn (Dutch, 1606–1669)",
+      "dateDisplay": "1631",
+      "year": 1631,
+      "medium": "Oil on panel",
+      "type": "Painting",
+      "dimensions": "83.1 × 75.7 cm (32 3/4 × 29 3/4 in.); Framed: 105.1 × 99.5 cm (41 3/8 × 39 3/16 in.)",
+      "sizeCm": {
+        "height": 83,
+        "width": 75
+      },
+      "pixelSize": {
+        "width": 9859,
+        "height": 10740
+      },
+      "altText": "Portrait of man wearing voluminous black cloak, feathered hat, and gold medallion.",
+      "creditLine": "Mr. and Mrs. W. W. Kimball Collection",
+      "placeOfOrigin": "Holland",
+      "referenceNumber": "1922.4467",
+      "shortDescription": "In his character studies, Rembrandt explored the effect of a single figure, made dramatic through the use of rich, subtle lighting and costumes, which the artist collected to transform his models. Here, the gold chain and steel gorget suggest an honored military career, while the plumed beret evokes an earlier time. The unidentified sitter, once thought to be the artist’s father, was a favorite model.",
+      "description": "This compelling figure—fancifully adorned with a steel gorget (armor protecting the throat and upper chest), golden chain, and plumed beret—represents a new commodity on the Northern European art market: a tronie , or character study. While artists had created such studies since the 1500s, Rembrandt and his colleague Jan Lievens made these images into more affordable alternatives to portraits, heightening their appeal by introducing bold visual elements like dramatic lighting, whimsical costumes, and dynamic poses. Rembrandt and his colleagues painted this model frequently; although he has been called “Rembrandt’s father,” recent research suggests that the “Old Man” may have been the keeper of an almshouse in Leiden, the Netherlands. Although tronies were less expensive than commissioned portraits, Rembrandt invested just as much skill in them. The attention given to the folds of flesh beneath the eyes, the prickly, tightly trimmed beard, and the highlights in the gorget and gold chain reveal a talented painter engaged in the joys of painting. The prominent gold chain appears in several works from Rembrandt’s Leiden and Amsterdam periods: He must have had one in his studio. But unlike his acclaimed peers Peter Paul Rubens and Anthony van Dyck , Rembrandt never received one as a gift from a royal patron.",
+      "url": "https://www.artic.edu/artworks/95998",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAQAA8DASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAIDBv/EACAQAAIBBAEFAAAAAAAAAAAAAAECAwAEEkEhESJRgaH/xAAUAQEAAAAAAAAAAAAAAAAAAAAC/8QAFREBAQAAAAAAAAAAAAAAAAAAACH/2gAMAwEAAhEDEQA/AMsLcyAKCFJ2dUqwtgMh780Xs5EjIvAU9ONmpWcxWTBj2N8NCk//2Q==",
+      "dominantColor": "#080808"
+    },
+    {
+      "slug": "interior-the-music-room",
+      "collection": "form-and-shadow",
+      "aicId": 270002,
+      "title": "Interior. The Music Room, Strandgade 30",
+      "artistAicId": 60819,
+      "artistDisplay": "Vilhelm Hammershøi (Danish, 1864–1916)",
+      "dateDisplay": "1907",
+      "year": 1907,
+      "medium": "Oil on canvas",
+      "type": "Painting",
+      "dimensions": "70 × 59 cm (27 9/16 × 23 1/4 in.); Framed: 85.5 × 75.3 × 8.9 cm (33 5/8 × 29 5/8 × 3 1/2 in.)",
+      "sizeCm": {
+        "height": 70,
+        "width": 59
+      },
+      "pixelSize": {
+        "width": 8277,
+        "height": 9812
+      },
+      "altText": "A work made of oil on canvas.",
+      "creditLine": "Joseph Winterbotham Collection",
+      "placeOfOrigin": "Denmark",
+      "referenceNumber": "2023.1322",
+      "shortDescription": "This painting is part of a series by Vilhelm Hammershøi capturing his sparsely decorated apartment at Strandgade 30 in Copenhagen, Denmark. Hammershøi often moved furniture and objects around his home like studio props: here, he placed a chair, piano, cello, and violin in a corner of the drawing room. Despite the inclusion of musical instruments, the scene evokes only eerie silence, with no sense of a human presence to play them.",
+      "description": "On September 15, 1898, Vilhelm Hammershøi and his wife Ida moved to an apartment on the upper floor of Strandgade 30 in Copenhagen, where they remained until 1909. This stay coincided with the most productive period of the artist’s career, during which he painted his best-known series of works: ever-evolving variations on the interior of his apartment. Hammershøi regularly depicted this corner of his drawing room, both with and without the figure of Ida. For the artist, the apartment was akin to a stage set, and he used furniture and household objects like props, endlessly positioning and repositioning them not according to their domestic function but rather to their aesthetic effect. In Interior. The Music Room, Strandgade 30 , a minimal arrangement featuring musical instruments is illuminated by soft light filtering through a window just outside the frame. But without a human presence to animate the instruments, the scene evokes only silence. Carefully painted with small, flickering brushstrokes, the picture embodies the poet Rainer Maria Rilke’s observation that “Hammershøi is not one of those about whom one must speak quickly. His work is long and slow, and at whichever moment one apprehends it, it will offer plentiful reasons to speak of what is important and essential in art.” This is one of thirty-five works that comprise the Winterbotham Collection. Click here to learn more about the collection.",
+      "url": "https://www.artic.edu/artworks/270002",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAQAA0DASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAIF/8QAIBAAAQQBBAMAAAAAAAAAAAAAAQACAxEhBBITIkFRcf/EABUBAQEAAAAAAAAAAAAAAAAAAAED/8QAFREBAQAAAAAAAAAAAAAAAAAAABH/2gAMAwEAAhEDEQA/AM6bSsbGS07ezsfCUF8bgazaZqY2vAc8ncB49qYJeIESDkvIujSnS//Z",
+      "dominantColor": "#484838"
+    },
+    {
+      "slug": "self-portrait-1887",
+      "collection": "form-and-shadow",
+      "aicId": 80607,
+      "title": "Self-Portrait",
+      "artistAicId": 40610,
+      "artistDisplay": "Vincent van Gogh (Dutch, 1853–1890)",
+      "dateDisplay": "1887",
+      "year": 1887,
+      "medium": "Oil on artist's board, mounted on cradled panel",
+      "type": "Painting",
+      "dimensions": "41 × 32.5 cm (16 1/8 × 12 13/16 in.); Framed: 61.6 × 53.4 × 8.9 cm (24 1/4 × 21 × 3 1/2 in.)",
+      "sizeCm": {
+        "height": 41,
+        "width": 32
+      },
+      "pixelSize": {
+        "width": 6116,
+        "height": 7794
+      },
+      "altText": "Painting of a red-haired, bearded man with light skin, painted in short brushstrokes and multicolored dots. The background is likewise a mass of small, closely spaced colored dots, these in green, blue, and red-orange.",
+      "creditLine": "Joseph Winterbotham Collection",
+      "placeOfOrigin": "Netherlands",
+      "referenceNumber": "1954.326",
+      "shortDescription": "Van Gogh’s face is as well known as his art—in fact, it is inseparable from it. The artist painted more than 35 self-portraits over his lifetime. This one was created in Paris under the influence of Seurat and pointillism. The intense dabs of paint and color, anchored by his eyes, create a turbulent energy, giving the viewer a deep sense of the artist’s presence.",
+      "description": "In 1886 Vincent van Gogh left his native Holland and settled in Paris, where his beloved brother Theo was a dealer in paintings. Van Gogh was apparently inspired by the energy of the city and by his introduction to Impressionism, and he created at least twenty-four self-portraits during his two-year stay in the French capital. This early example is modest in size and was painted on prepared artist’s board rather than canvas. Its densely dabbed brushwork, which became a hallmark of Van Gogh’s style, reﬂects the artist’s response to Georges Seurat’s revolutionary pointillist technique in A Sunday on La Grande Jatte—1884 . What was for Seurat a method based on the cool objectivity of science became in Van Gogh’s hands an intense emotional language. The surface of the painting dances with particles of color—intense greens, blues, reds, and oranges. Dominating this dazzling array of staccato dots and dashes are the artist’s deep green eyes and the intensity of their gaze. “I prefer painting people’s eyes to cathedrals,” Van Gogh once wrote to Theo. “However solemn and imposing the latter may be—a human soul, be it that of a poor streetwalker, is more interesting to me.” From Paris, Van Gogh traveled to the southern town of Arles for fifteen months. At the time of his death, in 1890, he had actively pursued his art for only five years. Van Gogh’s career as a painter was actually very brief. From Paris, he traveled to the southern town of Arles for ﬁ ft een months. At the time of his death, in 1890, he had actively pursued his art for just ﬁve years. This is one of thirty-five works that comprise the Winterbotham Collection. Click here to learn more about the collection.",
+      "url": "https://www.artic.edu/artworks/80607",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAQAA0DASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAgMEBf/EACAQAAIBBAEFAAAAAAAAAAAAAAECAwAEETETBRIhMmH/xAAUAQEAAAAAAAAAAAAAAAAAAAAC/8QAGBEAAgMAAAAAAAAAAAAAAAAAAAEiQWH/2gAMAwEAAhEDEQA/AMrp8UU07c/cVUaWprxViuXSP1GvOaNW4pAcE/NZpUkbO5Ztk0LGlHT/2Q==",
+      "dominantColor": "#383838"
+    },
+    {
+      "slug": "the-childs-bath",
+      "collection": "form-and-shadow",
+      "aicId": 111442,
+      "title": "The Child's Bath",
+      "artistAicId": 33890,
+      "artistDisplay": "Mary Cassatt (American, 1844–1926)",
+      "dateDisplay": "1893",
+      "year": 1893,
+      "medium": "Oil on canvas",
+      "type": "Painting",
+      "dimensions": "101.3 × 67.3 cm (39 15/16 × 26 1/2 in.)",
+      "sizeCm": {
+        "height": 101,
+        "width": 67
+      },
+      "pixelSize": {
+        "width": 8470,
+        "height": 12853
+      },
+      "altText": "Painting of mother in blue, purple, and green-stripped dress washing child's feet.",
+      "creditLine": "Robert A. Waller Fund",
+      "placeOfOrigin": "France",
+      "referenceNumber": "1910.2",
+      "shortDescription": "Known for her sensitive yet unsentimental scenes of women and children, Mary Cassatt was the only American invited to exhibit with the original French Impressionist group. In The Child’s Bath , one of her masterworks, she used cropped forms, bold patterns and outlines, and a flattened perspective, all of which she derived from her study of Japanese woodblock prints.",
+      "description": "In The Child’s Bath , Cassatt centered two figures in a moment of physical closeness: a woman steadies a young charge on her lap as she holds the child’s foot in the washbasin below. The steep angle from above creates a shallow picture plane, pulling viewers into the space. The carpeted floor seems to sit upright on the surface of the canvas. Adding to this sense of flatness, pattern is everywhere within the frame. These formal elements reflect Cassatt’s intense engagement with Japanese aesthetics in the 1890s. An extraordinary composition featuring the artist’s signature subject, The Child’s Bath was widely exhibited beginning in 1893. The Art Institute of Chicago purchased the painting in 1910—making it the first work by Cassatt to enter the museum’s collection.",
+      "url": "https://www.artic.edu/artworks/111442",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAQAAsDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAABAP/xAAbEAACAwEBAQAAAAAAAAAAAAABAgMEEQASE//EABUBAQEAAAAAAAAAAAAAAAAAAAAB/8QAFxEAAwEAAAAAAAAAAAAAAAAAAAEhEf/aAAwDAQACEQMRAD8AKlV7Kh1lZCq6QF0cOWz4kZSrHObSs/OAD2300KM6NyKOO3IpK6DzEyuQ/9k=",
+      "dominantColor": "#686858"
+    },
+    {
+      "slug": "saint-francis-kneeling-in-meditation",
+      "collection": "form-and-shadow",
+      "aicId": 21907,
+      "title": "Saint Francis Kneeling in Meditation",
+      "artistAicId": 42134,
+      "artistDisplay": "El Greco (Doménikos Theotokópoulos; Greek, active in Spain, 1541–1614)",
+      "dateDisplay": "c. 1595–c. 1600",
+      "year": 1590,
+      "medium": "Oil on canvas",
+      "type": "Painting",
+      "dimensions": "92 × 74 cm (36 3/16 × 24 1/8 in.); Framed: 112.4 × 94.6 × 8.9 cm (44 1/4 × 37 1/4 × 3 1/2 in.)",
+      "sizeCm": {
+        "height": 92,
+        "width": 74
+      },
+      "pixelSize": {
+        "width": 7061,
+        "height": 8841
+      },
+      "altText": "A work made of oil on canvas.",
+      "creditLine": "Robert A. Waller Memorial Fund",
+      "placeOfOrigin": "Greece",
+      "referenceNumber": "1935.372",
+      "shortDescription": "Saint Francis appears here surrounded by symbols associated with his sainthood. The book, for example, speaks to his devotional studies, and the skull is a reminder of the inevitability of death. The painting prompts the viewer to meditate upon the saint in the same way that he prays before the sculpture of the crucified Jesus.",
+      "description": "Saint Francis appears here surrounded by symbols associated with his sainthood. The book, for example, speaks to his devotional studies, and the skull is a reminder of the inevitability of death. The painting prompts the viewer to meditate upon the saint in the same way that he prays before the sculpture of Christ. At least a dozen other versions of this composition by El Greco exist, evidence of Francis’s tremendous popularity in Toledo, Spain, where he made his career.",
+      "url": "https://www.artic.edu/artworks/21907",
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAQAA0DASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAMG/8QAHBAAAgEFAQAAAAAAAAAAAAAAAQIDAAQREiGB/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAVEQEBAAAAAAAAAAAAAAAAAAARAP/aAAwDAQACEQMRAD8AyFvA1xsWbij00y2u5IY9VQspPM0WI5iYjIOOVZJHjQA6ipZG/9k=",
+      "dominantColor": "#181808"
+    }
+  ],
+  "agents": [
+    {
+      "aicId": 35809,
+      "name": "Claude Monet",
+      "birth": 1840,
+      "death": 1926
+    },
+    {
+      "aicId": 40810,
+      "name": "Georges Seurat",
+      "birth": 1859,
+      "death": 1891
+    },
+    {
+      "aicId": 40610,
+      "name": "Vincent van Gogh",
+      "birth": 1853,
+      "death": 1890
+    },
+    {
+      "aicId": 35188,
+      "name": "Vasily Kandinsky",
+      "birth": 1866,
+      "death": 1944
+    },
+    {
+      "aicId": 40482,
+      "name": "Paul Cezanne",
+      "birth": 1839,
+      "death": 1906
+    },
+    {
+      "aicId": 3829,
+      "name": "Gustave Caillebotte",
+      "birth": 1848,
+      "death": 1894
+    },
+    {
+      "aicId": 5383,
+      "name": "Juan Sánchez Cotán",
+      "birth": 1560,
+      "death": 1627
+    },
+    {
+      "aicId": 37043,
+      "name": "Joseph Mallord William Turner",
+      "birth": 1775,
+      "death": 1851
+    },
+    {
+      "aicId": 34988,
+      "name": "Winslow Homer",
+      "birth": 1836,
+      "death": 1910
+    },
+    {
+      "aicId": 37279,
+      "name": "James McNeill Whistler",
+      "birth": 1834,
+      "death": 1903
+    },
+    {
+      "aicId": 31492,
+      "name": "Katsushika Hokusai",
+      "birth": 1760,
+      "death": 1849
+    },
+    {
+      "aicId": 34946,
+      "name": "Utagawa Hiroshige",
+      "birth": 1797,
+      "death": 1858
+    },
+    {
+      "aicId": 33890,
+      "name": "Mary Cassatt",
+      "birth": 1844,
+      "death": 1926
+    },
+    {
+      "aicId": 40769,
+      "name": "Rembrandt van Rijn",
+      "birth": 1606,
+      "death": 1669
+    },
+    {
+      "aicId": 60819,
+      "name": "Vilhelm Hammershøi",
+      "birth": 1864,
+      "death": 1916
+    },
+    {
+      "aicId": 42134,
+      "name": "Domenico Theotokópoulos, called El Greco",
+      "birth": 1541,
+      "death": 1614
+    }
+  ]
+}

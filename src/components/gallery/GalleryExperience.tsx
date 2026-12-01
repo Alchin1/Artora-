@@ -1,61 +1,46 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Footprints, LayoutGrid, Maximize2, RotateCcw, Search } from "lucide-react";
 import type { Artwork } from "@/lib/types";
 import { artists, artworks, collections, getArtist, getCollection } from "@/lib/data";
-import { cn, formatPrice } from "@/lib/utils";
+import { filterArtworks, type Sort } from "@/lib/filters";
+import { cn } from "@/lib/utils";
 import { GalleryRoom } from "./GalleryRoom";
 import { ArtworkLightbox } from "./ArtworkLightbox";
 import { FilterSelect } from "./FilterSelect";
 import { EmptyState } from "@/components/ui/EmptyState";
 
 type View = "walk" | "grid";
-type Sort = "curated" | "newest" | "oldest" | "price-asc" | "price-desc" | "title";
 
-const mediums = Array.from(new Set(artworks.map((a) => a.medium))).sort();
+const types = Array.from(new Set(artworks.map((a) => a.type))).sort();
 const eras = Array.from(new Set(artworks.map((a) => a.era))).sort();
 
-const sorters: Record<Sort, (a: Artwork, b: Artwork) => number> = {
-  curated: (a, b) => Number(b.featured) - Number(a.featured),
-  newest: (a, b) => b.year - a.year,
-  oldest: (a, b) => a.year - b.year,
-  "price-asc": (a, b) => (a.price ?? Infinity) - (b.price ?? Infinity),
-  "price-desc": (a, b) => (b.price ?? -1) - (a.price ?? -1),
-  title: (a, b) => a.title.localeCompare(b.title),
-};
+interface Props {
+  initialRoom: string;
+  initialArtist?: string;
+  initialArtwork?: string | null;
+}
 
-export function GalleryExperience() {
-  const params = useSearchParams();
-  const initialRoom = params.get("room");
-  const [room, setRoom] = useState(initialRoom && getCollection(initialRoom) ? initialRoom : collections[0].id);
-  const [artist, setArtist] = useState(params.get("artist") ?? "");
+/** The 2D gallery: a CSS walkthrough of each room plus a filterable index. */
+export function GalleryExperience({ initialRoom, initialArtist = "", initialArtwork = null }: Props) {
+  const [room, setRoom] = useState(initialRoom);
+  const [artist, setArtist] = useState(initialArtist);
   const [medium, setMedium] = useState("");
   const [era, setEra] = useState("");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<Sort>("curated");
   const [view, setView] = useState<View>("walk");
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(() =>
+    Math.max(0, filterArtworks({ room: initialRoom, artist: initialArtist }).findIndex((a) => a.id === initialArtwork)),
+  );
   const [lightbox, setLightbox] = useState<number | null>(null);
 
-  const works = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return artworks
-      .filter((a) => room === "all" || a.collection === room)
-      .filter((a) => !artist || a.artistId === artist)
-      .filter((a) => !medium || a.medium === medium)
-      .filter((a) => !era || a.era === era)
-      .filter(
-        (a) =>
-          !q ||
-          a.title.toLowerCase().includes(q) ||
-          getArtist(a.artistId)?.name.toLowerCase().includes(q) ||
-          a.medium.toLowerCase().includes(q),
-      )
-      .sort(sorters[sort]);
-  }, [room, artist, medium, era, query, sort]);
+  const works = useMemo(
+    () => filterArtworks({ room, artist, type: medium, era, query, sort }),
+    [room, artist, medium, era, query, sort],
+  );
 
   const roomInfo = getCollection(room);
   const wall = roomInfo?.wall ?? "#eeeae3";
@@ -155,7 +140,7 @@ export function GalleryExperience() {
               label="Medium"
               value={medium}
               onChange={update(setMedium)}
-              options={[{ value: "", label: "All media" }, ...mediums.map((m) => ({ value: m, label: m }))]}
+              options={[{ value: "", label: "All media" }, ...types.map((m) => ({ value: m, label: m === "Print" ? "Prints" : "Paintings" }))]}
             />
             <FilterSelect
               label="Era"
@@ -171,8 +156,6 @@ export function GalleryExperience() {
                 { value: "", label: "Curated order" },
                 { value: "newest", label: "Newest first" },
                 { value: "oldest", label: "Oldest first" },
-                { value: "price-asc", label: "Price: low to high" },
-                { value: "price-desc", label: "Price: high to low" },
                 { value: "title", label: "Title A–Z" },
               ]}
             />
@@ -283,10 +266,9 @@ export function GalleryExperience() {
                     <p className="text-xs tabular-nums text-taupe">
                       {String(active + 1).padStart(2, "0")} / {String(works.length).padStart(2, "0")}
                     </p>
-                    <p className="display mt-1 truncate text-3xl">{current.title}</p>
+                    <p className="display mt-1 truncate text-3xl">{current.shortTitle}</p>
                     <p className="mt-1 text-sm text-graphite">
-                      {getArtist(current.artistId)?.name} · {current.year} · {current.medium} ·{" "}
-                      <span className={current.price ? "" : "text-taupe"}>{formatPrice(current.price)}</span>
+                      {getArtist(current.artistId)?.name} · {current.dateDisplay} · {current.medium}
                     </p>
                   </motion.div>
                 </AnimatePresence>
@@ -297,7 +279,7 @@ export function GalleryExperience() {
                     <li key={w.id}>
                       <button
                         onClick={() => setActive(i)}
-                        aria-label={`Walk to ${w.title}`}
+                        aria-label={`Walk to ${w.shortTitle}`}
                         aria-current={i === active ? "true" : undefined}
                         className="group grid h-6 place-items-center"
                       >
@@ -368,17 +350,17 @@ function GridTile({ artwork, onOpen }: { artwork: Artwork; onOpen: () => void })
           style={{ width: artwork.aspect >= 4 / 5 ? "100%" : `${(artwork.aspect / (4 / 5)) * 100}%` }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- local SVG art */}
-          <img src={artwork.image} alt={artwork.title} loading="lazy" className="w-full" style={{ aspectRatio: artwork.aspect }} />
+          <img src={artwork.texture} alt={artwork.altText} loading="lazy" className="w-full" style={{ aspectRatio: artwork.aspect }} />
         </div>
       </div>
       <div className="mt-4 flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <p className="truncate font-serif text-xl leading-tight">{artwork.title}</p>
+          <p className="line-clamp-2 font-serif text-xl leading-tight">{artwork.shortTitle}</p>
           <p className="mt-1 text-[13px] text-graphite">
-            {artist?.name}, {artwork.year}
+            {artist?.name}, {artwork.dateDisplay}
           </p>
         </div>
-        <p className={cn("shrink-0 pt-1 text-[12px]", artwork.price ? "" : "text-taupe")}>{formatPrice(artwork.price)}</p>
+        <p className="shrink-0 pt-1 text-[11px] uppercase tracking-[0.14em] text-taupe">{artwork.type}</p>
       </div>
     </button>
   );

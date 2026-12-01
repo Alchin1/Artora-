@@ -64,7 +64,7 @@ export function CollectionsList({ items }: { items: Item[] }) {
               style={{ maxWidth: current.cover.aspect >= 1 ? "100%" : `${current.cover.aspect * 100}%` }}
             >
               <div className="frame">
-                <ArtImage src={current.cover.image} alt={current.cover.title} aspect={current.cover.aspect} sizes="35vw" />
+                <ArtImage src={current.cover.image} alt={current.cover.altText} blurDataURL={current.cover.blurDataURL} aspect={current.cover.aspect} sizes="35vw" />
               </div>
               <p className="mt-6 text-sm text-graphite">{current.collection.description}</p>
             </motion.div>

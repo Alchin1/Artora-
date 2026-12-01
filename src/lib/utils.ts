@@ -2,14 +2,7 @@ import { clsx, type ClassValue } from "clsx";
 
 export const cn = (...inputs: ClassValue[]) => clsx(inputs);
 
-const usd = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 0,
-});
-
-export const formatPrice = (price: number | null) =>
-  price === null ? "Not for sale" : usd.format(price);
+export const lifespan = (a: { born: number; died: number }) => `${a.born}–${a.died}`;
 
 const dateFmt = new Intl.DateTimeFormat("en-US", {
   month: "short",

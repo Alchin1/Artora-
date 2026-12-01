@@ -1,19 +1,18 @@
 import Link from "next/link";
 import type { Artwork } from "@/lib/types";
 import { getArtist } from "@/lib/data";
-import { formatPrice, cn } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { ArtImage } from "@/components/ui/ArtImage";
 
 interface Props {
   artwork: Artwork;
   /** "natural" keeps the work's proportions; "fixed" crops to a uniform tile. */
   layout?: "natural" | "fixed";
-  showPrice?: boolean;
   className?: string;
   sizes?: string;
 }
 
-export function ArtworkCard({ artwork, layout = "natural", showPrice = true, className, sizes }: Props) {
+export function ArtworkCard({ artwork, layout = "natural", className, sizes }: Props) {
   const artist = getArtist(artwork.artistId);
   return (
     <Link href={`/artworks/${artwork.id}`} className={cn("group block", className)}>
@@ -21,7 +20,8 @@ export function ArtworkCard({ artwork, layout = "natural", showPrice = true, cla
         <div className="frame-light transition-transform duration-700 ease-gallery group-hover:-translate-y-1.5 group-hover:scale-[1.015]">
           <ArtImage
             src={artwork.image}
-            alt={`${artwork.title} by ${artist?.name}`}
+            alt={artwork.altText}
+            blurDataURL={artwork.blurDataURL}
             aspect={layout === "fixed" ? 4 / 5 : artwork.aspect}
             sizes={sizes ?? "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"}
           />
@@ -29,16 +29,12 @@ export function ArtworkCard({ artwork, layout = "natural", showPrice = true, cla
       </div>
       <div className="mt-4 flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h3 className="truncate font-serif text-xl leading-tight">{artwork.title}</h3>
+          <h3 className="line-clamp-2 font-serif text-xl leading-tight">{artwork.shortTitle}</h3>
           <p className="mt-1 text-[13px] text-graphite">
-            {artist?.name}, {artwork.year}
+            {artist?.name}, {artwork.dateDisplay}
           </p>
         </div>
-        {showPrice && (
-          <p className={cn("shrink-0 pt-1 text-[12px]", artwork.price ? "text-ink" : "text-taupe")}>
-            {formatPrice(artwork.price)}
-          </p>
-        )}
+        <p className="shrink-0 pt-1 text-[11px] uppercase tracking-[0.14em] text-taupe">{artwork.type}</p>
       </div>
     </Link>
   );

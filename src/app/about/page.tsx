@@ -6,7 +6,7 @@ import { ArtImage } from "@/components/ui/ArtImage";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
-import { DemoNotice } from "@/components/ui/DemoNotice";
+import { Notice } from "@/components/ui/Notice";
 
 export const metadata: Metadata = {
   title: "About",
@@ -29,7 +29,7 @@ const reasons = [
 ];
 
 export default function AboutPage() {
-  const wide = getArtwork("the-long-coast") as Artwork;
+  const wide = getArtwork("a-sunday-on-la-grande-jatte") as Artwork;
 
   return (
     <>
@@ -46,7 +46,7 @@ export default function AboutPage() {
       <Reveal className="container-page">
         <div className="bg-canvas px-[6%] py-[8%]">
           <div className="frame mx-auto max-w-5xl">
-            <ArtImage src={wide.image} alt={wide.title} aspect={wide.aspect} sizes="90vw" priority />
+            <ArtImage src={wide.image} alt={wide.altText} blurDataURL={wide.blurDataURL} aspect={wide.aspect} sizes="90vw" priority />
           </div>
         </div>
       </Reveal>
@@ -65,15 +65,15 @@ export default function AboutPage() {
           </Reveal>
           <Reveal delay={0.1}>
             <p>
-              Artora presents contemporary artists in curated virtual rooms. Each work hangs at its true relative scale,
+              Artora presents masterpieces from the public domain in curated virtual rooms. Each work hangs at its true scale,
               under considered light, with a curatorial note beside it. Visitors walk from piece to piece at their own
               pace, the way they would in a physical gallery.
             </p>
           </Reveal>
           <Reveal delay={0.15}>
             <p>
-              Behind every room is a curator and a point of view. We work closely with a small roster of artists, and we
-              would always rather show ten works well than a thousand works badly.
+              Every image comes from the open-access collection of the Art Institute of Chicago, credited and linked to its museum record. We
+              would always rather show twenty-five works well than a thousand works badly.
             </p>
           </Reveal>
         </div>
@@ -116,7 +116,7 @@ export default function AboutPage() {
               <p className="eyebrow">The studio</p>
               <h2 className="display mt-4 text-5xl md:text-6xl">The people behind the rooms</h2>
             </div>
-            <DemoNotice>Demo team — fictional people.</DemoNotice>
+            <Notice>Illustrative team — the people shown are fictional.</Notice>
           </Reveal>
           <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {team.map((p, i) => (

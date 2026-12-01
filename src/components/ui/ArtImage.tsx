@@ -8,15 +8,14 @@ interface Props {
   aspect?: number;
   sizes?: string;
   priority?: boolean;
+  /** Tiny base64 preview shown while the image loads. */
+  blurDataURL?: string;
   className?: string;
   imgClassName?: string;
 }
 
-/**
- * Renders an artwork at its true proportions. The demo images are SVGs,
- * which are served as-is (no optimisation pass needed).
- */
-export function ArtImage({ src, alt, aspect, sizes = "50vw", priority, className, imgClassName }: Props) {
+/** Renders an artwork at its true proportions, optimised by next/image. */
+export function ArtImage({ src, alt, aspect, sizes = "50vw", priority, blurDataURL, className, imgClassName }: Props) {
   return (
     <div className={cn("relative w-full overflow-hidden bg-stone", className)} style={aspect ? { aspectRatio: aspect } : undefined}>
       <Image
@@ -25,7 +24,8 @@ export function ArtImage({ src, alt, aspect, sizes = "50vw", priority, className
         fill
         sizes={sizes}
         priority={priority}
-        unoptimized
+        placeholder={blurDataURL ? "blur" : "empty"}
+        blurDataURL={blurDataURL}
         className={cn("object-cover", imgClassName)}
       />
     </div>

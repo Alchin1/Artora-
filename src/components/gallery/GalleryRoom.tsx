@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion";
 import type { Artwork } from "@/lib/types";
 import { getArtist } from "@/lib/data";
-import { parseDimensions } from "@/lib/dimensions";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -45,14 +44,13 @@ export function GalleryRoom({ works, wall, active, onActiveChange, onOpen, class
     const wallH = size.h * WALL;
     const pxPerCm = (wallH * 0.62) / 180; // a 180 cm work fills ~62% of the wall height
     const gap = compact ? Math.max(size.w * 0.12, 90) : Math.max(size.w * 0.16, 240);
-    const items: { left: number; width: number; height: number; isSculpture: boolean }[] = [];
+    const items: { left: number; width: number; height: number }[] = [];
     for (const w of works) {
       const prev = items.at(-1);
       const left = prev ? prev.left + prev.width + gap : 0;
-      const dims = parseDimensions(w.dimensions, w.aspect);
-      const isSculpture = w.art.style === "form";
-      const height = Math.min(dims.height * pxPerCm * (isSculpture ? 1.4 : 1), wallH * 0.66);
-      items.push({ left, width: height * w.aspect, height, isSculpture });
+      // True relative scale, with a floor so small prints stay legible.
+      const height = Math.min(Math.max(w.sizeCm.height * pxPerCm, wallH * 0.18), wallH * 0.66);
+      items.push({ left, width: height * w.aspect, height });
     }
     return items;
   }, [works, size, compact]);
@@ -126,7 +124,7 @@ export function GalleryRoom({ works, wall, active, onActiveChange, onOpen, class
             if (!l) return null;
             const wallH = size.h * WALL;
             const isActive = i === active;
-            const top = l.isSculpture ? wallH - l.height + wallH * 0.03 : wallH * EYE_LINE - l.height / 2;
+            const top = wallH * EYE_LINE - l.height / 2;
             const artist = getArtist(w.artistId);
             return (
               <div key={w.id} className="absolute top-0" style={{ left: l.left, width: l.width }}>
@@ -147,23 +145,19 @@ export function GalleryRoom({ works, wall, active, onActiveChange, onOpen, class
                 <button
                   type="button"
                   onClick={() => (isActive ? onOpen(w) : onActiveChange(i))}
-                  aria-label={isActive ? `View details of ${w.title}` : `Walk to ${w.title}`}
+                  aria-label={isActive ? `View details of ${w.shortTitle}` : `Walk to ${w.shortTitle}`}
                   className="group absolute left-0 block w-full cursor-pointer focus-visible:outline-offset-8"
                   style={{ top, height: l.height }}
                 >
-                  {l.isSculpture ? (
-                    <Sculpture artwork={w} />
-                  ) : (
-                    <div
+                  <div
                       className={cn(
                         "frame size-full transition-transform duration-700 ease-gallery",
                         isActive && "group-hover:scale-[1.02]",
                       )}
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element -- SVG art inside a CSS 3D scene */}
-                      <img src={w.image} alt={w.title} draggable={false} className="size-full object-cover" />
+                      {/* eslint-disable-next-line @next/next/no-img-element -- texture-sized image inside a CSS 3D scene */}
+                      <img src={w.texture} alt={w.altText} draggable={false} className="size-full object-cover" />
                     </div>
-                  )}
                 </button>
 
                 {!compact && (
@@ -171,17 +165,17 @@ export function GalleryRoom({ works, wall, active, onActiveChange, onOpen, class
                     className="absolute w-44 text-left transition-opacity duration-700"
                     style={{
                       left: l.width + 28,
-                      top: l.isSculpture ? wallH * 0.48 : wallH * EYE_LINE + l.height / 2 - 70,
+                      top: wallH * EYE_LINE + l.height / 2 - 70,
                       opacity: isActive ? 1 : 0,
                     }}
                     aria-hidden={!isActive}
                   >
                     <div className="bg-[#fbf9f5] p-3 shadow-[0_8px_20px_-12px_rgb(0_0_0/0.35)]">
-                      <p className="font-serif text-[15px] italic leading-tight">{w.title}</p>
+                      <p className="font-serif text-[15px] italic leading-tight">{w.shortTitle}</p>
                       <p className="mt-1 text-[10px] text-graphite">
-                        {artist?.name}, {w.year}
+                        {artist?.name}, {w.dateDisplay}
                       </p>
-                      <p className="mt-0.5 text-[10px] text-taupe">{w.medium}</p>
+                      <p className="mt-0.5 line-clamp-2 text-[10px] text-taupe">{w.medium}</p>
                     </div>
                   </div>
                 )}
@@ -213,20 +207,3 @@ export function GalleryRoom({ works, wall, active, onActiveChange, onOpen, class
   );
 }
 
-/** Bronze works stand on a plinth instead of hanging in a frame. */
-function Sculpture({ artwork }: { artwork: Artwork }) {
-  return (
-    <div className="flex size-full flex-col items-center">
-      <div className="relative w-[78%] flex-1 overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element -- SVG art inside a CSS 3D scene */}
-        <img
-          src={artwork.image}
-          alt={artwork.title}
-          draggable={false}
-          className="absolute inset-x-0 top-0 h-[125%] w-full object-cover object-top mix-blend-multiply [mask-image:radial-gradient(ellipse_48%_42%_at_50%_42%,black_70%,transparent_100%)]"
-        />
-      </div>
-      <div className="h-[34%] w-[82%] bg-gradient-to-r from-[#f2efe9] via-[#fbfaf7] to-[#e2ddd4] shadow-[0_20px_30px_-18px_rgb(0_0_0/0.4)]" />
-    </div>
-  );
-}

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { DetailSkeleton } from "@/components/ui/DetailSkeleton";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, MapPin } from "lucide-react";
 import { artists, getArtist, getArtwork, getArtworksByArtist, getExhibitionsForArtist } from "@/lib/data";
-import { formatRange } from "@/lib/utils";
+import { formatRange, lifespan } from "@/lib/utils";
 import { ArtImage } from "@/components/ui/ArtImage";
 import { ArtworkCard } from "@/components/artworks/ArtworkCard";
 import { ButtonLink } from "@/components/ui/Button";
@@ -19,12 +21,22 @@ export async function generateMetadata({ params }: PageProps<"/artists/[id]">): 
   return artist ? { title: artist.name, description: artist.shortBio } : { title: "Artist not found" };
 }
 
-export default async function ArtistPage({ params }: PageProps<"/artists/[id]">) {
+export default function ArtistPage({ params }: PageProps<"/artists/[id]">) {
+  // Reading params streams; the fallback keeps client navigations instant.
+  return (
+    <Suspense fallback={<DetailSkeleton label="Loading artist" />}>
+      <ArtistContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ArtistContent({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const artist = getArtist(id);
   if (!artist) notFound();
 
   const works = getArtworksByArtist(artist.id);
+  const featured = getArtwork(artist.featuredWorkId);
   const shows = getExhibitionsForArtist(artist.id);
   const index = artists.indexOf(artist);
   const next = artists[(index + 1) % artists.length];
@@ -40,41 +52,58 @@ export default async function ArtistPage({ params }: PageProps<"/artists/[id]">)
       {/* Header */}
       <section className="container-page grid gap-12 pb-20 pt-10 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-5">
-          <ArtImage src={artist.portrait} alt={`Portrait of ${artist.name}`} aspect={4 / 5} sizes="(min-width:1024px) 40vw, 100vw" priority />
-          <p className="mt-3 text-[11px] text-taupe">Illustrative portrait — demo content.</p>
+          {featured && (
+            <>
+              <Link href={`/artworks/${featured.id}`} className="group block bg-canvas p-[8%]">
+                <div className="frame transition-transform duration-700 ease-gallery group-hover:scale-[1.01]">
+                  <ArtImage
+                    src={featured.image}
+                    alt={featured.altText}
+                    blurDataURL={featured.blurDataURL}
+                    aspect={featured.aspect}
+                    sizes="(min-width:1024px) 40vw, 100vw"
+                    priority
+                  />
+                </div>
+              </Link>
+              <p className="mt-3 text-[11px] text-taupe">
+                {featured.shortTitle}, {featured.dateDisplay} · {featured.source.museum}
+              </p>
+            </>
+          )}
         </Reveal>
         <div className="lg:col-span-7 lg:pt-6">
           <Reveal delay={0.1}>
             <p className="eyebrow">
-              {artist.discipline} · b. {artist.born}
+              {artist.discipline} · {lifespan(artist)}
             </p>
-            <h1 className="display mt-5 text-7xl md:text-8xl">{artist.name}</h1>
+            <h1 className="display mt-5 text-6xl md:text-7xl">{artist.name}</h1>
             <p className="mt-5 flex items-center gap-2 text-sm text-graphite">
-              <MapPin className="size-4" strokeWidth={1.5} /> {artist.based}
+              <MapPin className="size-4" strokeWidth={1.5} /> {artist.nationality}
             </p>
-          </Reveal>
-
-          <Reveal delay={0.15}>
-            <blockquote className="mt-12 border-l border-ink pl-6 font-serif text-3xl italic leading-snug md:text-4xl">
-              “{artist.quote}”
-            </blockquote>
+            <p className="mt-10 font-serif text-2xl leading-snug md:text-3xl">{artist.shortBio}</p>
           </Reveal>
 
           <Reveal delay={0.2}>
             <div className="mt-12 grid gap-8 sm:grid-cols-3">
               <div>
-                <p className="eyebrow">Style & medium</p>
-                <p className="mt-2 text-sm">{artist.specialty}</p>
+                <p className="eyebrow">Movement</p>
+                <p className="mt-2 text-sm">{artist.movement}</p>
               </div>
               <div>
-                <p className="eyebrow">Works on view</p>
+                <p className="eyebrow">Works at Artora</p>
                 <p className="mt-2 text-sm">{works.length}</p>
               </div>
               <div>
                 <p className="eyebrow">Palette</p>
                 <div className="mt-3 flex gap-1.5">
-                  {artist.palette.map((c) => (
-                    <span key={c} className="size-5 rounded-full ring-1 ring-ink/10" style={{ background: c }} title={c} />
+                  {works.map((w) => (
+                    <span
+                      key={w.id}
+                      className="size-5 rounded-full ring-1 ring-ink/10"
+                      style={{ background: w.dominantColor }}
+                      title={`Dominant color of ${w.shortTitle}`}
+                    />
                   ))}
                 </div>
               </div>
@@ -87,6 +116,14 @@ export default async function ArtistPage({ params }: PageProps<"/artists/[id]">)
               {artist.fullBio.map((p) => (
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}
+              <a
+                href={`https://www.artic.edu/artists/${artist.aicId}`}
+                target="_blank"
+                rel="noreferrer"
+                className="link-underline inline-flex items-center gap-1 pb-0.5 text-[13px] text-ink"
+              >
+                Artist record at the Art Institute of Chicago <ArrowUpRight className="size-3" />
+              </a>
             </div>
           </Reveal>
         </div>
@@ -100,7 +137,7 @@ export default async function ArtistPage({ params }: PageProps<"/artists/[id]">)
               <p className="eyebrow">Selected works</p>
               <h2 className="display mt-4 text-5xl">In the collection</h2>
             </div>
-            <ButtonLink href={`/gallery?room=all&artist=${artist.id}`} variant="outline" arrow>
+            <ButtonLink href={`/gallery?room=${works[0]?.collection ?? "all"}&artwork=${works[0]?.id ?? ""}`} variant="outline" arrow>
               See in the gallery
             </ButtonLink>
           </Reveal>
@@ -121,7 +158,7 @@ export default async function ArtistPage({ params }: PageProps<"/artists/[id]">)
           <h2 className="display mt-4 text-5xl">At Artora</h2>
         </Reveal>
         {shows.length === 0 ? (
-          <p className="mt-10 text-sm text-graphite">No exhibitions yet — watch this space.</p>
+          <p className="mt-10 text-sm text-graphite">Not yet featured in an Artora exhibition — but always on view in the gallery.</p>
         ) : (
           <ul className="mt-12 border-t border-ink/10">
             {shows.map((s, i) => {
@@ -131,7 +168,7 @@ export default async function ArtistPage({ params }: PageProps<"/artists/[id]">)
                   <Reveal delay={i * 0.06}>
                     <Link href={`/exhibitions#${s.id}`} className="group grid grid-cols-[64px_1fr_auto] items-center gap-6 py-6 md:grid-cols-[80px_1fr_220px_120px]">
                       <div className="w-16 md:w-20">
-                        {cover && <ArtImage src={cover.image} alt="" aspect={1} sizes="80px" />}
+                        {cover && <ArtImage src={cover.image} alt="" blurDataURL={cover.blurDataURL} aspect={1} sizes="80px" />}
                       </div>
                       <div>
                         <p className="font-serif text-2xl transition-all duration-500 group-hover:italic">{s.title}</p>

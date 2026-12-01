@@ -48,7 +48,13 @@ export function Footer() {
 
       <div className="border-t border-paper/10">
         <div className="container-page flex flex-col gap-2 py-6 text-xs text-paper/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {2026} Artora. A portfolio demo — all artists, artworks and exhibitions are fictional.</p>
+          <p>
+            © 2026 Artora, a portfolio project. Artworks: public domain, courtesy of the{" "}
+            <a href="https://www.artic.edu/open-access" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-paper">
+              Art Institute of Chicago
+            </a>
+            .
+          </p>
           <p>Designed for slow looking.</p>
         </div>
       </div>

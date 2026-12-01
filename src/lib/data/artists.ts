@@ -1,149 +1,219 @@
 import type { Artist } from "../types";
+import museum from "./museum.generated.json";
+import { artistSlugByAicId } from "./artworks";
 
-/** Demo content — all artists below are fictional. */
-export const artists: Artist[] = [
+type Profile = Omit<Artist, "born" | "died" | "aicId" | "name"> & { name?: string };
+
+/** Biographical notes written by Artora; dates come from the museum record. */
+const profiles: Profile[] = [
   {
-    id: "elena-marchetti",
-    name: "Elena Marchetti",
-    portrait: "/portraits/elena-marchetti.svg",
-    shortBio:
-      "Milan-based painter whose layered color fields study the slow change of light across a single afternoon.",
-    fullBio: [
-      "Elena Marchetti trained as a fresco restorer before turning to painting full-time. Years spent beneath the ceilings of Lombard churches taught her to read pigment as a record of time — each layer a decision, each glaze a breath.",
-      "Her canvases are built from as many as forty translucent layers of oil, applied over months. The resulting fields of color seem to hover just in front of the surface, shifting as the viewer moves. Marchetti describes them as 'weather reports for the interior.'",
-      "Her work has been shown across Europe and is held in several private collections. She lives and works in Milan.",
-    ],
-    specialty: "Layered color fields in oil",
+    id: "claude-monet",
+    nationality: "French",
+    movement: "Impressionism",
     discipline: "Painting",
-    based: "Milan, Italy",
-    born: 1979,
-    quote: "Color is not something I place on the canvas. It is something I wait for.",
-    palette: ["#c9a98a", "#8c5a44", "#efe6da"],
+    featuredWorkId: "water-lilies",
+    shortBio: "A founder of Impressionism who spent his life chasing the changing effects of light on water, fields and stone.",
+    fullBio: [
+      "Claude Monet was a founding figure of Impressionism — the movement's name was taken from his painting Impression, Sunrise. He worked outdoors whenever he could, painting quickly to capture a passing effect of light and weather.",
+      "From the 1890s he worked in series, returning to the same motif — stacks of wheat, poplars, Rouen Cathedral — at different times of day and in different seasons. In his later decades the water-lily pond he created in his garden at Giverny became his principal subject.",
+    ],
   },
   {
-    id: "kenji-arakawa",
-    name: "Kenji Arakawa",
-    portrait: "/portraits/kenji-arakawa.svg",
-    shortBio:
-      "Kyoto ink artist reducing landscape to a single gesture, guided by the discipline of shodō calligraphy.",
-    fullBio: [
-      "Kenji Arakawa began studying calligraphy at the age of six under his grandfather. He later left Japan to study architecture in Copenhagen — an experience he credits with teaching him 'how emptiness carries weight.'",
-      "Returning to Kyoto in 2010, he developed a practice that merges the single-breath brushwork of shodō with the spatial clarity of Scandinavian modernism. His works on handmade kozo paper are often completed in seconds, after weeks of preparation.",
-      "Arakawa's pieces are characterised by vast areas of untouched paper, where a single stroke can suggest a mountain, a river, or simply the memory of movement.",
-    ],
-    specialty: "Sumi ink on handmade paper",
-    discipline: "Works on paper",
-    based: "Kyoto, Japan",
-    born: 1984,
-    quote: "The empty paper is not waiting to be filled. It is already speaking.",
-    palette: ["#2b2a28", "#d9d2c5", "#8a8378"],
-  },
-  {
-    id: "amara-okafor",
-    name: "Amara Okafor",
-    portrait: "/portraits/amara-okafor.svg",
-    shortBio:
-      "Lagos-born painter building bold geometric compositions from the architecture and textiles of West Africa.",
-    fullBio: [
-      "Amara Okafor grew up between Lagos and London, surrounded by the patterned adire cloth her mother dyed and sold. The rhythm of those indigo repeats is the foundation of her visual language.",
-      "Her acrylic paintings arrange arcs, circles and blocks into tightly balanced compositions that recall modernist architecture as much as textile design. Okafor works in series, each one exploring a single proportion or color relationship.",
-      "She is a founding member of the Lagos Form Collective and teaches regularly at workshops across the continent.",
-    ],
-    specialty: "Geometric abstraction",
+    id: "georges-seurat",
+    nationality: "French",
+    movement: "Neo-Impressionism",
     discipline: "Painting",
-    based: "Lagos, Nigeria",
-    born: 1988,
-    quote: "Every circle I paint is a conversation with the one my mother dyed.",
-    palette: ["#c0643f", "#2f4858", "#e8c37e"],
+    featuredWorkId: "a-sunday-on-la-grande-jatte",
+    shortBio: "Pioneer of pointillism, who built luminous scenes from countless small touches of pure color.",
+    fullBio: [
+      "Georges Seurat studied the science of color and optics and developed a method — later called pointillism — of placing small dots of unmixed color side by side, so that they would blend in the viewer's eye.",
+      "A Sunday on La Grande Jatte — 1884, which he worked on for two years, became the manifesto of Neo-Impressionism. Seurat died in 1891 at the age of thirty-one, leaving a small but enormously influential body of work.",
+    ],
   },
   {
-    id: "lucas-bergstrom",
-    name: "Lucas Bergström",
-    portrait: "/portraits/lucas-bergstrom.svg",
-    shortBio:
-      "Swedish photographer tracing the geometry of shadow in modernist interiors and northern light.",
-    fullBio: [
-      "Lucas Bergström spent a decade as an architectural photographer before turning his lens towards what buildings leave behind: the shapes light makes as it passes through them.",
-      "Working only with natural light, often at the low angles of a Scandinavian winter, he photographs empty rooms for hours until a single fleeting composition appears. The resulting prints are quiet, almost monochrome studies of planes and edges.",
-      "His series 'Northern Rooms' has been exhibited in Stockholm, Oslo and Berlin.",
-    ],
-    specialty: "Architectural light studies",
-    discipline: "Photography",
-    based: "Stockholm, Sweden",
-    born: 1975,
-    quote: "A room is just an instrument. Light is the one who plays it.",
-    palette: ["#a8a49c", "#5c5a56", "#e4e1da"],
-  },
-  {
-    id: "sofia-reyes",
-    name: "Sofía Reyes",
-    portrait: "/portraits/sofia-reyes.svg",
-    shortBio:
-      "Mexico City painter whose layered horizons transform desert memory into luminous, dreamlike landscapes.",
-    fullBio: [
-      "Sofía Reyes was raised in Sonora, at the edge of the desert, and her paintings return again and again to the horizon line — the place where land dissolves into heat and sky.",
-      "Her compositions stack bands of warm, sunbaked color, punctuated by a single sun or moon. Though rooted in real places, the works feel suspended between memory and invention.",
-      "Reyes has received numerous residencies and her work has been included in group exhibitions throughout the Americas.",
-    ],
-    specialty: "Abstract landscape",
+    id: "vincent-van-gogh",
+    nationality: "Dutch",
+    movement: "Post-Impressionism",
     discipline: "Painting",
-    based: "Mexico City, Mexico",
-    born: 1986,
-    quote: "The horizon is the only line I trust — it never stays where you put it.",
-    palette: ["#d98f5a", "#7a4b3a", "#f1dcc0"],
+    featuredWorkId: "self-portrait-1887",
+    shortBio: "Dutch painter whose vivid color and urgent brushwork transformed the art of the twentieth century.",
+    fullBio: [
+      "Vincent van Gogh began painting in earnest only in his late twenties. In Paris, between 1886 and 1888, he encountered Impressionism and Neo-Impressionism, and his dark early palette gave way to bright, broken color — as in the self-portrait in this collection.",
+      "In 1888 he moved to Arles in the south of France, where he painted his bedroom in the Yellow House; he made three versions of the subject. Largely unrecognised during his lifetime, he died in 1890 at the age of thirty-seven.",
+    ],
   },
   {
-    id: "noah-whitfield",
-    name: "Noah Whitfield",
-    portrait: "/portraits/noah-whitfield.svg",
-    shortBio:
-      "London-based sculptor casting rounded bronze forms that balance weight, stillness and the human hand.",
-    fullBio: [
-      "Noah Whitfield trained as a stonemason before studying sculpture at the Royal College of Art. His early carving gave way to bronze casting, but the patience of stonework remains at the core of his practice.",
-      "His sculptures are soft, rounded forms that seem to have been shaped by water rather than tools. Each is patinated by hand, producing surfaces that range from warm umber to the pale green of old copper.",
-      "Whitfield's works are often installed outdoors, where they change with weather and touch.",
-    ],
-    specialty: "Cast bronze sculpture",
-    discipline: "Sculpture",
-    based: "London, United Kingdom",
-    born: 1971,
-    quote: "I want the work to look as if it has always been there, waiting to be found.",
-    palette: ["#6e5a45", "#b9a88f", "#ece6dc"],
-  },
-  {
-    id: "ines-laurent",
-    name: "Inès Laurent",
-    portrait: "/portraits/ines-laurent.svg",
-    shortBio:
-      "Parisian artist whose meditative line drawings and grids record time, breath and repetition.",
-    fullBio: [
-      "Inès Laurent studied mathematics before becoming an artist, and her work retains the rigor of proof. Each piece begins with a rule — a grid, an interval, a count — which she then follows by hand until the rule begins to break.",
-      "The small irregularities that emerge in her vast fields of lines and dots are the true subject of her work: traces of a hand that tires, a breath that catches, a day that passes.",
-      "Laurent's works on paper and linen have been shown in Paris, Brussels and New York.",
-    ],
-    specialty: "Systematic drawing",
-    discipline: "Works on paper",
-    based: "Paris, France",
-    born: 1982,
-    quote: "I draw the same line ten thousand times so that you can see the one that is different.",
-    palette: ["#3d3a36", "#cfc6b8", "#f3efe8"],
-  },
-  {
-    id: "mateo-alvarez",
-    name: "Mateo Álvarez",
-    portrait: "/portraits/mateo-alvarez.svg",
-    shortBio:
-      "Buenos Aires painter of quiet, block-like compositions inspired by facades, tiles and urban walls.",
-    fullBio: [
-      "Mateo Álvarez walks the streets of Buenos Aires every morning with a small notebook, recording the colors of peeling facades, tiled entrances and painted doors.",
-      "Back in the studio, these notes become carefully balanced abstract compositions of interlocking rectangles in muted, chalky hues. Though the paintings are abstract, they are, in his words, 'portraits of the city.'",
-      "His work belongs to a lineage of South American constructivism, reinterpreted with a softer, more personal touch.",
-    ],
-    specialty: "Constructivist abstraction",
+    id: "vasily-kandinsky",
+    nationality: "Russian-born",
+    movement: "Expressionism · Abstraction",
     discipline: "Painting",
-    based: "Buenos Aires, Argentina",
-    born: 1977,
-    quote: "A wall remembers every color it has ever been.",
-    palette: ["#9a6b52", "#536b78", "#ddd2c0"],
+    featuredWorkId: "improvisation-no-30-cannons",
+    shortBio: "A pioneer of abstract painting who believed color and form could move the viewer like music.",
+    fullBio: [
+      "Vasily Kandinsky trained in law and economics before turning to art in Munich. Summers in the Bavarian town of Murnau, from 1908, pushed his landscapes towards intense, simplified color, and in 1911 he co-founded the Blue Rider (Der Blaue Reiter) group.",
+      "His treatise Concerning the Spiritual in Art set out his belief that color and form could act directly on the soul. He later taught at the Bauhaus and spent his final years in France.",
+    ],
+  },
+  {
+    id: "paul-cezanne",
+    nationality: "French",
+    movement: "Post-Impressionism",
+    discipline: "Painting",
+    featuredWorkId: "the-basket-of-apples",
+    shortBio: "Post-Impressionist whose patient reconstruction of form laid the foundations for Cubism.",
+    fullBio: [
+      "Paul Cézanne exhibited with the Impressionists but grew dissatisfied with painting fleeting effects. Working mostly in and around Aix-en-Provence, he sought to give nature the solidity of 'the art in museums'.",
+      "His still lifes, his views of the Bay of Marseille from L'Estaque and his many paintings of Mont Sainte-Victoire build space from planes of color, often bending the rules of perspective — an approach that deeply influenced Picasso, Braque and the Cubists.",
+    ],
+  },
+  {
+    id: "gustave-caillebotte",
+    nationality: "French",
+    movement: "Impressionism",
+    discipline: "Painting",
+    featuredWorkId: "paris-street-rainy-day",
+    shortBio: "Painter of modern Paris and generous patron of his Impressionist friends.",
+    fullBio: [
+      "Gustave Caillebotte trained as a lawyer and engineer before studying painting. His precise, boldly composed views of the newly rebuilt Paris of Baron Haussmann set him apart within the Impressionist circle.",
+      "Paris Street; Rainy Day was shown at the third Impressionist exhibition in 1877. Caillebotte also supported his colleagues financially, and his bequest of Impressionist paintings to the French state is now part of the national collections.",
+    ],
+  },
+  {
+    id: "juan-sanchez-cotan",
+    nationality: "Spanish",
+    movement: "Spanish Golden Age",
+    discipline: "Painting",
+    featuredWorkId: "still-life-with-game-fowl",
+    shortBio: "Toledo painter whose austere, geometric still lifes helped define the Spanish bodegón.",
+    fullBio: [
+      "Juan Sánchez Cotán worked in Toledo, where he became one of the first Spanish painters to specialise in still life. His compositions set fruit, vegetables and game against a dark stone window frame with startling clarity.",
+      "In 1603 he gave up his career to join the Carthusian order as a lay brother, and thereafter painted religious works for the monasteries of the order.",
+    ],
+  },
+  {
+    id: "j-m-w-turner",
+    name: "J. M. W. Turner",
+    nationality: "British",
+    movement: "Romanticism",
+    discipline: "Painting",
+    featuredWorkId: "valley-of-aosta",
+    shortBio: "Romantic painter of light, weather and sublime landscape.",
+    fullBio: [
+      "Joseph Mallord William Turner entered the Royal Academy Schools as a teenager and became one of the most celebrated painters in Britain. He travelled widely in Europe, filling sketchbooks with studies of mountains, rivers and skies.",
+      "In his later work, forms dissolve into light, mist and storm. He bequeathed a vast body of paintings and drawings to the British nation.",
+    ],
+  },
+  {
+    id: "winslow-homer",
+    nationality: "American",
+    movement: "Realism",
+    discipline: "Painting",
+    featuredWorkId: "the-herring-net",
+    shortBio: "American realist celebrated for his paintings of the sea and those who work on it.",
+    fullBio: [
+      "Winslow Homer began as a commercial illustrator, covering the American Civil War for Harper's Weekly. A stay in the English fishing village of Cullercoats in 1881–82 turned his attention to the sea.",
+      "From 1883 he lived at Prouts Neck on the coast of Maine, painting fishermen, storms and the Atlantic with great force. He was also one of the finest watercolourists of his age.",
+    ],
+  },
+  {
+    id: "james-mcneill-whistler",
+    nationality: "American",
+    movement: "Aestheticism",
+    discipline: "Painting",
+    featuredWorkId: "nocturne-blue-and-gold",
+    shortBio: "American-born painter in London who championed 'art for art's sake'.",
+    fullBio: [
+      "James McNeill Whistler lived mainly in London and Paris. He titled his paintings like musical compositions — arrangements, harmonies, nocturnes — to emphasise color and mood over subject or story.",
+      "His Nocturnes of the Thames and the English coast at night were controversial; one led to his famous libel case against the critic John Ruskin in 1878.",
+    ],
+  },
+  {
+    id: "katsushika-hokusai",
+    nationality: "Japanese",
+    movement: "Ukiyo-e",
+    discipline: "Printmaking",
+    featuredWorkId: "the-great-wave",
+    shortBio: "Edo-period master whose views of Mount Fuji made him the best-known Japanese artist in the world.",
+    fullBio: [
+      "Katsushika Hokusai worked for some seventy years, producing paintings, book illustrations and woodblock prints, and changing his artistic name many times along the way.",
+      "His series Thirty-Six Views of Mount Fuji, published in the early 1830s and including Under the Wave off Kanagawa, transformed the landscape print. His work was eagerly collected in Europe and influenced many Impressionist and Post-Impressionist painters.",
+    ],
+  },
+  {
+    id: "utagawa-hiroshige",
+    nationality: "Japanese",
+    movement: "Ukiyo-e",
+    discipline: "Printmaking",
+    featuredWorkId: "mishima-morning-mist",
+    shortBio: "Poet of weather and travel in the Japanese landscape print.",
+    fullBio: [
+      "Utagawa Hiroshige made his name with The Fifty-three Stations of the Tōkaidō, a series depicting the stages of the great highway between Edo and Kyoto, published by Hōeidō in the 1830s.",
+      "His prints capture rain, snow, mist and moonlight with exceptional sensitivity. They were widely collected in the West; Van Gogh painted copies of two of them.",
+    ],
+  },
+  {
+    id: "mary-cassatt",
+    nationality: "American",
+    movement: "Impressionism",
+    discipline: "Painting",
+    featuredWorkId: "the-childs-bath",
+    shortBio: "American Impressionist in Paris, known for intimate images of women and children.",
+    fullBio: [
+      "Mary Cassatt settled in Paris and, at Edgar Degas's invitation, exhibited with the Impressionists. Her paintings and pastels often show the everyday lives of women and the bond between mothers and children.",
+      "After seeing an exhibition of Japanese woodblock prints in Paris in 1890, she produced a celebrated series of color prints, including Woman Bathing, combining aquatint and drypoint.",
+    ],
+  },
+  {
+    id: "rembrandt-van-rijn",
+    name: "Rembrandt van Rijn",
+    nationality: "Dutch",
+    movement: "Dutch Golden Age",
+    discipline: "Painting",
+    featuredWorkId: "old-man-with-a-gold-chain",
+    shortBio: "Master of light, shadow and human character in the Dutch Golden Age.",
+    fullBio: [
+      "Rembrandt Harmenszoon van Rijn trained in his native Leiden before moving to Amsterdam, where he became the city's most sought-after portraitist.",
+      "His dramatic handling of light and shadow, his searching portraits and self-portraits, and his etchings make him one of the most important artists in European history.",
+    ],
+  },
+  {
+    id: "vilhelm-hammershoi",
+    name: "Vilhelm Hammershøi",
+    nationality: "Danish",
+    movement: "Symbolism",
+    discipline: "Painting",
+    featuredWorkId: "interior-the-music-room",
+    shortBio: "Danish painter of silent, grey-lit interiors.",
+    fullBio: [
+      "Vilhelm Hammershøi is best known for his hushed paintings of the rooms of his Copenhagen apartment at Strandgade 30, where he lived from 1898 to 1909.",
+      "Painted in a restrained palette of greys, whites and muted browns, often with a single figure seen from behind, these interiors turn light, doors and empty space into the true subject.",
+    ],
+  },
+  {
+    id: "el-greco",
+    name: "El Greco",
+    nationality: "Greek-born, active in Spain",
+    movement: "Mannerism",
+    discipline: "Painting",
+    featuredWorkId: "saint-francis-kneeling-in-meditation",
+    shortBio: "Cretan-born painter whose elongated, spiritual figures are unlike any other.",
+    fullBio: [
+      "Domenikos Theotokopoulos, known as El Greco ('the Greek'), trained as an icon painter in Crete before working in Venice and Rome. In 1577 he settled in Toledo, Spain, where he remained for the rest of his life.",
+      "His elongated figures, flickering light and intense colour made him an outsider in his own time and an inspiration to modern artists centuries later.",
+    ],
   },
 ];
+
+const agents = new Map(museum.agents.map((a) => [artistSlugByAicId[a.aicId], a]));
+
+export const artists: Artist[] = profiles.map((p) => {
+  const agent = agents.get(p.id);
+  if (!agent) throw new Error(`No museum record for artist ${p.id}`);
+  return {
+    ...p,
+    name: p.name ?? agent.name,
+    born: agent.birth,
+    died: agent.death,
+    aicId: agent.aicId,
+  };
+});

@@ -24,10 +24,10 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 const must = (id: string) => getArtwork(id) as Artwork;
 
 export default function HomePage() {
-  const heroWorks: [Artwork, Artwork, Artwork] = [must("afternoon-in-ochre"), must("mountain-one-breath"), must("indigo-sequence-iv")];
+  const heroWorks: [Artwork, Artwork, Artwork] = [must("the-bedroom"), must("self-portrait-1887"), must("the-great-wave")];
   const featured = exhibitions.find((e) => e.status === "current")!;
   const featuredCover = must(featured.coverArtworkId);
-  const featuredArtists = ["elena-marchetti", "kenji-arakawa", "amara-okafor", "noah-whitfield"].map(
+  const featuredArtists = ["claude-monet", "vincent-van-gogh", "katsushika-hokusai", "mary-cassatt"].map(
     (id) => artists.find((a) => a.id === id)!,
   );
   const collectionItems = collections.map((c) => ({
@@ -35,7 +35,7 @@ export default function HomePage() {
     cover: must(c.coverArtworkId),
     count: getArtworksByCollection(c.id).length,
   }));
-  const previewWorks = ["salt-and-rose", "afternoon-in-ochre", "facade-san-telmo", "still-blue-hour", "wall-after-rain", "tiled-entrance"].map(must);
+  const previewWorks = ["bordighera", "water-lilies", "the-bedroom", "a-sunday-on-la-grande-jatte", "improvisation-no-30-cannons"].map(must);
 
   return (
     <>
@@ -57,8 +57,8 @@ export default function HomePage() {
             </Reveal>
             <Reveal delay={0.16}>
               <p className="mt-8 max-w-md text-base leading-relaxed text-graphite md:text-lg">
-                Artora is a virtual gallery for slow looking. Walk through curated rooms, meet contemporary artists and
-                spend time with every work, from anywhere and at any hour.
+                Artora is a virtual gallery for slow looking. Walk through curated rooms of public-domain masterpieces and
+                spend time with every work, in 3D, from anywhere and at any hour.
               </p>
             </Reveal>
             <Reveal delay={0.24} className="mt-10 flex flex-wrap gap-3">
@@ -97,7 +97,7 @@ export default function HomePage() {
           <Reveal className="lg:col-span-7">
             <Link href="/exhibitions" className="group block bg-stone/60 p-[8%]">
               <div className="frame mx-auto max-w-md transition-transform duration-1000 ease-gallery group-hover:scale-[1.02]">
-                <ArtImage src={featuredCover.image} alt={featuredCover.title} aspect={featuredCover.aspect} sizes="40vw" />
+                <ArtImage src={featuredCover.image} alt={featuredCover.altText} blurDataURL={featuredCover.blurDataURL} aspect={featuredCover.aspect} sizes="40vw" />
               </div>
             </Link>
           </Reveal>
@@ -114,8 +114,8 @@ export default function HomePage() {
                 <dd className="mt-2">{formatRange(featured.startDate, featured.endDate)}</dd>
               </div>
               <div>
-                <dt className="eyebrow">Curated by</dt>
-                <dd className="mt-2">{featured.curator}</dd>
+                <dt className="eyebrow">Location</dt>
+                <dd className="mt-2">{featured.location}</dd>
               </div>
               <div className="col-span-2">
                 <dt className="eyebrow">Artists</dt>
@@ -138,7 +138,7 @@ export default function HomePage() {
               The hands behind <em>the work.</em>
             </>
           }
-          description="Painters, sculptors, photographers and draughtspeople whose practices reward a second look."
+          description="Painters and printmakers whose work changed how the world is seen — and still rewards a second look."
           action={
             <ButtonLink href="/artists" variant="outline" arrow>
               All artists
@@ -190,7 +190,7 @@ export default function HomePage() {
         </Reveal>
         <div className="container-page mt-10 flex justify-center">
           <ButtonLink href="/gallery" variant="light" arrow>
-            Enter the full gallery
+            Enter the 3D gallery
           </ButtonLink>
         </div>
       </section>
@@ -212,7 +212,7 @@ export default function HomePage() {
           </Reveal>
           <div className="mt-14 grid gap-10 sm:grid-cols-3">
             {[
-              { icon: Compass, title: "Curated rooms", body: "Every room is hung by a curator, with a story to follow." },
+              { icon: Compass, title: "Curated rooms", body: "Every room is hung around a theme, with a story to follow." },
               { icon: Sparkles, title: "True scale", body: "Works appear at their real relative size and proportion." },
               { icon: Clock, title: "Always open", body: "No queues, no closing time, no distance to travel." },
             ].map(({ icon: Icon, title, body }, i) => (
