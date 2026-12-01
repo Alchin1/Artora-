@@ -6,7 +6,7 @@ import { useThree, type ThreeEvent } from "@react-three/fiber";
 import type { Placement } from "./layout";
 import { useGalleryState, type GalleryStore } from "./store";
 import { labelTexture } from "./textures";
-import { getArtist } from "@/lib/data";
+import { useExhibition } from "./exhibition";
 
 interface Props {
   placement: Placement;
@@ -39,6 +39,7 @@ export function Painting({ placement, active, store, glow, fontsReady, onLoaded,
   const [hovered, setHovered] = useState(false);
   const canvasRef = useRef<THREE.Mesh>(null);
   const style = frameStyle(placement);
+  const { artistName } = useExhibition();
 
   // Lazily load the artwork texture once the visitor is nearby.
   useEffect(() => {
@@ -87,11 +88,11 @@ export function Painting({ placement, active, store, glow, fontsReady, onLoaded,
     if (!fontsReady) return null;
     return labelTexture({
       title: artwork.shortTitle,
-      artist: getArtist(artwork.artistId)?.name ?? "",
+      artist: artistName(artwork.artistId),
       date: artwork.dateDisplay,
       medium: artwork.medium,
     });
-  }, [fontsReady, artwork]);
+  }, [fontsReady, artwork, artistName]);
   useEffect(() => () => label?.dispose(), [label]);
 
   const outerW = width + (style.border + style.mat) * 2;

@@ -2,10 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { artworks, collections } from "@/lib/data";
 import { Architecture } from "./Architecture";
 import { Controls } from "./Controls";
-import { hangRoom, planRooms } from "./layout";
+import { useExhibition } from "./exhibition";
 import { Lights } from "./Lights";
 import { Painting } from "./Painting";
 import { useGalleryState, type GalleryStore, type InputState } from "./store";
@@ -19,15 +18,8 @@ interface Props {
   startArtwork: string | null;
 }
 
-export const rooms = planRooms(collections);
-export const placements = rooms.flatMap((room) =>
-  hangRoom(
-    artworks.filter((a) => a.collection === room.collection.id),
-    room,
-  ),
-);
-
 export function Scene({ store, input, reduced, startRoom, startArtwork }: Props) {
+  const { rooms, placements } = useExhibition();
   const room = useGalleryState(store, (s) => s.room);
   const [fontsReady, setFontsReady] = useState(false);
   const loaded = useRef(new Set<string>());
@@ -50,7 +42,7 @@ export function Scene({ store, input, reduced, startRoom, startArtwork }: Props)
       const done = first.filter((p) => loaded.current.has(p.artwork.id)).length;
       store.set({ progress: done / first.length, ready: done === first.length });
     },
-    [store, startRoom],
+    [store, startRoom, placements],
   );
 
   const onSelect = useCallback((id: string) => store.set({ pendingFocus: id }), [store]);

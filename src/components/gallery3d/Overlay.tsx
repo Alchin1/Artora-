@@ -20,10 +20,9 @@ import {
   Sun,
   X,
 } from "lucide-react";
-import { getArtist, getArtwork } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { DOOR_W, DOOR_X, ROOM_D, ROOM_W } from "./layout";
-import { placements, rooms } from "./Scene";
+import { useExhibition } from "./exhibition";
 import { useGalleryState, type GalleryStore, type Lighting } from "./store";
 
 const lightingCycle: Lighting[] = ["gallery", "daylight", "evening"];
@@ -72,17 +71,18 @@ export function Overlay({ store, touch, fullscreen, canFullscreen, onToggleFulls
   const ready = useGalleryState(store, (s) => s.ready);
   const progress = useGalleryState(store, (s) => s.progress);
 
+  const { rooms, byId, artistName, detailHref } = useExhibition();
   const info = rooms[room].collection;
   const LightIcon = lightingIcon[lighting];
-  const hoveredArt = hovered ? getArtwork(hovered) : null;
-  const selectedArt = selected ? getArtwork(selected) : null;
+  const hoveredArt = hovered ? byId.get(hovered) : null;
+  const selectedArt = selected ? byId.get(selected) : null;
 
   return (
     <div className="pointer-events-none absolute inset-0 z-10 select-none text-paper">
       {/* Screen-reader announcements */}
       <p className="sr-only" aria-live="polite">
         {selectedArt
-          ? `Viewing ${selectedArt.shortTitle} by ${getArtist(selectedArt.artistId)?.name}`
+          ? `Viewing ${selectedArt.shortTitle} by ${artistName(selectedArt.artistId)}`
           : `${info.subtitle}, ${info.title}`}
       </p>
 
@@ -183,7 +183,7 @@ export function Overlay({ store, touch, fullscreen, canFullscreen, onToggleFulls
             </div>
             <h3 className="display mt-2 text-3xl md:text-4xl">{selectedArt.shortTitle}</h3>
             <p className="mt-2 text-sm text-graphite">
-              {getArtist(selectedArt.artistId)?.name}, {selectedArt.dateDisplay}
+              {artistName(selectedArt.artistId)}, {selectedArt.dateDisplay}
             </p>
             <dl className="mt-4 grid grid-cols-[88px_1fr] gap-y-2 border-t border-ink/10 pt-4 text-[13px]">
               <dt className="text-taupe">Medium</dt>
@@ -212,7 +212,7 @@ export function Overlay({ store, touch, fullscreen, canFullscreen, onToggleFulls
               <NeighbourButton store={store} dir={-1} />
               <NeighbourButton store={store} dir={1} />
               <Link
-                href={`/artworks/${selectedArt.id}`}
+                href={detailHref(selectedArt.id)}
                 className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-[12px] text-paper hover:bg-graphite"
               >
                 Full details <ArrowUpRight className="size-3.5" />
@@ -250,6 +250,7 @@ export function Overlay({ store, touch, fullscreen, canFullscreen, onToggleFulls
 }
 
 function NeighbourButton({ store, dir }: { store: GalleryStore; dir: 1 | -1 }) {
+  const { placements } = useExhibition();
   return (
     <button
       type="button"
@@ -268,8 +269,9 @@ function NeighbourButton({ store, dir }: { store: GalleryStore; dir: 1 | -1 }) {
   );
 }
 
-/** Top-down plan of the five rooms; click a room to travel there. */
+/** Top-down plan of the rooms; click a room to travel there. */
 function MiniMap({ store, touch }: { store: GalleryStore; touch: boolean }) {
+  const { rooms, placements } = useExhibition();
   const player = useGalleryState(store, (s) => s.player);
   const current = useGalleryState(store, (s) => s.room);
   const scale = 7; // px per metre

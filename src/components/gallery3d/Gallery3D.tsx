@@ -6,6 +6,7 @@ import { AdaptiveDpr, PerformanceMonitor } from "@react-three/drei";
 import { AlertTriangle, X } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import { Scene, toneMapping } from "./Scene";
+import { ExhibitionContext, getMuseumPlan, planExhibition, type Exhibition } from "./exhibition";
 import { Overlay } from "./Overlay";
 import { Joystick } from "./Joystick";
 import { createGalleryStore, useGalleryState, type InputState, type Lighting } from "./store";
@@ -14,6 +15,8 @@ interface Props {
   startRoom: number;
   startArtwork: string | null;
   onFallback: (reason: string) => void;
+  /** Defaults to the museum collection. */
+  exhibition?: Exhibition;
 }
 
 /** Catches errors thrown while building the WebGL scene. */
@@ -44,12 +47,13 @@ const helpRows: [string, string][] = [
   ["Click a painting", "Step closer and zoom"],
   ["Scroll · + / −", "Zoom while viewing"],
   ["← →", "Next work while viewing"],
-  ["1 – 5", "Jump to a room"],
+  ["1 – 9", "Jump to a room"],
   ["L · M · F", "Lighting · floor plan · fullscreen"],
   ["Esc", "Release mouse / stop viewing"],
 ];
 
-export default function Gallery3D({ startRoom, startArtwork, onFallback }: Props) {
+export default function Gallery3D({ startRoom, startArtwork, onFallback, exhibition }: Props) {
+  const plan = useMemo(() => (exhibition ? planExhibition(exhibition) : getMuseumPlan()), [exhibition]);
   // The floor plan starts hidden on small touch screens, where space is tight.
   const store = useMemo(
     () => createGalleryStore({ room: startRoom, showMap: !window.matchMedia("(pointer: coarse) and (max-width: 767px)").matches }),
@@ -140,10 +144,14 @@ export default function Gallery3D({ startRoom, startArtwork, onFallback }: Props
         >
           <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(1.5)} />
           <AdaptiveDpr pixelated={false} />
-          <Scene store={store} input={input} reduced={reduced} startRoom={startRoom} startArtwork={startArtwork} />
+          {/* Provided again inside the Canvas, which renders in its own React root. */}
+          <ExhibitionContext.Provider value={plan}>
+            <Scene store={store} input={input} reduced={reduced} startRoom={startRoom} startArtwork={startArtwork} />
+          </ExhibitionContext.Provider>
         </Canvas>
       </SceneBoundary>
 
+      <ExhibitionContext.Provider value={plan}>
       <Overlay
         store={store}
         touch={touch}
@@ -154,6 +162,7 @@ export default function Gallery3D({ startRoom, startArtwork, onFallback }: Props
         showHelp={showHelp}
         onToggleHelp={() => setShowHelp((v) => !v)}
       />
+      </ExhibitionContext.Provider>
 
       {touch && walking && (
         <div className="pointer-events-none absolute bottom-6 left-6 z-20">
