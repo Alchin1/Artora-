@@ -7,11 +7,13 @@ import { ArrowLeft, Box, Pencil } from "lucide-react";
 import { DeleteArtworkButton } from "@/components/community/DeleteArtworkButton";
 import { ReportButton } from "@/components/community/ReportButton";
 import { StatusBadge } from "@/components/community/StatusBadge";
+import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { ArtImage } from "@/components/ui/ArtImage";
 import { ButtonLink } from "@/components/ui/Button";
 import { DetailSkeleton } from "@/components/ui/DetailSkeleton";
 import { formatDimensions } from "@/lib/accounts";
 import { communityImageUrl } from "@/lib/community-shared";
+import { communityRef } from "@/lib/favorites-shared";
 import { getCurrentUser } from "@/lib/server/auth";
 import { canView, getWork } from "@/lib/server/community";
 import { formatDate } from "@/lib/utils";
@@ -97,9 +99,12 @@ async function Artwork({ params }: { params: Promise<{ id: string }> }) {
 
           <div className="mt-8 flex flex-wrap gap-3">
             {work.status === "published" && (
-              <ButtonLink href={`/community/walk?artwork=${work.id}`}>
-                <Box className="size-3.5" /> See it in 3D
-              </ButtonLink>
+              <>
+                <ButtonLink href={`/community/walk?artwork=${work.id}`}>
+                  <Box className="size-3.5" /> See it in 3D
+                </ButtonLink>
+                <FavoriteButton artRef={communityRef(work.id)} title={work.title} />
+              </>
             )}
             {isOwner && (
               <>

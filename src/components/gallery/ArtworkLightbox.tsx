@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import type { Artwork } from "@/lib/types";
 import { getArtist, getCollection } from "@/lib/data";
+import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 
 interface Props {
   works: Artwork[];
@@ -125,13 +126,16 @@ function LightboxInfo({ art }: { art: Artwork }) {
         <dd>{art.source.museum}</dd>
       </dl>
       <p className="mt-6 line-clamp-4 text-sm leading-relaxed text-graphite">{art.description}</p>
-      <Link
-        href={`/artworks/${art.id}`}
-        className="group mt-8 inline-flex items-center gap-2 self-start rounded-full bg-ink px-6 py-3.5 text-[13px] text-paper transition-colors hover:bg-graphite"
-      >
-        View full details
-        <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-      </Link>
+      <div className="mt-8 flex flex-wrap items-center gap-2">
+        <Link
+          href={`/artworks/${art.id}`}
+          className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-[13px] text-paper transition-colors hover:bg-graphite"
+        >
+          View full details
+          <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </Link>
+        <FavoriteButton artRef={art.id} title={art.shortTitle} variant="compact" className="py-3.5" />
+      </div>
     </motion.aside>
   );
 }

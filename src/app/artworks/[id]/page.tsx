@@ -10,6 +10,7 @@ import { ArtImage } from "@/components/ui/ArtImage";
 import { ArtworkCard } from "@/components/artworks/ArtworkCard";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 
 export function generateStaticParams() {
   return artworks.map((a) => ({ id: a.id }));
@@ -111,6 +112,7 @@ async function ArtworkContent({ params }: { params: Promise<{ id: string }> }) {
               <ButtonLink href={`/gallery?room=${art.collection}&artwork=${art.id}`}>
                 <Box className="size-3.5" /> See it in the 3D gallery
               </ButtonLink>
+              <FavoriteButton artRef={art.id} title={art.shortTitle} />
               <ButtonLink href={`/contact?artwork=${art.id}`} variant="outline">
                 <MessageCircle className="size-3.5" /> Ask about this work
               </ButtonLink>

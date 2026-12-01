@@ -24,6 +24,7 @@ import { cn } from "@/lib/utils";
 import { DOOR_W, DOOR_X, ROOM_D, ROOM_W } from "./layout";
 import { useExhibition } from "./exhibition";
 import { useGalleryState, type GalleryStore, type Lighting } from "./store";
+import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 
 const lightingCycle: Lighting[] = ["gallery", "daylight", "evening"];
 const lightingIcon = { gallery: Lamp, daylight: Sun, evening: Moon };
@@ -211,6 +212,7 @@ export function Overlay({ store, touch, fullscreen, canFullscreen, onToggleFulls
             <div className="mt-5 flex flex-wrap gap-2">
               <NeighbourButton store={store} dir={-1} />
               <NeighbourButton store={store} dir={1} />
+              <FavoriteButton artRef={selectedArt.id} title={selectedArt.shortTitle} variant="compact" />
               <Link
                 href={detailHref(selectedArt.id)}
                 className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-[12px] text-paper hover:bg-graphite"
