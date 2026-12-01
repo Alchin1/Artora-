@@ -1,69 +1,254 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, Clock, Compass, Sparkles } from "lucide-react";
+import {
+  artists,
+  artworks,
+  collections,
+  exhibitions,
+  getArtist,
+  getArtwork,
+  getArtworksByCollection,
+} from "@/lib/data";
+import type { Artwork } from "@/lib/types";
+import { formatRange } from "@/lib/utils";
+import { HeroArt } from "@/components/home/HeroArt";
+import { CollectionsList } from "@/components/home/CollectionsList";
+import { GalleryPreview } from "@/components/home/GalleryPreview";
+import { Newsletter } from "@/components/home/Newsletter";
+import { ArtistCard } from "@/components/artists/ArtistCard";
+import { ArtImage } from "@/components/ui/ArtImage";
+import { ButtonLink } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 
-export default function Home() {
+const must = (id: string) => getArtwork(id) as Artwork;
+
+export default function HomePage() {
+  const heroWorks: [Artwork, Artwork, Artwork] = [must("afternoon-in-ochre"), must("mountain-one-breath"), must("indigo-sequence-iv")];
+  const featured = exhibitions.find((e) => e.status === "current")!;
+  const featuredCover = must(featured.coverArtworkId);
+  const featuredArtists = ["elena-marchetti", "kenji-arakawa", "amara-okafor", "noah-whitfield"].map(
+    (id) => artists.find((a) => a.id === id)!,
+  );
+  const collectionItems = collections.map((c) => ({
+    collection: c,
+    cover: must(c.coverArtworkId),
+    count: getArtworksByCollection(c.id).length,
+  }));
+  const previewWorks = ["salt-and-rose", "afternoon-in-ochre", "facade-san-telmo", "still-blue-hour", "wall-after-rain", "tiled-entrance"].map(must);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      {/* ── Hero ─────────────────────────────────────────── */}
+      <section className="relative overflow-hidden">
+        <div className="container-page grid min-h-[100svh] items-center gap-12 pb-16 pt-28 lg:grid-cols-12 lg:pt-24">
+          <div className="lg:col-span-6">
+            <Reveal>
+              <p className="eyebrow flex items-center gap-3">
+                <span className="h-px w-8 bg-taupe" /> Virtual Art Gallery
+              </p>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <h1 className="display mt-7 text-[clamp(4.5rem,11vw,10rem)]">
+                Step
+                <br />
+                Into <em className="text-taupe">Art.</em>
+              </h1>
+            </Reveal>
+            <Reveal delay={0.16}>
+              <p className="mt-8 max-w-md text-base leading-relaxed text-graphite md:text-lg">
+                Artora is a virtual gallery for slow looking. Walk through curated rooms, meet contemporary artists and
+                spend time with every work, from anywhere and at any hour.
+              </p>
+            </Reveal>
+            <Reveal delay={0.24} className="mt-10 flex flex-wrap gap-3">
+              <ButtonLink href="/gallery" arrow>
+                Explore Gallery
+              </ButtonLink>
+              <ButtonLink href="/exhibitions" variant="outline">
+                View Collections
+              </ButtonLink>
+            </Reveal>
+            <Reveal delay={0.32}>
+              <dl className="mt-16 grid max-w-md grid-cols-3 gap-6 border-t border-ink/10 pt-6">
+                {[
+                  [artworks.length, "Works on view"],
+                  [artists.length, "Artists"],
+                  [collections.length, "Rooms"],
+                ].map(([n, label]) => (
+                  <div key={label}>
+                    <dt className="sr-only">{label}</dt>
+                    <dd className="display text-4xl">{n}</dd>
+                    <dd className="mt-1 text-[11px] uppercase tracking-[0.16em] text-taupe">{label}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
+          </div>
+          <div className="lg:col-span-6">
+            <HeroArt works={heroWorks} />
+          </div>
+        </div>
+      </section>
+
+      {/* ── Featured exhibition ──────────────────────────── */}
+      <section className="bg-canvas py-24 md:py-36">
+        <div className="container-page grid items-center gap-14 lg:grid-cols-12">
+          <Reveal className="lg:col-span-7">
+            <Link href="/exhibitions" className="group block bg-stone/60 p-[8%]">
+              <div className="frame mx-auto max-w-md transition-transform duration-1000 ease-gallery group-hover:scale-[1.02]">
+                <ArtImage src={featuredCover.image} alt={featuredCover.title} aspect={featuredCover.aspect} sizes="40vw" />
+              </div>
+            </Link>
+          </Reveal>
+          <Reveal delay={0.1} className="lg:col-span-5">
+            <p className="eyebrow flex items-center gap-2">
+              <span className="size-1.5 animate-pulse rounded-full bg-accent" /> Now showing
+            </p>
+            <h2 className="display mt-5 text-6xl md:text-7xl">{featured.title}</h2>
+            <p className="mt-3 font-serif text-2xl italic text-graphite">{featured.subtitle}</p>
+            <p className="mt-8 leading-relaxed text-graphite">{featured.description}</p>
+            <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-ink/10 pt-6 text-sm">
+              <div>
+                <dt className="eyebrow">Dates</dt>
+                <dd className="mt-2">{formatRange(featured.startDate, featured.endDate)}</dd>
+              </div>
+              <div>
+                <dt className="eyebrow">Curated by</dt>
+                <dd className="mt-2">{featured.curator}</dd>
+              </div>
+              <div className="col-span-2">
+                <dt className="eyebrow">Artists</dt>
+                <dd className="mt-2">{featured.artistIds.map((id) => getArtist(id)?.name).join(", ")}</dd>
+              </div>
+            </dl>
+            <ButtonLink href="/exhibitions" arrow className="mt-10">
+              Visit the exhibition
+            </ButtonLink>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── Featured artists ─────────────────────────────── */}
+      <section className="container-page py-24 md:py-36">
+        <SectionHeading
+          eyebrow="Featured artists"
+          title={
+            <>
+              The hands behind <em>the work.</em>
+            </>
+          }
+          description="Painters, sculptors, photographers and draughtspeople whose practices reward a second look."
+          action={
+            <ButtonLink href="/artists" variant="outline" arrow>
+              All artists
+            </ButtonLink>
+          }
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+        <div className="mt-16 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+          {featuredArtists.map((a, i) => (
+            <Reveal key={a.id} delay={i * 0.08}>
+              <ArtistCard artist={a} />
+            </Reveal>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* ── Curated collections ──────────────────────────── */}
+      <section className="container-page pb-24 md:pb-36">
+        <SectionHeading
+          eyebrow="Curated collections"
+          title={
+            <>
+              Five rooms, <em>five moods.</em>
+            </>
+          }
+          description="Each collection is hung as its own room in the virtual gallery. Choose one to step inside."
+          className="mb-14"
+        />
+        <CollectionsList items={collectionItems} />
+      </section>
+
+      {/* ── Immersive preview ────────────────────────────── */}
+      <section className="bg-ink py-24 text-paper md:py-32">
+        <div className="container-page">
+          <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="eyebrow !text-paper/50">Immersive preview</p>
+              <h2 className="display mt-4 text-5xl md:text-7xl">
+                A room you can <em className="text-[#c99a62]">walk.</em>
+              </h2>
+            </div>
+            <p className="max-w-sm text-[15px] leading-relaxed text-paper/60">
+              Works hang at their true relative scale, lit as they would be in a real gallery. Hover to pause, or click a
+              work to step closer.
+            </p>
+          </Reveal>
         </div>
-      </main>
-    </div>
+        <Reveal delay={0.1} className="mt-14">
+          <GalleryPreview works={previewWorks} wall="#efe9df" />
+        </Reveal>
+        <div className="container-page mt-10 flex justify-center">
+          <ButtonLink href="/gallery" variant="light" arrow>
+            Enter the full gallery
+          </ButtonLink>
+        </div>
+      </section>
+
+      {/* ── About ─────────────────────────────────────────── */}
+      <section className="container-page grid gap-16 py-24 md:py-36 lg:grid-cols-12">
+        <Reveal className="lg:col-span-5">
+          <p className="eyebrow">About Artora</p>
+          <h2 className="display mt-4 text-5xl md:text-6xl">
+            The gallery, <em>reimagined</em> for the screen.
+          </h2>
+        </Reveal>
+        <div className="lg:col-span-6 lg:col-start-7">
+          <Reveal delay={0.1}>
+            <p className="font-serif text-2xl leading-snug md:text-3xl">
+              We believe great art deserves attention, not scrolling. Artora brings the calm, the scale and the curation
+              of a physical gallery to anyone with a screen.
+            </p>
+          </Reveal>
+          <div className="mt-14 grid gap-10 sm:grid-cols-3">
+            {[
+              { icon: Compass, title: "Curated rooms", body: "Every room is hung by a curator, with a story to follow." },
+              { icon: Sparkles, title: "True scale", body: "Works appear at their real relative size and proportion." },
+              { icon: Clock, title: "Always open", body: "No queues, no closing time, no distance to travel." },
+            ].map(({ icon: Icon, title, body }, i) => (
+              <Reveal key={title} delay={0.15 + i * 0.08}>
+                <Icon className="size-5 text-taupe" strokeWidth={1.25} />
+                <p className="mt-4 font-serif text-xl">{title}</p>
+                <p className="mt-2 text-sm leading-relaxed text-graphite">{body}</p>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal delay={0.3}>
+            <Link href="/about" className="link-underline mt-12 inline-flex items-center gap-2 pb-1 text-sm">
+              Our story <ArrowUpRight className="size-3.5" />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── Newsletter ───────────────────────────────────── */}
+      <section className="container-page pb-24 md:pb-32">
+        <Reveal className="relative overflow-hidden bg-graphite px-6 py-16 text-paper md:px-16 md:py-24">
+          <div className="relative z-10 grid gap-10 lg:grid-cols-2 lg:items-end">
+            <div>
+              <p className="eyebrow !text-paper/50">Stay updated</p>
+              <h2 className="display mt-4 text-5xl md:text-6xl">
+                Be first through <em>the doors.</em>
+              </h2>
+              <p className="mt-5 max-w-md text-[15px] leading-relaxed text-paper/60">
+                Openings, artist conversations and new rooms, delivered once a month.
+              </p>
+            </div>
+            <Newsletter />
+          </div>
+          <div className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-[#c99a62]/20 blur-3xl" />
+        </Reveal>
+      </section>
+    </>
   );
 }
