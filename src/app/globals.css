@@ -5,7 +5,8 @@
   --color-canvas: #efeae1;
   --color-stone: #e4ded3;
   --color-sand: #cfc5b4;
-  --color-taupe: #8c8476;
+  /* Darkened from #8c8476 to meet WCAG AA (4.5:1) for small text on paper and canvas. */
+  --color-taupe: #675f55;
   --color-graphite: #4a4640;
   --color-ink: #1c1a17;
   --color-accent: #a3402c;

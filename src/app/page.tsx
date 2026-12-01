@@ -236,11 +236,11 @@ export default function HomePage() {
         <Reveal className="relative overflow-hidden bg-graphite px-6 py-16 text-paper md:px-16 md:py-24">
           <div className="relative z-10 grid gap-10 lg:grid-cols-2 lg:items-end">
             <div>
-              <p className="eyebrow !text-paper/50">Stay updated</p>
+              <p className="eyebrow !text-paper/75">Stay updated</p>
               <h2 className="display mt-4 text-5xl md:text-6xl">
                 Be first through <em>the doors.</em>
               </h2>
-              <p className="mt-5 max-w-md text-[15px] leading-relaxed text-paper/60">
+              <p className="mt-5 max-w-md text-[15px] leading-relaxed text-paper/80">
                 Openings, artist conversations and new rooms, delivered once a month.
               </p>
             </div>

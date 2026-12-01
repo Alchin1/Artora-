@@ -55,7 +55,7 @@ export function Newsletter() {
               placeholder="Your email address"
               aria-invalid={status.kind === "error"}
               aria-describedby="newsletter-hint"
-              className="h-13 flex-1 rounded-full border border-paper/20 bg-transparent px-6 text-sm text-paper placeholder:text-paper/40 focus:border-paper focus:outline-none"
+              className="h-13 flex-1 rounded-full border border-paper/20 bg-transparent px-6 text-sm text-paper placeholder:text-paper/60 focus:border-paper focus:outline-none"
             />
             {/* Honeypot for bots — hidden from people and assistive tech. */}
             <input
@@ -77,7 +77,7 @@ export function Newsletter() {
       <p
         id="newsletter-hint"
         role={status.kind === "error" ? "alert" : undefined}
-        className={status.kind === "error" ? "mt-3 text-xs text-[#e9a58f]" : "mt-3 text-xs text-paper/40"}
+        className={status.kind === "error" ? "mt-3 text-xs text-[#e9a58f]" : "mt-3 text-xs text-paper/70"}
       >
         {status.kind === "error" ? status.message : "One letter a month. No noise. Unsubscribe anytime."}
       </p>
