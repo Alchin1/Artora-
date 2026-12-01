@@ -1,6 +1,6 @@
 # Artora — Virtual Art Gallery
 
-**Step into art.** Artora is an immersive virtual art gallery. Walk through five curated rooms in real-time 3D, step up to a painting to study it up close, meet the artists, and explore exhibitions — all built around twenty-five public-domain masterpieces from the Art Institute of Chicago. Members can also share their own work in a moderated **Community Gallery**, with its own 3D rooms.
+**Step into art.** Artora is an immersive virtual art gallery. Walk through five curated rooms in real-time 3D, step up to a painting to study it up close, meet the artists, and explore exhibitions — all built around twenty-five public-domain masterpieces from the Art Institute of Chicago. Members can also share their own work in a **Community Gallery**, with its own 3D rooms.
 
 ## Highlights
 
@@ -14,7 +14,7 @@
   - **Resilient:** WebGL detection, an error boundary, and recovery from lost graphics contexts all fall back to the 2D gallery.
 - **2D walkthrough & index** — an accessible, lightweight alternative with filters (room, artist, medium, period), search, sorting and a keyboard-friendly lightbox.
 - **Real collection** — every work is public domain (CC0) with full attribution: museum credit line, reference number and a link to the object record. Museum descriptions (CC BY 4.0) are credited on each page.
-- **Members & Community Gallery** — sign up, manage a profile, submit artwork with a live framed preview, and follow each submission's review in *My artworks*. Approved works appear in the Community Gallery and are hung in their own 3D rooms by the same engine as the museum collection. Administrators approve or reject every submission first.
+- **Members & Community Gallery** — sign up, manage a profile, and upload artwork with a live framed preview. Works are published immediately in the Community Gallery and hung in their own 3D rooms by the same engine as the museum collection. Members edit or delete their own works from *My artworks*; visitors can report inappropriate content.
 - **Working forms** — the contact form and newsletter sign-up are validated in the browser and on the server, stored in Postgres, rate-limited, spam-protected and fully error-handled.
 - **Polish** — Framer Motion transitions that respect *reduce motion*, blur-up image placeholders, AVIF/WebP images, streaming loading states, error pages, a sitemap and security headers.
 
@@ -43,8 +43,6 @@ npm run dev        # http://localhost:3000
 
 In development nothing external is needed: accounts and uploads use an embedded Postgres (PGlite) in `.data/pglite`, and contact and newsletter submissions go to `.data/submissions.json` (both git-ignored). Local development never touches production data.
 
-To try moderation locally, add `ADMIN_EMAILS=you@example.com` to `.env.local` and sign up with that address.
-
 | Script | Purpose |
 | --- | --- |
 | `npm run dev` | Development server |
@@ -60,7 +58,6 @@ To try moderation locally, add `ADMIN_EMAILS=you@example.com` to `.env.local` an
 | --- | --- | --- |
 | `DATABASE_URL` (or `POSTGRES_URL`) | In production | Postgres connection string. Tables are created automatically on first use. Without it, production forms respond with a friendly `503`. |
 | `BLOB_READ_WRITE_TOKEN` | In production | Private Vercel Blob store for uploaded artwork images (set automatically when the store is connected to the project). |
-| `ADMIN_EMAILS` | For moderation | Comma-separated emails of administrators who can approve submissions, e.g. `curator@example.com`. |
 | `IP_HASH_SALT` | Recommended | Salt for the hashed IPs stored for abuse prevention. |
 | `RESEND_API_KEY`, `CONTACT_INBOX`, `CONTACT_FROM` | Optional | Email a notification for each new contact message via [Resend](https://resend.com). |
 
@@ -72,33 +69,28 @@ To try moderation locally, add `ADMIN_EMAILS=you@example.com` to `.env.local` an
 | `POST /api/newsletter` | `{ email }` → subscribes (idempotent: repeat sign-ups return `200`). |
 | `POST /api/auth/sign-up`, `/sign-in`, `/sign-out` · `GET /api/auth/session` | Accounts and sessions. |
 | `PATCH /api/account` · `DELETE /api/account` · `POST /api/account/password` | Edit profile, delete account (password required), change password. |
-| `POST /api/community/artworks` · `PATCH`/`DELETE /api/community/artworks/:id` | Submit (multipart, image required), edit (image optional; returns to review) or delete your artwork. |
-| `POST /api/admin/artworks/:id` | `{ decision: "approve" }` or `{ decision: "reject", note }` — administrators only. |
-| `GET /api/community/images/:id/:variant` | Streams an image from private storage; unpublished images only to their owner and administrators. |
+| `POST /api/community/artworks` · `PATCH`/`DELETE /api/community/artworks/:id` | Upload and publish (multipart, image required), edit (image optional) or delete your own artwork. |
+| `POST /api/community/artworks/:id/report` | `{ reason, details? }` — report a published work. Open to all visitors; each visitor counts once per work. |
+| `GET /api/community/images/:id/:variant` | Streams an image from private storage; images of hidden works only to their owner. |
 | `GET /api/health` | Reports whether storage is reachable: `{ ok, storage: "postgres" \| "file" \| "unconfigured" }`. |
 
 All state-changing endpoints reject cross-site origins, validate input with shared Zod schemas, rate-limit per client, and never echo internal errors.
 
-## Members, uploads and moderation
+## Members, uploads and reports
 
-**Pages:** `/sign-up`, `/sign-in`, `/account` (profile, password, delete account), `/my-artworks` (dashboard with publication status), `/my-artworks/new`, `/my-artworks/:id/edit`, `/community` (Community Gallery), `/community/:id`, `/community/walk` (3D), `/admin/moderation`.
+**Pages:** `/sign-up`, `/sign-in`, `/account` (profile, password, delete account), `/my-artworks` (dashboard with publication status), `/my-artworks/new`, `/my-artworks/:id/edit`, `/community` (Community Gallery), `/community/:id`, `/community/walk` (3D).
 
-**Workflow:** a member submits a work and confirms they own it or have permission to publish it → it waits as *Awaiting review*, visible only to them and administrators → an administrator approves it (published) or rejects it with a note → any later edit sends it back for review.
+**Workflow:** a member uploads a work and confirms they own it or have permission to publish it → it is published straight away in the Community Gallery and its 3D rooms → the member can edit or delete it at any time.
+
+**Reports:** any visitor can report a published work from its page (copyright, offensive, spam or other). Each visitor — a member account, or a hashed IP address for guests — counts once per work. When three different visitors (`REPORT_HIDE_THRESHOLD`) have reported a work it is hidden automatically: it leaves the public gallery and 3D rooms, stays visible to its owner (marked *Hidden after reports*), and the owner is invited to get in touch. Reports are stored in the `artwork_reports` table.
 
 **Security**
 - Passwords hashed with scrypt and a per-user salt; login responses and timing don't reveal which emails have accounts.
 - Sessions are random 256-bit tokens in an HttpOnly, Secure, SameSite=Lax cookie (`__Host-` prefixed in production); only a SHA-256 hash is stored. Changing the password signs out other devices.
-- Every state-changing request checks the Origin header; auth, sign-up and upload endpoints are rate-limited.
-- Authorization is enforced on the server: only owners can edit or delete their works, only administrators can review, and unpublished images return `404` to everyone else.
-- Uploads: JPEG, PNG or WebP only, checked by file signature and decoding (not by name); max 4 MB; at least 400 px; decompression-bomb limit; every image is re-encoded, which strips metadata such as GPS location. Limits of 30 artworks per member and 10 submissions a day.
-- Images live in a **private** Blob store and are streamed through the app, so links to unpublished work cannot be guessed.
-
-**Make yourself an administrator** (production):
-
-```bash
-vercel env add ADMIN_EMAILS production   # enter your email address
-vercel deploy --prod
-```
+- Every state-changing request checks the Origin header; auth, sign-up, upload and report endpoints are rate-limited.
+- Authorization is enforced on the server: only owners can edit or delete their works, and images of hidden works return `404` to everyone else.
+- Uploads: JPEG, PNG or WebP only, checked by file signature and decoding (not by name); max 4 MB; at least 400 px; decompression-bomb limit; every image is re-encoded, which strips metadata such as GPS location. Limits of 30 artworks per member and 10 uploads a day.
+- Images live in a **private** Blob store and are streamed through the app, so images of hidden works cannot be reached by link.
 
 ## Project structure
 
@@ -111,7 +103,7 @@ artora/
     ├── components/
     │   ├── gallery3d/        # 3D exhibition: layout, controls, lights, paintings, HUD
     │   ├── gallery/          # Gallery shell (3D ↔ 2D), 2D walkthrough, index, lightbox
-    │   ├── community/        # Artwork form, cards, grid, moderation controls, 3D walk
+    │   ├── community/        # Artwork form, cards, grid, report dialog, 3D walk
     │   ├── account/          # Sign-in/up and profile forms
     │   ├── home/  artists/  artworks/  contact/  forms/  layout/  ui/
     └── lib/
