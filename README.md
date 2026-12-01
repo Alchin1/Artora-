@@ -15,6 +15,7 @@
 - **2D walkthrough & index** — an accessible, lightweight alternative with filters (room, artist, medium, period), search, sorting and a keyboard-friendly lightbox.
 - **Real collection** — every work is public domain (CC0) with full attribution: museum credit line, reference number and a link to the object record. Museum descriptions (CC BY 4.0) are credited on each page.
 - **Members & Community Gallery** — sign up, manage a profile, and upload artwork with a live framed preview. Works are published immediately in the Community Gallery and hung in their own 3D rooms by the same engine as the museum collection. Members edit or delete their own works from *My artworks*; visitors can report inappropriate content.
+- **My Collection — your personal art gallery** — members save any museum or community work with the heart on its card, page, lightbox or 3D label. *My Collection* gathers them with search, filters and sorting, and **Enter My Gallery** hangs them in a private 3D exhibition that re-hangs itself whenever a work is saved or removed.
 - **Working forms** — the contact form and newsletter sign-up are validated in the browser and on the server, stored in Postgres, rate-limited, spam-protected and fully error-handled.
 - **Polish** — Framer Motion transitions that respect *reduce motion*, blur-up image placeholders, AVIF/WebP images, streaming loading states, error pages, a sitemap and security headers.
 
@@ -71,6 +72,7 @@ In development nothing external is needed: accounts and uploads use an embedded 
 | `PATCH /api/account` · `DELETE /api/account` · `POST /api/account/password` | Edit profile, delete account (password required), change password. |
 | `POST /api/community/artworks` · `PATCH`/`DELETE /api/community/artworks/:id` | Upload and publish (multipart, image required), edit (image optional) or delete your own artwork. |
 | `POST /api/community/artworks/:id/report` | `{ reason, details? }` — report a published work. Open to all visitors; each visitor counts once per work. |
+| `GET /api/favorites` · `POST`/`DELETE /api/favorites` | `{ ref }` — list, save or remove works in the signed-in member's own collection. `ref` is a museum slug (`the-bedroom`) or `community-<id>`. Saving twice or removing twice is harmless. |
 | `GET /api/community/images/:id/:variant` | Streams an image from private storage; images of hidden works only to their owner. |
 | `GET /api/health` | Reports whether storage is reachable: `{ ok, storage: "postgres" \| "file" \| "unconfigured" }`. |
 
@@ -84,10 +86,20 @@ All state-changing endpoints reject cross-site origins, validate input with shar
 
 **Reports:** any visitor can report a published work from its page (copyright, offensive, spam or other). Each visitor — a member account, or a hashed IP address for guests — counts once per work. When three different visitors (`REPORT_HIDE_THRESHOLD`) have reported a work it is hidden automatically: it leaves the public gallery and 3D rooms, stays visible to its owner (marked *Hidden after reports*), and the owner is invited to get in touch. Reports are stored in the `artwork_reports` table.
 
+## My Collection
+
+**Pages:** `/my-collection` (saved works with search, source and type filters, sorting, removal with undo) and `/my-collection/walk` (the personal 3D gallery). Both are in the account menu and need a signed-in member; visitors who press a heart are invited to sign in or create an account and come back to the same page.
+
+**Saving:** every heart on the site (cards, artwork pages, the 2D lightbox and the 3D label panel) shares one client-side store, so a work's saved state changes everywhere at once — in other open tabs too, through a `BroadcastChannel`. Changes are optimistic and roll back if the server refuses them.
+
+**Personal 3D gallery:** the same engine as the museum and Community rooms. Works are hung most-recently-saved first, up to seven per room, and shared out evenly across as many rooms as the collection needs (up to nine — 63 works; larger collections show the most recent 63 and say so). WASD, mouse and touch controls, inspection, lighting presets, the floor plan and fullscreen all work as in the main gallery. Saving or removing a work — even from inside the gallery — re-hangs the rooms.
+
+**Privacy and data:** collections are private: every query is scoped to the signed-in member, and there is no public page or API for another member's collection. A favourite is only a pointer in the `favorites` table — no image is copied and ownership never changes. The table enforces one row per member and work (unique constraints, so double-clicks and concurrent requests can't duplicate), a check that each row points at exactly one work, and cascading deletes: removing a community work or an account removes its favourites. Community works that are hidden after reports never appear in a collection or personal gallery. Collections hold up to 1,000 works.
+
 **Security**
 - Passwords hashed with scrypt and a per-user salt; login responses and timing don't reveal which emails have accounts.
 - Sessions are random 256-bit tokens in an HttpOnly, Secure, SameSite=Lax cookie (`__Host-` prefixed in production); only a SHA-256 hash is stored. Changing the password signs out other devices.
-- Every state-changing request checks the Origin header; auth, sign-up, upload and report endpoints are rate-limited.
+- Every state-changing request checks the Origin header; auth, sign-up, upload, report and My Collection endpoints are rate-limited.
 - Authorization is enforced on the server: only owners can edit or delete their works, and images of hidden works return `404` to everyone else.
 - Uploads: JPEG, PNG or WebP only, checked by file signature and decoding (not by name); max 4 MB; at least 400 px; decompression-bomb limit; every image is re-encoded, which strips metadata such as GPS location. Limits of 30 artworks per member and 10 uploads a day.
 - Images live in a **private** Blob store and are streamed through the app, so images of hidden works cannot be reached by link.
@@ -104,13 +116,16 @@ artora/
     │   ├── gallery3d/        # 3D exhibition: layout, controls, lights, paintings, HUD
     │   ├── gallery/          # Gallery shell (3D ↔ 2D), 2D walkthrough, index, lightbox
     │   ├── community/        # Artwork form, cards, grid, report dialog, 3D walk
+    │   ├── favorites/        # Heart button, My Collection browser, personal 3D gallery
     │   ├── account/          # Sign-in/up and profile forms
     │   ├── home/  artists/  artworks/  contact/  forms/  layout/  ui/
     └── lib/
         ├── data/             # Collection data (museum.generated.json + curation)
-        ├── server/           # Auth, database, object storage, community service, API helpers
+        ├── server/           # Auth, database, object storage, community and collection services, API helpers
         ├── accounts.ts       # Account & artwork validation shared by client and server
         ├── community-shared.ts # Community types and 3D exhibition mapping
+        ├── favorites-shared.ts # My Collection references, search/sort and personal exhibition
+        ├── favorites-client.ts # Saved-state store shared by every heart button
         ├── forms.ts          # Zod schemas shared by client and server
         ├── filters.ts        # Gallery filtering & sorting
         └── types.ts
