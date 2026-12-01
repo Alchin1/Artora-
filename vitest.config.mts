@@ -13,6 +13,8 @@ export default defineConfig({
   },
   test: {
     environment: "node",
+    // Several test files start their own embedded Postgres in parallel.
+    testTimeout: 20_000,
     include: ["src/**/*.test.ts"],
   },
 });
