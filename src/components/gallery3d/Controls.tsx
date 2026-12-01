@@ -197,12 +197,16 @@ export function Controls({ rooms, placements, store, input, reduced, startRoom, 
     // painting in the remaining space by narrowing the aspect and shifting sideways.
     const w = gl.domElement.clientWidth;
     const h = gl.domElement.clientHeight || 1;
+    // On small screens a bottom sheet covers roughly the lower half instead.
     const panel = w >= 768 ? Math.min(408, w * 0.4) : 0;
-    const d = viewingDistance(pl.width + 0.3, pl.height + 0.3, BASE_FOV, (w - panel) / h);
-    const halfWidthAtD = d * Math.tan(((BASE_FOV * Math.PI) / 180) / 2) * (w / h);
-    const shift = (panel / 2 / (w / 2)) * halfWidthAtD;
-    // Moving eye and target to the viewer's right puts the painting left of centre.
-    const look = new THREE.Vector3(...pl.position).addScaledVector(right, shift);
+    const sheet = w < 768 ? h * 0.46 : 0;
+    const d = viewingDistance(pl.width + 0.3, pl.height + 0.3, BASE_FOV, (w - panel) / (h - sheet)) / (1 - sheet / h);
+    const halfHeightAtD = d * Math.tan(((BASE_FOV * Math.PI) / 180) / 2);
+    const halfWidthAtD = halfHeightAtD * (w / h);
+    const shiftX = (panel / w) * halfWidthAtD;
+    const shiftY = (sheet / h) * halfHeightAtD;
+    // Moving eye and target right (or down) puts the painting left of (or above) centre.
+    const look = new THREE.Vector3(...pl.position).addScaledVector(right, shiftX).addScaledVector(new THREE.Vector3(0, 1, 0), -shiftY);
     const pos = look.clone().addScaledVector(n, d);
     inspect.current = {
       pos,

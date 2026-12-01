@@ -8,7 +8,7 @@ import { useReducedMotion } from "framer-motion";
 import { Scene, toneMapping } from "./Scene";
 import { Overlay } from "./Overlay";
 import { Joystick } from "./Joystick";
-import { createGalleryStore, type InputState, type Lighting } from "./store";
+import { createGalleryStore, useGalleryState, type InputState, type Lighting } from "./store";
 
 interface Props {
   startRoom: number;
@@ -62,6 +62,7 @@ export default function Gallery3D({ startRoom, startArtwork, onFallback }: Props
   const touch = useSyncExternalStore(subscribeCoarse, () => window.matchMedia("(pointer: coarse)").matches, () => false);
   const canFullscreen = useSyncExternalStore(noop, () => Boolean(document.fullscreenEnabled), () => false);
   const [fullscreen, setFullscreen] = useState(false);
+  const walking = useGalleryState(store, (s) => s.mode === "walk");
   const [showHelp, setShowHelp] = useState(false);
   const [dpr, setDpr] = useState(1.5);
   const [contextLost, setContextLost] = useState(false);
@@ -154,7 +155,7 @@ export default function Gallery3D({ startRoom, startArtwork, onFallback }: Props
         onToggleHelp={() => setShowHelp((v) => !v)}
       />
 
-      {touch && (
+      {touch && walking && (
         <div className="pointer-events-none absolute bottom-6 left-6 z-20">
           <Joystick input={input} />
           <p className="mt-2 text-center text-[11px] text-paper/80">Drag to walk</p>
