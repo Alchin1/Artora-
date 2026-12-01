@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 884 1200" width="884" height="1200" preserveAspectRatio="xMidYMid slice"><defs>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0"/>
+  </filter>
+  <filter id="paint" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="3" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="30.9" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="5.3"/>
+  </filter>
+  <filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="884" height="1200"><feGaussianBlur stdDeviation="26.5"/></filter>
+  <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+  
+</defs><rect width="884" height="1200" fill="#f0e7d8"/><g filter="url(#blur2)"><rect x="70.7" y="70.7" width="247.5" height="264.6" fill="#e3b873"/><rect x="318.2" y="70.7" width="247.5" height="264.6" fill="#2f4858"/><g transform="rotate(270 689.5 203)"><path d="M565.8 326.8 L565.8 79.3 A247.5 247.5 0 0 1 813.3 326.8 Z" fill="#2f4858"/></g><g transform="rotate(90 442 467.7)"><path d="M318.2 591.4 L318.2 343.9 A247.5 247.5 0 0 1 565.8 591.4 Z" fill="#d4c3a6"/></g><g transform="rotate(90 194.5 732.3)"><path d="M70.7 856.1 A123.8 123.8 0 0 1 318.2 856.1 Z" fill="#2f4858"/></g><g transform="rotate(180 689.5 732.3)"><path d="M565.8 856.1 A123.8 123.8 0 0 1 813.3 856.1 Z" fill="#e3b873"/></g><g transform="rotate(270 194.5 997)"><path d="M70.7 1120.7 L70.7 873.2 A247.5 247.5 0 0 1 318.2 1120.7 Z" fill="#2f4858"/></g><g transform="rotate(270 442 997)"><path d="M318.2 1120.7 A123.8 123.8 0 0 1 565.8 1120.7 Z" fill="#2f4858"/></g><rect x="565.8" y="864.6" width="247.5" height="264.6" fill="#e3b873"/><circle cx="689.5" cy="997" r="104" fill="#d4c3a6"/></g><rect width="884" height="1200" filter="url(#grain)" opacity="0.1"/></svg>

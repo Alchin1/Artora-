@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" width="900" height="1125" preserveAspectRatio="xMidYMid slice"><defs>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0"/>
+  </filter>
+  <filter id="paint" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="3" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="31.5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="5.4"/>
+  </filter>
+  <filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="900" height="1125"><feGaussianBlur stdDeviation="27"/></filter>
+  <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+  
+</defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a8378"/><stop offset="1" stop-color="#2b2a28"/></linearGradient><linearGradient id="fig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9d2c5" stop-opacity="0.85"/><stop offset="1" stop-color="#1e1b18"/></linearGradient><rect width="900" height="1125" fill="url(#bg)"/><circle cx="586.3" cy="247.6" r="234" fill="#2b2a28" opacity="0.55" filter="url(#soft)"/><linearGradient id="skin" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#8a8378" stop-opacity="0.55"/><stop offset="0.45" stop-color="#d9d2c5"/><stop offset="1" stop-color="#2a2420"/></linearGradient><g filter="url(#paint)"><path d="M-31.6 1205 C22.4 877.5 148.4 776.2 373.4 748.1 C598.4 753.8 742.4 843.8 832.4 1205 Z" fill="url(#fig)"/><path d="M368.9 562.5 L472.4 562.5 C481.4 675 526.4 742.5 562.4 759.4 L265.4 759.4 C328.4 731.3 355.4 675 368.9 562.5 Z" fill="url(#skin)"/><g transform="rotate(6.9 418.4 450)"><path d="M418.4 281.3 C562.4 281.3 557.9 528.8 436.4 613.1 C346.4 618.8 287.9 506.3 292.4 427.5 C292.4 315 346.4 281.3 418.4 281.3 Z" fill="url(#skin)"/><path d="M283.4 472.5 C265.4 236.3 571.4 225 562.4 461.3 C508.4 371.3 400.4 348.8 310.4 405 Z" fill="#221d1a"/></g></g><ellipse cx="364.4" cy="438.8" rx="45" ry="78.8" fill="#fff" opacity="0.14" filter="url(#soft)"/><rect width="900" height="1125" filter="url(#grain)" opacity="0.16"/></svg>

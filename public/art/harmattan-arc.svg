@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1200" width="880" height="1200" preserveAspectRatio="xMidYMid slice"><defs>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0"/>
+  </filter>
+  <filter id="paint" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="3" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="30.8" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="5.3"/>
+  </filter>
+  <filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="880" height="1200"><feGaussianBlur stdDeviation="26.4"/></filter>
+  <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+  
+</defs><rect width="880" height="1200" fill="#ecdcc4"/><g filter="url(#blur2)"><g transform="rotate(270 193.6 202.8)"><path d="M70.4 326 L70.4 79.6 A246.4 246.4 0 0 1 316.8 326 Z" fill="#c0643f"/></g><g transform="rotate(180 440 202.8)"><path d="M316.8 326 A123.2 123.2 0 0 1 563.2 326 Z" fill="#e7c48d"/></g><g transform="rotate(0 193.6 467.6)"><path d="M70.4 590.8 A123.2 123.2 0 0 1 316.8 590.8 Z" fill="#2f4858"/></g><rect x="316.8" y="335.2" width="246.4" height="264.8" fill="#c0643f"/><rect x="563.2" y="335.2" width="246.4" height="264.8" fill="#c0643f"/><rect x="70.4" y="600" width="246.4" height="264.8" fill="#c0643f"/><g transform="rotate(0 440 732.4)"><path d="M316.8 855.6 L316.8 609.2 A246.4 246.4 0 0 1 563.2 855.6 Z" fill="#c0643f"/></g><rect x="563.2" y="600" width="246.4" height="264.8" fill="#e7c48d"/><circle cx="686.4" cy="732.4" r="103.5" fill="#8a3f25"/><g transform="rotate(180 193.6 997.2)"><path d="M70.4 1120.4 L70.4 874 A246.4 246.4 0 0 1 316.8 1120.4 Z" fill="#8a3f25"/></g><g transform="rotate(180 440 997.2)"><path d="M316.8 1120.4 A123.2 123.2 0 0 1 563.2 1120.4 Z" fill="#8a3f25"/></g></g><rect width="880" height="1200" filter="url(#grain)" opacity="0.1"/></svg>

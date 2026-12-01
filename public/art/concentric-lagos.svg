@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200" preserveAspectRatio="xMidYMid slice"><defs>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0"/>
+  </filter>
+  <filter id="paint" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="3" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="42" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="7.2"/>
+  </filter>
+  <filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="1200" height="1200"><feGaussianBlur stdDeviation="36"/></filter>
+  <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+  
+</defs><g filter="url(#blur2)"><rect width="1200" height="1200" fill="#eadfcc"/><circle cx="646.9" cy="609.9" r="510" fill="#2f4858" opacity="1"/><circle cx="650.9" cy="606.9" r="453.3" fill="#eadfcc" opacity="0.95"/><circle cx="654.9" cy="603.9" r="396.7" fill="#2f4858" opacity="0.95"/><circle cx="658.9" cy="600.9" r="340" fill="#eadfcc" opacity="0.95"/><circle cx="662.9" cy="597.9" r="283.3" fill="#2f4858" opacity="0.95"/><circle cx="666.9" cy="594.9" r="226.7" fill="#eadfcc" opacity="0.95"/><circle cx="670.9" cy="591.9" r="170" fill="#2f4858" opacity="0.95"/><circle cx="674.9" cy="588.9" r="113.3" fill="#eadfcc" opacity="0.95"/><circle cx="678.9" cy="585.9" r="56.7" fill="#2f4858" opacity="0.95"/><circle cx="830.5" cy="507.9" r="73.4" fill="#c0643f"/><rect x="0" y="984" width="1200" height="216" fill="#e3b873" opacity="0.9"/></g><rect width="1200" height="1200" filter="url(#grain)" opacity="0.1"/></svg>

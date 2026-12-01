@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1200" width="960" height="1200" preserveAspectRatio="xMidYMid slice"><defs>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="n"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0"/>
+  </filter>
+  <filter id="paint" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="3" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="33.6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="5.8"/>
+  </filter>
+  <filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="960" height="1200"><feGaussianBlur stdDeviation="28.8"/></filter>
+  <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+  
+</defs><radialGradient id="vig" cx="0.5" cy="0.45" r="0.75"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.22"/></radialGradient><rect width="960" height="1200" fill="#cfc9be"/><path d="M0 532.1 L960 112.1 L960 1200 L0 1200 Z" fill="#a9a398" opacity="0.85" filter="url(#blur2)"/><path d="M0 847.7 L672 607.7 L960 727.7 L960 1200 L0 1200 Z" fill="#6f6a62" opacity="0.6" filter="url(#blur2)"/><path d="M658.6 0 L960 0 L960 240 Z" fill="#e2ded6" opacity="0.8" filter="url(#blur2)"/><rect width="960" height="1200" fill="url(#vig)"/><rect width="960" height="1200" filter="url(#grain)" opacity="0.14"/></svg>
