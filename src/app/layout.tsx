@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { MotionProvider } from "@/components/layout/MotionProvider";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -13,13 +15,15 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Artora — Virtual Art Gallery",
     template: "%s · Artora",
   },
   description:
-    "Artora is an immersive virtual art gallery. Walk through curated rooms, discover contemporary artists and explore exhibitions from anywhere.",
-  keywords: ["virtual gallery", "art", "exhibitions", "contemporary art", "online museum"],
+    "Artora is an immersive virtual art gallery. Walk through curated 3D rooms of public-domain masterpieces, meet the artists and explore exhibitions from anywhere.",
+  openGraph: { type: "website", siteName: "Artora", images: [{ url: "/art/a-sunday-on-la-grande-jatte.jpg", alt: "A Sunday on La Grande Jatte by Georges Seurat" }] },
+  keywords: ["virtual gallery", "3D art gallery", "public domain art", "exhibitions", "online museum"],
 };
 
 export const viewport: Viewport = {
@@ -36,11 +40,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Navbar />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        <MotionProvider>
+          <Navbar />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );
