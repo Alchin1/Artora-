@@ -228,9 +228,6 @@ export function ArtworkForm({ initial }: { initial?: CommunityWork }) {
       {/* Details */}
       <div className="space-y-8 lg:col-span-6">
         {message && <FormMessage kind="error">{message}</FormMessage>}
-        {editing && initial?.status !== "pending" && (
-          <FormMessage kind="success">Saving changes will send this artwork back for review before it appears publicly again.</FormMessage>
-        )}
         <TextField name="title" label="Title" value={values.title} onChange={set("title")} maxLength={120} required error={errors.title} />
         <div className="grid gap-8 sm:grid-cols-2">
           <TextField name="artistName" label="Artist name" value={values.artistName} onChange={set("artistName")} maxLength={120} required error={errors.artistName} />
@@ -279,7 +276,7 @@ export function ArtworkForm({ initial }: { initial?: CommunityWork }) {
                 <ShieldCheck className="size-4" strokeWidth={1.5} /> I own this artwork or have permission to publish it
               </span>
               <span className="mt-1 block text-graphite">
-                I confirm I hold the rights to this image, and I agree to it being shown publicly on Artora once approved. I can remove it at any time.
+                I confirm I hold the rights to this image, and I agree to it being shown publicly on Artora straight away. I can remove it at any time.
               </span>
             </span>
           </label>
@@ -303,19 +300,19 @@ export function ArtworkForm({ initial }: { initial?: CommunityWork }) {
           <Button type="submit" disabled={busy} arrow={!busy}>
             {busy ? (
               <>
-                <Loader2 className="size-4 animate-spin" /> {editing ? "Saving…" : "Submitting…"}
+                <Loader2 className="size-4 animate-spin" /> {editing ? "Saving…" : "Publishing…"}
               </>
             ) : editing ? (
-              "Save and send for review"
+              "Save changes"
             ) : (
-              "Submit for review"
+              "Publish artwork"
             )}
           </Button>
           <Button type="button" variant="outline" disabled={busy} onClick={() => router.push("/my-artworks")}>
             Cancel
           </Button>
         </div>
-        <p className="text-xs text-taupe">Our team reviews every submission, usually within a few days. You can follow its status in My artworks.</p>
+        <p className="text-xs text-taupe">Your work is published to the Community Gallery as soon as the upload finishes. You can edit or remove it at any time from My artworks.</p>
       </div>
     </form>
   );

@@ -56,7 +56,7 @@ const MIGRATIONS = [
     image_version INTEGER NOT NULL DEFAULT 1,
     blur_data_url TEXT NOT NULL,
     dominant_color TEXT NOT NULL,
-    status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
+    status TEXT NOT NULL DEFAULT 'published' CHECK (status IN ('published', 'hidden')),
     review_note TEXT NOT NULL DEFAULT '',
     reviewed_at TIMESTAMPTZ,
     rights_confirmed_at TIMESTAMPTZ NOT NULL,
@@ -65,9 +65,30 @@ const MIGRATIONS = [
   )`,
   `CREATE INDEX IF NOT EXISTS community_artworks_user_idx ON community_artworks (user_id)`,
   `CREATE INDEX IF NOT EXISTS community_artworks_status_idx ON community_artworks (status, created_at DESC)`,
+  // One-time move from the earlier approval workflow to immediate publishing:
+  // existing rows are kept; pending/approved become published, rejected become hidden.
+  `DO $$ BEGIN
+    IF EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'community_artworks_status_check'
+               AND pg_get_constraintdef(oid) LIKE '%pending%') THEN
+      ALTER TABLE community_artworks DROP CONSTRAINT community_artworks_status_check;
+      UPDATE community_artworks SET status = 'published' WHERE status IN ('pending', 'approved');
+      UPDATE community_artworks SET status = 'hidden' WHERE status = 'rejected';
+      ALTER TABLE community_artworks ALTER COLUMN status SET DEFAULT 'published';
+      ALTER TABLE community_artworks ADD CONSTRAINT community_artworks_status_check CHECK (status IN ('published', 'hidden'));
+    END IF;
+  END $$`,
+  `CREATE TABLE IF NOT EXISTS artwork_reports (
+    id BIGSERIAL PRIMARY KEY,
+    artwork_id BIGINT NOT NULL REFERENCES community_artworks(id) ON DELETE CASCADE,
+    reporter_key TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    details TEXT NOT NULL DEFAULT '',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    UNIQUE (artwork_id, reporter_key)
+  )`,
 ];
 
-async function migrate(db: Db) {
+export async function migrate(db: Db) {
   // One statement per call: the Neon HTTP driver does not run multi-statement strings.
   for (const statement of MIGRATIONS) await db.query(statement);
 }

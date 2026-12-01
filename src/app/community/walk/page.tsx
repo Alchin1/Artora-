@@ -5,7 +5,7 @@ import { connection } from "next/server";
 import { ArrowLeft } from "lucide-react";
 import { CommunityWalk } from "@/components/community/CommunityWalk";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { listApproved } from "@/lib/server/community";
+import { listPublished } from "@/lib/server/community";
 
 export const metadata: Metadata = {
   title: "Community Gallery in 3D",
@@ -35,12 +35,12 @@ export default function CommunityWalkPage({ searchParams }: PageProps<"/communit
 
 async function Walk({ searchParams }: { searchParams: PageProps<"/community/walk">["searchParams"] }) {
   await connection();
-  const [works, query] = await Promise.all([listApproved(), searchParams]);
+  const [works, query] = await Promise.all([listPublished(), searchParams]);
   if (works.length === 0) {
     return (
       <div className="container-page pb-28">
         <EmptyState title="The Community rooms are still empty">
-          <p>Once members&apos; artworks are approved they will be hung here.</p>
+          <p>As soon as members share their artwork it will be hung here.</p>
         </EmptyState>
       </div>
     );

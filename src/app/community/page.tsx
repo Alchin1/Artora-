@@ -6,11 +6,11 @@ import { CommunityGrid } from "@/components/community/CommunityGrid";
 import { ButtonLink } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { PageHero } from "@/components/ui/PageHero";
-import { listApproved } from "@/lib/server/community";
+import { listPublished } from "@/lib/server/community";
 
 export const metadata: Metadata = {
   title: "Community Gallery",
-  description: "Discover artwork by Artora's members, reviewed by our team and hung in its own 3D rooms.",
+  description: "Discover artwork shared by Artora's members, hung in its own 3D rooms.",
 };
 
 export default function CommunityPage() {
@@ -23,7 +23,7 @@ export default function CommunityPage() {
             New work, <em>by our members.</em>
           </>
         }
-        intro="Paintings, drawings, prints and photographs shared by the Artora community. Every work is reviewed by our team before it is hung — here and in the Community's own 3D rooms."
+        intro="Paintings, drawings, prints and photographs shared by the Artora community. Every work is hung here and in the Community's own 3D rooms. See something that shouldn't be here? Report it from the artwork's page."
       >
         <div className="mt-10 flex flex-wrap gap-3">
           <ButtonLink href="/community/walk">
@@ -45,7 +45,7 @@ export default function CommunityPage() {
 
 async function Published() {
   await connection();
-  const works = await listApproved();
+  const works = await listPublished();
   if (works.length === 0) {
     return (
       <EmptyState title="The first walls are waiting">

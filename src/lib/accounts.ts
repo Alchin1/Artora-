@@ -117,15 +117,24 @@ export const rightsSchema = z.object({
 
 export type ArtworkFields = z.infer<typeof artworkFieldsSchema>;
 
-export type ArtworkStatus = "pending" | "approved" | "rejected";
+/** Works are published as soon as they are uploaded; enough reports hide them. */
+export type ArtworkStatus = "published" | "hidden";
 
-export const reviewSchema = z.discriminatedUnion("decision", [
-  z.object({ decision: z.literal("approve") }),
-  z.object({
-    decision: z.literal("reject"),
-    note: z.string().trim().min(5, "Please give the artist a short reason.").max(500),
-  }),
-]);
+/** A work is hidden from the public once this many different visitors report it. */
+export const REPORT_HIDE_THRESHOLD = 3;
+
+export const reportReasons = [
+  "Not the uploader's work (copyright)",
+  "Offensive or inappropriate",
+  "Spam or misleading",
+  "Something else",
+] as const;
+
+export const reportSchema = z.object({
+  reason: z.enum(reportReasons, { error: "Please choose a reason." }),
+  details: z.string().trim().max(1000, "Please keep this under 1,000 characters.").default(""),
+  website: z.string().max(500).optional(), // honeypot
+});
 
 export const formatCm = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 export const formatDimensions = (h: number, w: number) => `${formatCm(h)} × ${formatCm(w)} cm`;

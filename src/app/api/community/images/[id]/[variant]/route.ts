@@ -8,8 +8,8 @@ import { getObjectStore } from "@/lib/server/objects";
 /**
  * GET /api/community/images/:id/:variant — streams an uploaded image from
  * private storage. Published images are cached publicly (the URL carries a
- * version number); pending or rejected ones are only shown to their owner
- * and administrators, and never cached.
+ * version number); hidden ones are only shown to their owner
+ * and are never cached.
  */
 export const GET = route<RouteContext<"/api/community/images/[id]/[variant]">>(async (_request, { params }) => {
   await connection();
@@ -17,7 +17,7 @@ export const GET = route<RouteContext<"/api/community/images/[id]/[variant]">>(a
   if (variant !== "image" && variant !== "texture") throw new HttpError(404, "Not found.");
   const found = await getImageKeys(id);
   if (!found) throw new HttpError(404, "Not found.");
-  const published = found.work.status === "approved";
+  const published = found.work.status === "published";
   if (!published && !canView(found.work, await getCurrentUser())) throw new HttpError(404, "Not found.");
 
   const object = await getObjectStore().get(variant === "image" ? found.image : found.texture);

@@ -19,7 +19,7 @@ export default function SignUpPage() {
           Hang your work <em>beside the masters.</em>
         </>
       }
-      intro="Create a free account to submit your own artwork. Every submission is reviewed by our team before it appears in the Community Gallery."
+      intro="Create a free account to share your own artwork. Your works appear in the Community Gallery and its 3D rooms as soon as you upload them."
     >
       <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-canvas" aria-hidden />}>
         <AuthForm mode="sign-up" />

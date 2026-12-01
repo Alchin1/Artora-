@@ -31,12 +31,12 @@ export default function MyArtworksPage({ searchParams }: PageProps<"/my-artworks
 async function Dashboard({ searchParams }: { searchParams: SearchParams }) {
   const user = await requirePageUser("/my-artworks");
   const [works, query] = await Promise.all([listForUser(user.id), searchParams]);
-  const counts = { pending: 0, approved: 0, rejected: 0 };
+  const counts = { published: 0, hidden: 0 };
   works.forEach((w) => counts[w.status]++);
   const notice = query.submitted
-    ? "Thank you — your artwork has been submitted. We'll review it shortly."
+    ? "Your artwork is now published in the Community Gallery."
     : query.updated
-      ? "Your changes have been saved and sent for review."
+      ? "Your changes have been saved."
       : null;
 
   return (
@@ -48,11 +48,11 @@ async function Dashboard({ searchParams }: { searchParams: SearchParams }) {
             My <em>artworks.</em>
           </h1>
           <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-graphite">
-            Submit your work, follow its review and manage what appears in the Community Gallery.
+            Upload your work, edit it and manage what appears in the Community Gallery.
           </p>
         </div>
         <ButtonLink href="/my-artworks/new">
-          <Plus className="size-4" /> Submit artwork
+          <Plus className="size-4" /> Upload artwork
         </ButtonLink>
       </div>
 
@@ -62,12 +62,11 @@ async function Dashboard({ searchParams }: { searchParams: SearchParams }) {
         </div>
       )}
 
-      <dl className="mt-10 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10 text-center">
+      <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10 text-center">
         {(
           [
-            ["Published", counts.approved],
-            ["Awaiting review", counts.pending],
-            ["Not approved", counts.rejected],
+            ["Published", counts.published],
+            ["Hidden after reports", counts.hidden],
           ] as const
         ).map(([label, n]) => (
           <div key={label} className="flex flex-col-reverse bg-paper px-3 py-5">
@@ -83,9 +82,9 @@ async function Dashboard({ searchParams }: { searchParams: SearchParams }) {
       <div className="mt-12">
         {works.length === 0 ? (
           <EmptyState title="Your walls are empty">
-            <p>Submit your first artwork. Once approved it will hang in the Community Gallery and its 3D rooms.</p>
+            <p>Upload your first artwork and it will hang in the Community Gallery and its 3D rooms straight away.</p>
             <Link href="/my-artworks/new" className="mt-4 inline-block underline underline-offset-4">
-              Submit an artwork
+              Upload an artwork
             </Link>
           </EmptyState>
         ) : (
@@ -109,12 +108,16 @@ async function Dashboard({ searchParams }: { searchParams: SearchParams }) {
                     {w.artistName}, {w.year} · {w.category}
                   </p>
                   <p className="mt-1 text-xs text-taupe">
-                    Submitted {formatDate(w.createdAt)}
+                    Uploaded {formatDate(w.createdAt)}
                     {w.updatedAt !== w.createdAt && ` · updated ${formatDate(w.updatedAt)}`}
                   </p>
-                  {w.status === "rejected" && w.reviewNote && (
+                  {w.status === "hidden" && (
                     <p className="mt-3 rounded-xl bg-accent/5 px-3 py-2 text-sm text-graphite">
-                      <span className="font-medium text-accent">Reviewer&apos;s note:</span> {w.reviewNote}
+                      Several visitors reported this work, so it is hidden from the public.{" "}
+                      <Link href="/contact" className="underline underline-offset-2">
+                        Contact us
+                      </Link>{" "}
+                      if you think this is a mistake.
                     </p>
                   )}
                 </div>

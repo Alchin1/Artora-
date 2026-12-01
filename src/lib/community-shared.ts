@@ -19,7 +19,6 @@ export interface CommunityWork {
   blurDataURL: string;
   dominantColor: string;
   status: ArtworkStatus;
-  reviewNote: string;
   submittedBy: string;
   createdAt: string;
   updatedAt: string;
@@ -31,9 +30,8 @@ export const communityImageUrl = (w: Pick<CommunityWork, "id" | "imageVersion">,
 export const communityHref = (id: number) => `/community/${id}`;
 
 export const statusLabel: Record<ArtworkStatus, string> = {
-  pending: "Awaiting review",
-  approved: "Published",
-  rejected: "Not approved",
+  published: "Published",
+  hidden: "Hidden after reports",
 };
 
 const COMMUNITY_PREFIX = "community-";
@@ -82,7 +80,7 @@ export function toGalleryArtwork(w: CommunityWork, room: string): Artwork {
 const walls = ["#efe9df", "#ebe7e0", "#f1ebe2", "#f3f1ec", "#e6e3dd"];
 const roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
 
-/** Hangs approved community works in rooms of five, newest first. */
+/** Hangs published community works in rooms of five, newest first. */
 export function communityExhibition(works: CommunityWork[], perRoom = 5) {
   const collections: Collection[] = [];
   const artworks: Artwork[] = [];
@@ -93,7 +91,7 @@ export function communityExhibition(works: CommunityWork[], perRoom = 5) {
       id,
       title: collections.length === 0 ? "Community" : `Community ${roman[collections.length]}`,
       subtitle: `Community · Room ${roman[collections.length]}`,
-      description: "New work by Artora's members, selected and approved by our team.",
+      description: "New work shared by Artora's members.",
       coverArtworkId: chunk[0].id,
       wall: walls[collections.length % walls.length],
     });

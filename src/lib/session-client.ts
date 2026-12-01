@@ -4,7 +4,6 @@ import { useSyncExternalStore } from "react";
 
 export interface ClientSession {
   displayName: string;
-  isAdmin: boolean;
 }
 
 type State = { status: "loading" } | { status: "ready"; user: ClientSession | null };

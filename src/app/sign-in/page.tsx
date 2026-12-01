@@ -19,7 +19,7 @@ export default function SignInPage() {
           Welcome <em>back.</em>
         </>
       }
-      intro="Sign in to submit artwork to the Community Gallery, follow its review and manage your profile."
+      intro="Sign in to share artwork in the Community Gallery and manage your works and profile."
     >
       <Suspense fallback={<div className="h-80 animate-pulse rounded-2xl bg-canvas" aria-hidden />}>
         <AuthForm mode="sign-in" />

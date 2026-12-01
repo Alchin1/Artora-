@@ -32,15 +32,6 @@ async function Account() {
         <Link href="/my-artworks" className="link-underline pb-0.5 text-ink">
           {works.length} {works.length === 1 ? "artwork" : "artworks"}
         </Link>
-        {user.isAdmin && (
-          <>
-            {" "}
-            ·{" "}
-            <Link href="/admin/moderation" className="link-underline pb-0.5 text-ink">
-              Administrator
-            </Link>
-          </>
-        )}
       </p>
       <div className="mt-12">
         <ProfileForm initial={{ displayName: user.displayName, bio: user.bio, location: user.location, website: user.website, email: user.email }} />

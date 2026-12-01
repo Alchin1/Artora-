@@ -7,6 +7,6 @@ export const GET = route(async () => {
   await connection();
   const user = await getCurrentUser();
   return respond({
-    user: user ? { displayName: user.displayName, isAdmin: user.isAdmin } : null,
+    user: user ? { displayName: user.displayName } : null,
   });
 });

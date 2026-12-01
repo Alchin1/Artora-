@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import {
   MAX_ARTWORKS_PER_USER,
   MAX_SUBMISSIONS_PER_DAY,
+  REPORT_HIDE_THRESHOLD,
   type ArtworkFields,
   type ArtworkStatus,
 } from "@/lib/accounts";
@@ -32,7 +33,6 @@ type Row = {
   blur_data_url: string;
   dominant_color: string;
   status: ArtworkStatus;
-  review_note: string;
   created_at: string | Date;
   updated_at: string | Date;
   display_name: string;
@@ -58,7 +58,6 @@ function toWork(r: Row): CommunityWork {
     blurDataURL: r.blur_data_url,
     dominantColor: r.dominant_color,
     status: r.status,
-    reviewNote: r.review_note,
     submittedBy: r.display_name,
     createdAt: new Date(r.created_at).toISOString(),
     updatedAt: new Date(r.updated_at).toISOString(),
@@ -77,9 +76,9 @@ async function getRow(id: string | number) {
   return rows[0] ?? null;
 }
 
-/** Whether a viewer may see a work: published works are public; others only to their owner and admins. */
+/** Published works are public; a work hidden after reports is visible only to its owner. */
 export const canView = (w: Pick<CommunityWork, "status" | "userId">, viewer: SessionUser | null) =>
-  w.status === "approved" || (!!viewer && (viewer.id === w.userId || viewer.isAdmin));
+  w.status === "published" || (!!viewer && viewer.id === w.userId);
 
 export async function getWork(id: string | number) {
   const row = await getRow(id);
@@ -92,9 +91,9 @@ export async function getImageKeys(id: string | number) {
   return row ? { work: toWork(row), image: row.image_key, texture: row.texture_key } : null;
 }
 
-export async function listApproved(): Promise<CommunityWork[]> {
+export async function listPublished(): Promise<CommunityWork[]> {
   const db = await getDb();
-  const rows = await db.query<Row>(`${SELECT} WHERE a.status = 'approved' ORDER BY a.reviewed_at DESC NULLS LAST, a.id DESC LIMIT 200`);
+  const rows = await db.query<Row>(`${SELECT} WHERE a.status = 'published' ORDER BY a.created_at DESC, a.id DESC LIMIT 200`);
   return rows.map(toWork);
 }
 
@@ -102,23 +101,6 @@ export async function listForUser(userId: number): Promise<CommunityWork[]> {
   const db = await getDb();
   const rows = await db.query<Row>(`${SELECT} WHERE a.user_id = $1 ORDER BY a.created_at DESC`, [userId]);
   return rows.map(toWork);
-}
-
-export async function listForReview(status: ArtworkStatus): Promise<CommunityWork[]> {
-  const db = await getDb();
-  const order = status === "pending" ? "a.created_at ASC" : "a.updated_at DESC";
-  const rows = await db.query<Row>(`${SELECT} WHERE a.status = $1 ORDER BY ${order} LIMIT 200`, [status]);
-  return rows.map(toWork);
-}
-
-export async function countByStatus() {
-  const db = await getDb();
-  const rows = await db.query<{ status: ArtworkStatus; n: string | number }>(
-    `SELECT status, count(*) AS n FROM community_artworks GROUP BY status`,
-  );
-  const out: Record<ArtworkStatus, number> = { pending: 0, approved: 0, rejected: 0 };
-  rows.forEach((r) => (out[r.status] = Number(r.n)));
-  return out;
 }
 
 async function storeImages(userId: number, file: File) {
@@ -184,10 +166,7 @@ async function ownedRow(user: SessionUser, id: string | number) {
   return row;
 }
 
-/**
- * Updates a work. Any change to a published or rejected work sends it
- * back for review, so nothing reaches the public gallery unchecked.
- */
+/** Updates a work. Changes are live immediately; a work hidden after reports stays hidden. */
 export async function updateWork(user: SessionUser, id: string | number, fields: ArtworkFields, file: File | null) {
   const row = await ownedRow(user, id);
   const db = await getDb();
@@ -201,7 +180,6 @@ export async function updateWork(user: SessionUser, id: string | number, fields:
          image_width = COALESCE($12, image_width), image_height = COALESCE($13, image_height),
          blur_data_url = COALESCE($14, blur_data_url), dominant_color = COALESCE($15, dominant_color),
          image_version = image_version + CASE WHEN $10::text IS NULL THEN 0 ELSE 1 END,
-         status = 'pending', review_note = '', reviewed_at = NULL,
          rights_confirmed_at = now(), updated_at = now()
        WHERE id = $1`,
       [
@@ -227,27 +205,41 @@ export async function updateWork(user: SessionUser, id: string | number, fields:
     throw error;
   }
   if (upload) await getObjectStore().delete([row.image_key, row.texture_key]).catch(() => {});
-  return { wasPublished: row.status === "approved" };
 }
 
 export async function deleteWork(user: SessionUser, id: string | number) {
-  const row = user.isAdmin ? await getRow(id) : await ownedRow(user, id);
-  if (!row) throw new HttpError(404, "Artwork not found.");
+  const row = await ownedRow(user, id);
   const db = await getDb();
   await db.query(`DELETE FROM community_artworks WHERE id = $1`, [row.id]);
   await getObjectStore().delete([row.image_key, row.texture_key]).catch(() => {});
-  return { wasPublished: row.status === "approved" };
 }
 
-export async function reviewWork(admin: SessionUser, id: string | number, decision: "approve" | "reject", note = "") {
-  if (!admin.isAdmin) throw new HttpError(403, "Only administrators can review artworks.");
+/**
+ * Records a report from a visitor. Each visitor (signed-in member or,
+ * otherwise, hashed IP) counts once per work; once REPORT_HIDE_THRESHOLD
+ * different visitors have reported a work it is hidden from the public.
+ */
+export async function reportWork(id: string | number, reporterKey: string, reason: string, details: string) {
+  const row = await getRow(id);
+  if (!row || row.status !== "published") throw new HttpError(404, "Artwork not found.");
   const db = await getDb();
-  const rows = await db.query<{ id: string }>(
-    `UPDATE community_artworks SET status = $2, review_note = $3, reviewed_at = now(), updated_at = now()
-      WHERE id = $1 RETURNING id`,
-    [parseId(id), decision === "approve" ? "approved" : "rejected", decision === "approve" ? "" : note],
+  await db.query(
+    `INSERT INTO artwork_reports (artwork_id, reporter_key, reason, details) VALUES ($1, $2, $3, $4)
+     ON CONFLICT (artwork_id, reporter_key) DO NOTHING`,
+    [row.id, reporterKey, reason, details],
   );
-  if (!rows.length) throw new HttpError(404, "Artwork not found.");
+  const [{ n }] = await db.query<{ n: string | number }>(`SELECT count(*) AS n FROM artwork_reports WHERE artwork_id = $1`, [row.id]);
+  if (Number(n) >= REPORT_HIDE_THRESHOLD) {
+    await db.query(`UPDATE community_artworks SET status = 'hidden', updated_at = now() WHERE id = $1 AND status = 'published'`, [row.id]);
+    return { hidden: true };
+  }
+  return { hidden: false };
+}
+
+export async function reportCount(id: number) {
+  const db = await getDb();
+  const [{ n }] = await db.query<{ n: string | number }>(`SELECT count(*) AS n FROM artwork_reports WHERE artwork_id = $1`, [id]);
+  return Number(n);
 }
 
 /** Removes every stored image belonging to a user (their rows cascade with the account). */

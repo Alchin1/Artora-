@@ -4,15 +4,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Frame, LogOut, Plus, ShieldCheck, UserRound } from "lucide-react";
+import { ChevronDown, Frame, LogOut, Plus, UserRound } from "lucide-react";
 import { signOut, useSession } from "@/lib/session-client";
 import { cn } from "@/lib/utils";
 
-export const accountLinks = (isAdmin: boolean) => [
+export const accountLinks = [
   { href: "/my-artworks", label: "My artworks", icon: Frame },
-  { href: "/my-artworks/new", label: "Submit artwork", icon: Plus },
+  { href: "/my-artworks/new", label: "Upload artwork", icon: Plus },
   { href: "/account", label: "Profile & settings", icon: UserRound },
-  ...(isAdmin ? [{ href: "/admin/moderation", label: "Moderation", icon: ShieldCheck }] : []),
 ];
 
 const initials = (name: string) =>
@@ -92,7 +91,7 @@ export function AccountMenu() {
             transition={{ duration: 0.2 }}
             className="absolute right-0 top-full mt-2 w-60 overflow-hidden rounded-2xl border border-ink/10 bg-paper p-2 shadow-xl"
           >
-            {accountLinks(user.isAdmin).map(({ href, label, icon: Icon }) => (
+            {accountLinks.map(({ href, label, icon: Icon }) => (
               <Link
                 key={href}
                 href={href}
@@ -142,7 +141,7 @@ export function MobileAccountLinks() {
     <div className="pt-6">
       <p className="eyebrow">Signed in as {session.user.displayName}</p>
       <ul className="mt-3 grid grid-cols-2 gap-2">
-        {accountLinks(session.user.isAdmin).map(({ href, label }) => (
+        {accountLinks.map(({ href, label }) => (
           <li key={href}>
             <Link href={href} className="block rounded-2xl border border-ink/10 px-4 py-3 text-sm">
               {label}

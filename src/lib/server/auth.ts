@@ -59,16 +59,6 @@ export interface SessionUser {
   website: string;
   location: string;
   createdAt: string;
-  isAdmin: boolean;
-}
-
-/** Administrators are configured by email in ADMIN_EMAILS (comma-separated). */
-export function isAdminEmail(email: string) {
-  return (process.env.ADMIN_EMAILS ?? "")
-    .split(",")
-    .map((e) => e.trim().toLowerCase())
-    .filter(Boolean)
-    .includes(email.toLowerCase());
 }
 
 type UserRow = { id: string | number; email: string; display_name: string; bio: string; website: string; location: string; created_at: string | Date };
@@ -82,7 +72,6 @@ export function toSessionUser(row: UserRow): SessionUser {
     website: row.website,
     location: row.location,
     createdAt: new Date(row.created_at).toISOString(),
-    isAdmin: isAdminEmail(row.email),
   };
 }
 
@@ -148,11 +137,5 @@ export async function getSessionToken() {
 export async function requireUser() {
   const user = await getCurrentUser();
   if (!user) throw new HttpError(401, "Please sign in to continue.");
-  return user;
-}
-
-export async function requireAdmin() {
-  const user = await requireUser();
-  if (!user.isAdmin) throw new HttpError(403, "Only administrators can do that.");
   return user;
 }
