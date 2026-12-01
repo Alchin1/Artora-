@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { Logo } from "./Logo";
 import { navLinks } from "./nav-links";
 import { SocialLinks } from "@/components/ui/SocialLinks";
+import { HomeCredit } from "./HomeCredit";
 
 export function Footer() {
   return (
@@ -57,6 +59,9 @@ export function Footer() {
           </p>
           <p>Designed for slow looking.</p>
         </div>
+        <Suspense fallback={null}>
+          <HomeCredit />
+        </Suspense>
       </div>
     </footer>
   );
