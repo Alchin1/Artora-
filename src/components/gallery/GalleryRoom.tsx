@@ -15,7 +15,11 @@ interface Props {
   className?: string;
   /** Hide wall labels (used for the compact homepage preview). */
   compact?: boolean;
+  /** Artist names for wall labels; defaults to the museum's artists. */
+  artistName?: (artistId: string) => string;
 }
+
+const museumArtistName = (id: string) => getArtist(id)?.name ?? "";
 
 const EYE_LINE = 0.46; // vertical centre of hung works, as a fraction of wall height
 const WALL = 0.76; // wall height as a fraction of the room
@@ -24,7 +28,7 @@ const WALL = 0.76; // wall height as a fraction of the room
  * A simplified, CSS-3D gallery room. Works hang at their true relative
  * scale along one long wall; the "camera" glides to the active work.
  */
-export function GalleryRoom({ works, wall, active, onActiveChange, onOpen, className, compact }: Props) {
+export function GalleryRoom({ works, wall, active, onActiveChange, onOpen, className, compact, artistName = museumArtistName }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 1200, h: 640 });
   const reduce = useReducedMotion();
@@ -125,7 +129,7 @@ export function GalleryRoom({ works, wall, active, onActiveChange, onOpen, class
             const wallH = size.h * WALL;
             const isActive = i === active;
             const top = wallH * EYE_LINE - l.height / 2;
-            const artist = getArtist(w.artistId);
+            const artist = artistName(w.artistId);
             return (
               <div key={w.id} className="absolute top-0" style={{ left: l.left, width: l.width }}>
                 {/* Spotlight cone from the ceiling track */}
@@ -173,7 +177,7 @@ export function GalleryRoom({ works, wall, active, onActiveChange, onOpen, class
                     <div className="bg-[#fbf9f5] p-3 shadow-[0_8px_20px_-12px_rgb(0_0_0/0.35)]">
                       <p className="font-serif text-[15px] italic leading-tight">{w.shortTitle}</p>
                       <p className="mt-1 text-[10px] text-graphite">
-                        {artist?.name}, {w.dateDisplay}
+                        {artist}, {w.dateDisplay}
                       </p>
                       <p className="mt-0.5 line-clamp-2 text-[10px] text-taupe">{w.medium}</p>
                     </div>

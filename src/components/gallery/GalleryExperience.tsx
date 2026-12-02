@@ -4,8 +4,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Footprints, LayoutGrid, Maximize2, RotateCcw, Search } from "lucide-react";
 import type { Artwork } from "@/lib/types";
-import { artists, artworks, collections, getArtist, getCollection } from "@/lib/data";
 import { filterArtworks, type Sort } from "@/lib/filters";
+import type { GalleryView } from "@/lib/gallery-catalogue";
 import { cn } from "@/lib/utils";
 import { GalleryRoom } from "./GalleryRoom";
 import { ArtworkLightbox } from "./ArtworkLightbox";
@@ -14,17 +14,27 @@ import { EmptyState } from "@/components/ui/EmptyState";
 
 type View = "walk" | "grid";
 
-const types = Array.from(new Set(artworks.map((a) => a.type))).sort();
-const eras = Array.from(new Set(artworks.map((a) => a.era))).sort();
-
 interface Props {
+  /** The works on show: museum, community, both, or the visitor's own collection. */
+  gallery: GalleryView;
   initialRoom: string;
   initialArtist?: string;
   initialArtwork?: string | null;
 }
 
 /** The 2D gallery: a CSS walkthrough of each room plus a filterable index. */
-export function GalleryExperience({ initialRoom, initialArtist = "", initialArtwork = null }: Props) {
+export function GalleryExperience({ gallery, initialRoom, initialArtist = "", initialArtwork = null }: Props) {
+  const { collections, artworks, artistName } = gallery;
+  const { types, eras, artists } = useMemo(
+    () => ({
+      types: Array.from(new Set(artworks.map((a) => a.type))).sort(),
+      eras: Array.from(new Set(artworks.map((a) => a.era))).sort(),
+      artists: Array.from(new Set(artworks.map((a) => a.artistId)))
+        .map((id) => ({ id, name: artistName(id) }))
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    }),
+    [artworks, artistName],
+  );
   const [room, setRoom] = useState(initialRoom);
   const [artist, setArtist] = useState(initialArtist);
   const [medium, setMedium] = useState("");
@@ -33,16 +43,16 @@ export function GalleryExperience({ initialRoom, initialArtist = "", initialArtw
   const [sort, setSort] = useState<Sort>("curated");
   const [view, setView] = useState<View>("walk");
   const [active, setActive] = useState(() =>
-    Math.max(0, filterArtworks({ room: initialRoom, artist: initialArtist }).findIndex((a) => a.id === initialArtwork)),
+    Math.max(0, filterArtworks({ room: initialRoom, artist: initialArtist }, artworks, artistName).findIndex((a) => a.id === initialArtwork)),
   );
   const [lightbox, setLightbox] = useState<number | null>(null);
 
   const works = useMemo(
-    () => filterArtworks({ room, artist, type: medium, era, query, sort }),
-    [room, artist, medium, era, query, sort],
+    () => filterArtworks({ room, artist, type: medium, era, query, sort }, artworks, artistName),
+    [room, artist, medium, era, query, sort, artworks, artistName],
   );
 
-  const roomInfo = getCollection(room);
+  const roomInfo = collections.find((c) => c.id === room);
   const wall = roomInfo?.wall ?? "#eeeae3";
   const hasFilters = Boolean(artist || medium || era || query || sort !== "curated");
 
@@ -223,6 +233,7 @@ export function GalleryExperience({ initialRoom, initialArtist = "", initialArtw
                     active={Math.min(active, works.length - 1)}
                     onActiveChange={setActive}
                     onOpen={(a) => setLightbox(works.indexOf(a))}
+                    artistName={artistName}
                     className="h-[68vh] min-h-[440px] max-h-[820px] w-full"
                   />
                 </motion.div>
@@ -268,7 +279,7 @@ export function GalleryExperience({ initialRoom, initialArtist = "", initialArtw
                     </p>
                     <p className="display mt-1 truncate text-3xl">{current.shortTitle}</p>
                     <p className="mt-1 text-sm text-graphite">
-                      {getArtist(current.artistId)?.name} · {current.dateDisplay} · {current.medium}
+                      {artistName(current.artistId)} · {current.dateDisplay} · {current.medium}
                     </p>
                   </motion.div>
                 </AnimatePresence>
@@ -318,7 +329,7 @@ export function GalleryExperience({ initialRoom, initialArtist = "", initialArtw
                     exit={{ opacity: 0, scale: 0.96 }}
                     transition={{ duration: 0.5, delay: Math.min(i * 0.04, 0.4) }}
                   >
-                    <GridTile artwork={w} onOpen={() => setLightbox(i)} />
+                    <GridTile artwork={w} artist={artistName(w.artistId)} onOpen={() => setLightbox(i)} />
                   </motion.li>
                 ))}
               </AnimatePresence>
@@ -329,6 +340,7 @@ export function GalleryExperience({ initialRoom, initialArtist = "", initialArtw
 
       <ArtworkLightbox
         works={works}
+        gallery={gallery}
         index={lightbox}
         onClose={() => setLightbox(null)}
         onIndexChange={(i) => {
@@ -340,8 +352,7 @@ export function GalleryExperience({ initialRoom, initialArtist = "", initialArtw
   );
 }
 
-function GridTile({ artwork, onOpen }: { artwork: Artwork; onOpen: () => void }) {
-  const artist = getArtist(artwork.artistId);
+function GridTile({ artwork, artist, onOpen }: { artwork: Artwork; artist: string; onOpen: () => void }) {
   return (
     <button onClick={onOpen} className="group block w-full text-left">
       <div className="flex aspect-[4/5] items-center justify-center bg-canvas p-[10%] transition-colors duration-700 group-hover:bg-stone">
@@ -357,7 +368,7 @@ function GridTile({ artwork, onOpen }: { artwork: Artwork; onOpen: () => void })
         <div className="min-w-0">
           <p className="line-clamp-2 font-serif text-xl leading-tight">{artwork.shortTitle}</p>
           <p className="mt-1 text-[13px] text-graphite">
-            {artist?.name}, {artwork.dateDisplay}
+            {artist}, {artwork.dateDisplay}
           </p>
         </div>
         <p className="shrink-0 pt-1 text-[11px] uppercase tracking-[0.14em] text-taupe">{artwork.type}</p>

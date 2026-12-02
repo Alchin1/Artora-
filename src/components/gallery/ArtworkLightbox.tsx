@@ -6,17 +6,20 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import type { Artwork } from "@/lib/types";
 import { getArtist, getCollection } from "@/lib/data";
+import type { GalleryView } from "@/lib/gallery-catalogue";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 
 interface Props {
   works: Artwork[];
+  /** Where the works come from (names, rooms and links); defaults to the museum. */
+  gallery?: Pick<GalleryView, "collections" | "artistName" | "detailHref">;
   index: number | null;
   onClose: () => void;
   onIndexChange: (index: number) => void;
 }
 
 /** Full-screen artwork viewer with keyboard navigation. */
-export function ArtworkLightbox({ works, index, onClose, onIndexChange }: Props) {
+export function ArtworkLightbox({ works, gallery, index, onClose, onIndexChange }: Props) {
   const open = index !== null && works[index] !== undefined;
   const art = open ? works[index] : null;
 
@@ -84,7 +87,7 @@ export function ArtworkLightbox({ works, index, onClose, onIndexChange }: Props)
               </AnimatePresence>
             </div>
 
-            <LightboxInfo art={art} />
+            <LightboxInfo art={art} gallery={gallery} />
           </div>
 
           <div className="container-page flex h-20 shrink-0 items-center justify-between border-t border-ink/5">
@@ -98,9 +101,12 @@ export function ArtworkLightbox({ works, index, onClose, onIndexChange }: Props)
   );
 }
 
-function LightboxInfo({ art }: { art: Artwork }) {
+function LightboxInfo({ art, gallery }: { art: Artwork; gallery?: Props["gallery"] }) {
+  // Community works have no artist page; their names come from the gallery.
   const artist = getArtist(art.artistId);
-  const collection = getCollection(art.collection);
+  const artistLabel = gallery?.artistName(art.artistId) || artist?.name;
+  const collection = gallery?.collections.find((c) => c.id === art.collection) ?? getCollection(art.collection);
+  const href = gallery?.detailHref(art.id) ?? `/artworks/${art.id}`;
   return (
     <motion.aside
       key={art.id}
@@ -112,9 +118,13 @@ function LightboxInfo({ art }: { art: Artwork }) {
       <p className="eyebrow">{collection?.title}</p>
       <h2 className="display mt-4 text-4xl md:text-5xl">{art.shortTitle}</h2>
       <p className="mt-3 text-graphite">
-        <Link href={`/artists/${art.artistId}`} className="link-underline">
-          {artist?.name}
-        </Link>
+        {artist ? (
+          <Link href={`/artists/${art.artistId}`} className="link-underline">
+            {artistLabel}
+          </Link>
+        ) : (
+          artistLabel
+        )}
         , {art.dateDisplay}
       </p>
       <dl className="mt-8 grid grid-cols-2 gap-y-4 border-t border-ink/10 pt-6 text-sm">
@@ -128,7 +138,7 @@ function LightboxInfo({ art }: { art: Artwork }) {
       <p className="mt-6 line-clamp-4 text-sm leading-relaxed text-graphite">{art.description}</p>
       <div className="mt-8 flex flex-wrap items-center gap-2">
         <Link
-          href={`/artworks/${art.id}`}
+          href={href}
           className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-[13px] text-paper transition-colors hover:bg-graphite"
         >
           View full details
