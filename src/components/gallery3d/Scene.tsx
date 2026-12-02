@@ -47,6 +47,9 @@ export function Scene({ store, input, reduced, startRoom, startArtwork }: Props)
 
   const onSelect = useCallback((id: string) => store.set({ pendingFocus: id }), [store]);
   const near = (i: number) => Math.abs(i - room) <= 1;
+  // Paintings are only built for rooms around the visitor (one room further than
+  // they can see, so the next room is ready), which keeps large exhibitions light.
+  const mounted = (p: (typeof placements)[number]) => Math.abs(p.room - room) <= 2 || p.artwork.id === startArtwork;
 
   return (
     <>
@@ -54,7 +57,7 @@ export function Scene({ store, input, reduced, startRoom, startArtwork }: Props)
       <fog attach="fog" args={["#e8e2d8", 18, 34]} />
       <Lights placements={placements} store={store} reduced={reduced} />
       <Architecture rooms={rooms} fontsReady={fontsReady} visible={near} />
-      {placements.map((p) => (
+      {placements.filter(mounted).map((p) => (
         <group key={p.artwork.id} visible={near(p.room)}>
           <Painting
             placement={p}

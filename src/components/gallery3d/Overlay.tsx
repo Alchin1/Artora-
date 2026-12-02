@@ -279,6 +279,9 @@ function MiniMap({ store, touch }: { store: GalleryStore; touch: boolean }) {
   const scale = 7; // px per metre
   const W = ROOM_W * scale;
   const H = ROOM_D * scale * rooms.length;
+  // Long exhibitions are drawn smaller so the plan never outgrows the screen.
+  const maxHeight = touch ? 180 : 250;
+  const width = Math.min(W * (touch ? 0.38 : 0.5), (maxHeight * (W + 8)) / (H + 8));
   // Room 0 at the bottom, the last room at the top.
   const toX = (x: number) => (x + ROOM_W / 2) * scale;
   const toY = (z: number) => H + z * scale;
@@ -291,7 +294,7 @@ function MiniMap({ store, touch }: { store: GalleryStore; touch: boolean }) {
         touch ? "right-4 top-[4.5rem] p-2" : "bottom-6 left-6",
       )}
     >
-      <svg width={W * (touch ? 0.38 : 0.5)} viewBox={`-4 -4 ${W + 8} ${H + 8}`} className="block" aria-hidden>
+      <svg width={width} viewBox={`-4 -4 ${W + 8} ${H + 8}`} className="block" aria-hidden>
         {rooms.map((r) => (
           <rect
             key={r.index}
@@ -324,7 +327,7 @@ function MiniMap({ store, touch }: { store: GalleryStore; touch: boolean }) {
           <path d="M0 -9 L5 4 L0 1 L-5 4 Z" fill="#f7f4ee" />
         </g>
       </svg>
-      <ol className="mt-2 flex justify-between gap-1">
+      <ol className={cn("mt-2 gap-1", rooms.length > 5 ? "grid max-h-40 grid-cols-5 overflow-y-auto" : "flex justify-between")}>
         {rooms.map((r) => (
           <li key={r.index}>
             <button
