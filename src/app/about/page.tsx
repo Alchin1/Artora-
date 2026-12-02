@@ -133,6 +133,35 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Credits */}
+      <section id="credits" className="container-page scroll-mt-24 py-24 md:py-32">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5">
+            <p className="eyebrow">Credits</p>
+            <h2 className="display mt-4 text-5xl md:text-6xl">
+              Where the <em>works</em> come from.
+            </h2>
+          </Reveal>
+          <Reveal delay={0.1} className="space-y-6 text-[15px] leading-relaxed text-graphite lg:col-span-6 lg:col-start-7">
+            <p>
+              The museum paintings and prints are public-domain works (CC0) from the open-access collection of the{" "}
+              <a href="https://www.artic.edu/open-access" target="_blank" rel="noreferrer" className="link-underline pb-0.5 text-ink">
+                Art Institute of Chicago
+              </a>
+              . Each artwork page gives the museum&apos;s credit line and reference number, with a link to its record.
+            </p>
+            <p>
+              Museum descriptions are by the Art Institute of Chicago, licensed under{" "}
+              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="link-underline pb-0.5 text-ink">
+                CC BY 4.0
+              </a>
+              , and are credited where they appear.
+            </p>
+            <p>Community artworks belong to the members who share them; each confirms they hold the rights to publish their work.</p>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Contact */}
       <section className="container-page grid items-end gap-10 py-24 md:grid-cols-2 md:py-32">
         <Reveal>

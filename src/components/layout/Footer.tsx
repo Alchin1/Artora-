@@ -1,9 +1,7 @@
 import Link from "next/link";
-import { Suspense } from "react";
 import { Logo } from "./Logo";
 import { navLinks } from "./nav-links";
 import { SocialLinks } from "@/components/ui/SocialLinks";
-import { HomeCredit } from "./HomeCredit";
 
 export function Footer() {
   return (
@@ -50,18 +48,9 @@ export function Footer() {
 
       <div className="border-t border-paper/10">
         <div className="container-page flex flex-col gap-2 py-6 text-xs text-paper/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © 2026 Artora, a portfolio project. Artworks: public domain, courtesy of the{" "}
-            <a href="https://www.artic.edu/open-access" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-paper">
-              Art Institute of Chicago
-            </a>
-            .
-          </p>
+          <p>© 2026 Artora. Created by Alchin Daryabarijavad.</p>
           <p>Designed for slow looking.</p>
         </div>
-        <Suspense fallback={null}>
-          <HomeCredit />
-        </Suspense>
       </div>
     </footer>
   );
