@@ -1,4 +1,5 @@
 import type { Artwork, Collection } from "./types";
+import { toRoman } from "./community-shared";
 
 /**
  * My Collection — shared between the server, pages and the browser.
@@ -9,10 +10,10 @@ import type { Artwork, Collection } from "./types";
  */
 
 export const MAX_FAVORITES = 1000;
-/** The personal 3D gallery hangs up to this many works per room… */
-export const PERSONAL_ROOM_SIZE = 7;
-/** …in up to this many rooms (the engine's 1–9 room shortcuts). */
-export const PERSONAL_MAX_ROOMS = 9;
+/** The personal 3D gallery hangs up to this many works per room (one per gallery spotlight)… */
+export const PERSONAL_ROOM_SIZE = 5;
+/** …in up to this many rooms. */
+export const PERSONAL_MAX_ROOMS = 20;
 
 export type FavoriteSource = "museum" | "community";
 export type FavoriteTarget = { source: "museum"; id: string } | { source: "community"; id: number };
@@ -94,7 +95,6 @@ export function queryCollection(items: SavedArtwork[], query: CollectionQuery): 
   return matches.sort(sorters[query.sort] ?? sorters.recent);
 }
 
-const roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
 const walls = ["#efe9df", "#f1ebe2", "#ebe7e0", "#f3f1ec", "#e6e3dd"];
 
 /**
@@ -115,8 +115,8 @@ export function personalExhibition(works: Artwork[], perRoom = PERSONAL_ROOM_SIZ
     next += size;
     collections.push({
       id,
-      title: r === 0 ? "My Collection" : `My Collection ${roman[r]}`,
-      subtitle: `My Collection · Room ${roman[r]}`,
+      title: r === 0 ? "My Collection" : `My Collection ${toRoman(r + 1)}`,
+      subtitle: `My Collection · Room ${toRoman(r + 1)}`,
       description: "Works you have saved, hung for you alone.",
       coverArtworkId: chunk[0].id,
       wall: walls[r % walls.length],
