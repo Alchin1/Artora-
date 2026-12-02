@@ -29,6 +29,14 @@ export const communityImageUrl = (w: Pick<CommunityWork, "id" | "imageVersion">,
 
 export const communityHref = (id: number) => `/community/${id}`;
 
+const artistSlug = (name: string) =>
+  name
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "") || "artist";
+
 export const statusLabel: Record<ArtworkStatus, string> = {
   published: "Published",
   hidden: "Hidden after reports",
@@ -48,7 +56,8 @@ export function toGalleryArtwork(w: CommunityWork, room: string): Artwork {
     id: `${COMMUNITY_PREFIX}${w.id}`,
     title: w.title,
     shortTitle: w.title,
-    artistId: `${COMMUNITY_PREFIX}artist-${w.userId}`,
+    // One member may share works by different artists, so the name is part of the id.
+    artistId: `${COMMUNITY_PREFIX}artist-${w.userId}-${artistSlug(w.artistName)}`,
     image: communityImageUrl(w, "image"),
     texture: communityImageUrl(w, "texture"),
     blurDataURL: w.blurDataURL,
@@ -78,19 +87,38 @@ export function toGalleryArtwork(w: CommunityWork, room: string): Artwork {
 }
 
 const walls = ["#efe9df", "#ebe7e0", "#f1ebe2", "#f3f1ec", "#e6e3dd"];
-const roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
 
-/** Hangs published community works in rooms of five, newest first. */
+/** Roman numerals for room names (I, II, … XL, …). */
+export function toRoman(n: number) {
+  const table: [number, string][] = [
+    [1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"],
+    [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"],
+  ];
+  let out = "";
+  for (const [v, r] of table) {
+    while (n >= v) {
+      out += r;
+      n -= v;
+    }
+  }
+  return out;
+}
+
+/**
+ * Hangs published community works in rooms of five (one per gallery
+ * spotlight), newest first. Rooms are added as the community grows.
+ */
 export function communityExhibition(works: CommunityWork[], perRoom = 5) {
   const collections: Collection[] = [];
   const artworks: Artwork[] = [];
-  for (let i = 0; i < works.length && collections.length < roman.length; i += perRoom) {
+  const roman = (i: number) => toRoman(i + 1);
+  for (let i = 0; i < works.length; i += perRoom) {
     const id = `community-room-${collections.length + 1}`;
     const chunk = works.slice(i, i + perRoom).map((w) => toGalleryArtwork(w, id));
     collections.push({
       id,
-      title: collections.length === 0 ? "Community" : `Community ${roman[collections.length]}`,
-      subtitle: `Community · Room ${roman[collections.length]}`,
+      title: collections.length === 0 ? "Community" : `Community ${roman(collections.length)}`,
+      subtitle: `Community · Room ${roman(collections.length)}`,
       description: "New work shared by Artora's members.",
       coverArtworkId: chunk[0].id,
       wall: walls[collections.length % walls.length],

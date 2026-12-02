@@ -21,7 +21,11 @@ const sorters: Record<Sort, (a: Artwork, b: Artwork) => number> = {
 };
 
 /** Filters and sorts artworks for the gallery views. Pure, so it is easy to test. */
-export function filterArtworks(f: ArtworkFilters, source: Artwork[] = allArtworks): Artwork[] {
+export function filterArtworks(
+  f: ArtworkFilters,
+  source: Artwork[] = allArtworks,
+  artistName: (artistId: string) => string = (id) => getArtist(id)?.name ?? "",
+): Artwork[] {
   const q = f.query?.trim().toLowerCase() ?? "";
   return source
     .filter((a) => f.room === "all" || a.collection === f.room)
@@ -31,7 +35,7 @@ export function filterArtworks(f: ArtworkFilters, source: Artwork[] = allArtwork
     .filter(
       (a) =>
         !q ||
-        [a.title, a.dateDisplay, a.medium, getArtist(a.artistId)?.name ?? ""].some((s) => s.toLowerCase().includes(q)),
+        [a.title, a.dateDisplay, a.medium, artistName(a.artistId)].some((s) => s.toLowerCase().includes(q)),
     )
     .sort(sorters[f.sort ?? "curated"]);
 }
